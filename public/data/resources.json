@@ -13,7 +13,7 @@
         "id": "ounce-devkit",
         "title": "ounce-devkit (Switch 2 homebrew development)",
         "desc": "Switch 2 support for devkitPro, including libounce, OunceVK (Vulkan, OpenGL, and OpenGL ES), libkaihen, and a CMake toolchain. Existing Switch 1 libnx homebrew that uses OpenGL or Vulkan can be compiled for Switch 2.",
-        "notes": "Install devkitPro pacman first, then run install.sh inside the devkit repository. See its README for building homebrew and the example programs.",
+        "notes": "Install devkitPro pacman first, then run sh install.sh: it adds the [ounce] repository (pkg.ouncebrew.org) and installs libounce, OunceVK and libkaihen. Update them like any devkitPro package with sudo dkp-pacman -Syu. Current packages: libounce 20261127, libkaihen 20261128.1, OunceVK 20261123.1. See the README for building homebrew.",
         "url": "https://github.com/ouncebrew/ounce-devkit"
       },
       {
