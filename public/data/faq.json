@@ -8,7 +8,7 @@
       "<strong>Genuinely useful now:</strong> On a console that is still on exploitable firmware, kaiHEN runs native homebrew from hbmenu with a real toolchain behind it (libounce, OunceVK), and the homebrew list keeps growing — file management with an FTP server, tools, ports and new experiments landing all the time. There is a lot of development and genuinely cool things to test.",
       "<strong>Much more reliable:</strong> Several entrypoints now have FS payloads and semi-untethered chains — SmileBASIC 4, Civilization VII and the Artemis Engine games — so you are no longer stuck hoping that a single delisted app works, and you do not need to keep a PC attached for every launch.",
       "<strong>Slightly risky:</strong> There is always a chance of your console getting banned, locking you out of game updates, DLCs, game key cards, and many other benefits. It can also get bricked, and there is no way to back up or restore your NAND if that happens.",
-      "So if, after all of that, you still want to do it, that's up to you. The scene is in a much better place than it was a few months ago: kaiHEN keeps improving, the tooling is maturing, and there is a growing pile of homebrew worth trying. Just make sure you fully understand the risks and limitations before proceeding.",
+      "So if, after all of that, you still want to do it, that's up to you. The scene is in a much better place than it was a few months ago: kaiHEN keeps improving, the tooling is maturing, and there is a growing pile of homebrew worth trying, and kaiHEN now does LayeredFS game mods out of the box. Just make sure you fully understand the risks and limitations before proceeding.",
       "Everyone is vagueposting: everyone has magical solutions, everything is solved, an amazing series of achievements, and so on. But until someone publishes something that you, as a beginner, can actually follow and use to achieve something, it's still vagueposting, and you should treat it as such."
     ]
   },
@@ -98,9 +98,10 @@
   {
     "q": "What can I do with this \"hack\"?",
     "a": [
-      "Well, not much, at least for now. You can <strong>dump games</strong>, <strong>dump firmware</strong>, <strong>mod games</strong>, <strong>modify saves</strong>, and run <strong>native homebrew</strong> through kaiHEN, but other capabilities are limited until more advanced features are developed and released.",
-      "There are a lot of announcements around, but much of the work is not published, and some of it may never be released. So don't get too excited; wait until something is actually usable before relying on it.",
-      "You can check the <a href=\"#resources\">resources</a> tab for the tools to take advantage of the hack. If you have the technical proficiency and elevated permissions, you can also try tinkering yourself."
+      "Quite a lot now. You can <strong>dump games</strong>, <strong>dump firmware</strong>, <strong>modify saves</strong>, run <strong>native homebrew</strong> from hbmenu through kaiHEN (OunceShell with FTP, tools, ports), and since kaiHEN <strong>20261128</strong> you can <strong>mod games natively with LayeredFS</strong> — no PC, no patched ROM: the console loads replacement RomFS/ExeFS files and IPS patches from the SD card, for Switch 2 games and (since 20261128.1) Switch 1 games too.",
+      "LayeredFS mods go in <code>sdmc:/kaihen/contents/&lt;program-id&gt;/</code>, with the game's folder ID named in <code>sdmc:/kaihen/layeredfs/status.txt</code> after its first launch; Switch 1 game mods use <code>sdmc:/kaihen/contents/&lt;01 ID&gt;/</code>, the same folder Atmosphère uses. Mods can add or replace files under <code>romfs/</code> (or a whole <code>romfs.bin</code>), replace code under <code>exefs/</code> (with <code>.stub</code> files to remove one), and patch code by build ID with IPS/IPS32.",
+      "Still early: LayeredFS is new and may have bugs, the whole feature set depends on staying on an exploitable firmware, and a broken mod or homebrew can still brick the console.",
+      "You can check the <a href=\"#resources\">resources</a> tab for the tools and guides, and if you have the technical proficiency and elevated permissions you can tinker yourself."
     ]
   },
   {

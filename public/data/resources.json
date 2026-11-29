@@ -5,8 +5,8 @@
       {
         "id": "kaihen",
         "title": "kaiHEN (native homebrew + minimal CFW)",
-        "desc": "Homebrew environment and minimal custom firmware for Switch 2. It runs native homebrew from hbmenu and includes OunceShell, a file manager with an FTP server. The current release is 20261123, which adds shared-library (dynamic linking) support for homebrew programs.",
-        "notes": "Still a work in progress. It requires an existing Switch 2 entrypoint and an acquisition tool to start (the documented path is ns2jb's hen.cjs); do not copy the release files to the SD card yourself. It allows full access to the system and NAND, so malicious or buggy homebrew could permanently brick your console. Shipped as libkaihen 20261123 in devkitPro's [ounce] pacman repo; the GitHub releases page still lists 20261117.1 as its newest release.",
+        "desc": "Homebrew environment and minimal custom firmware for Switch 2. It runs native homebrew from hbmenu and includes OunceShell, a file manager with an FTP server. The current release is 20261128.1, which adds built-in LayeredFS: game mods (RomFS and ExeFS replacement, IPS/IPS32 patches) load straight from the SD card, including for Switch 1 games.",
+        "notes": "Still a work in progress. It requires an existing Switch 2 entrypoint and an acquisition tool to start (the documented path is ns2jb's hen.cjs); do not copy the release files to the SD card yourself. It allows full access to the system and NAND, so malicious or buggy homebrew could permanently brick your console. Shipped as libkaihen in devkitPro's [ounce] pacman repo. LayeredFS mods live in sdmc:/kaihen/contents/<program-id>/ (the folder is named in sdmc:/kaihen/layeredfs/status.txt after a game's first launch); Switch 1 game mods use sdmc:/kaihen/contents/<01 ID>/.",
         "url": "https://github.com/ouncebrew/kaihen"
       },
       {

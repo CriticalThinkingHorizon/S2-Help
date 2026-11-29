@@ -2,6 +2,7 @@
   "intro": "kaiHEN is a homebrew enabler and minimal custom firmware for Switch 2. Once it is running, holding R while opening a native game launches hbmenu instead of the game, where you can run native homebrew.",
   "possibilities": [
     "Run a wide variety of native Switch 2 homebrew from hbmenu",
+    "Mod games natively with LayeredFS: loose RomFS/ExeFS files, whole romfs.bin or exefs.nsp, and IPS/IPS32 patches by build ID, including Switch 1 games",
     "Use tools such as OunceShell for file management and FTP",
     "Run homebrew apps and plugins built with the Switch 2 devkit",
     "Greatly extend what your console can do beyond the stock firmware"
