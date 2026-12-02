@@ -47,6 +47,15 @@
     "a": "Yes. <a href=\"https://github.com/Malev0/seedsow-fs-kaihen\" target=\"_blank\" rel=\"noopener noreferrer\">seedsow-fs-kaihen</a> runs the FS exploit from a Seedsow Lullaby demo or full game save and starts kaiHEN. There is also <a href=\"https://gitlab.com/rushinz/seedsow-semi-untethered\" target=\"_blank\" rel=\"noopener noreferrer\">seedsow-semi-untethered</a>, a standalone semi-untethered version that runs on-console after a one-time save upload. Both require alula's Seedsow save, an SD card inserted, and firmware 23.0.1; the tethered kit also needs a PC on the same network with Node.js 20+."
   },
   {
+    "id": "faq-does-hamidashi-have-an-fs-exploit",
+    "q": "Does Hamidashi Creative have an FS exploit now?",
+    "a": [
+      "Yes, for the demo. <a href=\"https://github.com/leanne-purple/hamidashi-semi-untethered\" target=\"_blank\" rel=\"noopener noreferrer\">hamidashi-semi-untethered</a> is a standalone semi-untethered port of the fsp-srv + kaiHEN chain: its 14 Lua modules are uploaded to <code>save:/</code> once, then the whole chain runs inside the demo's Lua 5.1 VM. After that, launch the demo and press <strong>A</strong>; no PC, Wi-Fi, or RPC server is involved.",
+      "It needs kaiHEN files on the SD card, the one-time upload from a PC with Node.js (<code>node tools/upload-semi-untethered.cjs --host &lt;console-ip&gt;</code>) while the Artemis HTTP server is running, and about 46-61 seconds per run on the first attempt. It never overwrites the stock Artemis files, so holding <strong>-</strong> then <strong>Y</strong> still starts the stock recovery server on port 8080.",
+      "The full version is not supported yet, the release is experimental, and it can corrupt save data, so keep a backup."
+    ]
+  },
+  {
     "id": "faq-what-are-all-these-weird-homebrews",
     "q": "What are all these weird homebrews I see around, and why do they work on one application but not others?",
     "a": [
@@ -89,7 +98,7 @@
   {
     "id": "faq-can-i-do-this-on-airplane-mode",
     "q": "Can I do this in Airplane Mode?",
-    "a": "No, you can't. The payloads require a <strong>local network connection</strong> to run because a PC on the network does all the work to achieve escalation."
+    "a": "Not for the classic payloads, no. They require a <strong>local network connection</strong> because a PC on the network does all the work to achieve escalation. The exception is the semi-untethered chain (Seedsow and Hamidashi), which needs the network only for the one-time upload and then runs entirely on-console, even in Airplane Mode."
   },
   {
     "q": "Can I update my console while using this?",

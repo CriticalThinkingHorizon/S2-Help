@@ -196,6 +196,13 @@
         "url": "https://gitlab.com/rushinz/seedsow-semi-untethered"
       },
       {
+        "id": "hamidashi-semi-untethered",
+        "title": "Hamidashi Creative — hamidashi-semi-untethered (standalone)",
+        "desc": "Standalone semi-untethered Lua 5.1 port of the fsp-srv + kaiHEN chain for the Hamidashi Creative demo. After a one-time save upload the whole chain runs on-console: no PC, no Wi-Fi, no TCP RPC server.",
+        "notes": "Demo only (title ID 0100848014154000). Requires kaiHEN files on the SD card and a one-time upload from a PC with Node.js: node tools/upload-semi-untethered.cjs --host <console-ip>, while the Artemis HTTP server is running (launch the demo and press Y; hold - before Y to force the stock recovery server on port 8080). Afterward launch the demo and press A; a run takes about 46-61 seconds on the first attempt, then close the game and hold R while opening a donor title for hbmenu. It never overwrites the stock Artemis files. Experimental; keep a save backup.",
+        "url": "https://github.com/leanne-purple/hamidashi-semi-untethered"
+      },
+      {
         "id": "balatro-exploit",
         "title": "Balatro",
         "url": "https://github.com/Luminger/balatro-switch-rce"

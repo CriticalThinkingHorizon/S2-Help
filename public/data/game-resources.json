@@ -20,7 +20,10 @@
     "seedsow-nora-exploit"
   ],
   "hamidashi": [
-    "seedsow-nora-exploit"
+    "seedsow-nora-exploit",
+    "hamidashi-semi-untethered",
+    "kaihen",
+    "switch2-homebrew-list"
   ],
   "civ7": [
     "civ7-exploit",
