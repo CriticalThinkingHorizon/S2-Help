@@ -300,8 +300,11 @@ export async function initQuiz() {
   }
 
   function renderPayloadStatus(container, game) {
-    const info = game.payloadStatus;
+    let info = game.payloadStatus;
     if (!info) return;
+    if (info.byVersion && state.version && info.byVersion[state.version]) {
+      info = Object.assign({ label: info.label }, info.byVersion[state.version]);
+    }
     const box = el("div", { class: "payload-status status-" + info.type });
     box.appendChild(el("span", { class: "status-label" }, [info.label || "Payload status"]));
     box.appendChild(el("span", {}, [info.text]));
@@ -403,7 +406,9 @@ export async function initQuiz() {
     const game = gameById.get(state.app);
 
     if (state.sub === "yes") {
-      if (game.yesOutcome === "success") {
+      const outcome = (game.versionOutcome && state.version && game.versionOutcome[state.version])
+        || game.yesOutcome;
+      if (outcome === "success") {
         renderResultSuccess(game);
       } else {
         renderResultSuccessWait(game);
