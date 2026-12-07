@@ -251,7 +251,8 @@
     "a": [
       "The process is extremely time-sensitive, so it's normal not to get it after a few tries.",
       "What you can do (and what is normally recommended) is connect your Switch via <strong>Ethernet</strong> to reduce network latency and improve your chances of success.",
-      "Additionally, some users report that removing the <strong>SD card</strong> improves the chances of success, and having only one <strong>user profile</strong> on the system can also help."
+      "Additionally, some users report that removing the <strong>SD card</strong> improves the chances of success, and having only one <strong>user profile</strong> on the system can also help.",
+      "If your console has the microSD Express support update (System Settings \u2192 Support/Health &amp; Safety, item 3 shows <strong>(B)</strong>), use the <a href=\"https://gitlab.com/so1anum/ns2jb\" target=\"_blank\" rel=\"noopener noreferrer\">so1anum ns2jb fork</a> instead of the original: it handles both memory layouts, retries after a confirmed cleanup and removes several avoidable failure modes. It is still timing-sensitive, so Ethernet and a few attempts remain the best advice."
     ]
   }
 ]

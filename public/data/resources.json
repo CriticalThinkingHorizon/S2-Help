@@ -43,6 +43,13 @@
     "title": "For SmileBasic 4 (for now, the server might work with other newer payloads eventually)",
     "items": [
       {
+        "id": "smilebasic-ns2jb-fork",
+        "title": "ns2jb fork (so1anum) \u2014 SmileBASIC 4 entrypoint",
+        "desc": "Fork of ns2jb that works on both Switch 2 memory layouts we have seen \u2014 before and after the microSD Express support update \u2014 and supports the SmileBASIC demo. It spends less time scanning memory, gives the timing-sensitive steps bounded retries, handles leftover files from interrupted runs and produces more useful diagnostics, which removes several avoidable failures.",
+        "notes": "SmileBASIC 4.4.9 (retail or demo), firmware 23.0.1, Node.js 22+ on Windows, macOS or Linux, over 20 MiB free in the SmileBASIC save, and the console reachable on port 39380. Ethernet has the most recorded successful runs; Wi-Fi works but is timing-sensitive. node hen.cjs --dir <kaihen-dir> loads kaiHEN, node run.cjs does the FS-only run (also --rpc, --dump-firmware, --repair-tag-language). Keep the game on internal storage, restart the console after a failed attempt, and expect it to stay timing-sensitive: better compatibility is not a guarantee.",
+        "url": "https://gitlab.com/so1anum/ns2jb"
+      },
+      {
         "id": "firmware-dumping",
         "title": "Firmware Dumping",
         "desc": "This repository covers how to run the exploit, dump firmware, and load kaiHEN through SmileBASIC.",
