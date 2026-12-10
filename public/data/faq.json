@@ -102,7 +102,7 @@
   },
   {
     "q": "Can I update my console while using this?",
-    "a": "No, you shouldn't. Updating your console might patch the vulnerabilities used by the payloads, rendering them ineffective. Firmware <strong>23.5.0</strong> is now out and is expected to patch some or all of the current entry points, so stay on <strong>23.0.1</strong> for now if you want to keep the current exploits."
+    "a": "No, you shouldn't. Updating your console might patch the vulnerabilities used by the payloads, rendering them ineffective. Firmware newer than <strong>23.0.1</strong> is expected to patch some or all of the current entry points, so stay on <strong>23.0.1</strong> for now if you want to keep the current exploits."
   },
   {
     "q": "What can I do with this \"hack\"?",
@@ -116,7 +116,7 @@
   {
     "id": "faq-can-i-get-the-sd-support-firmware-update-without-an-sd-express",
     "q": "Can I get the SD support firmware update without an SD Express card?",
-    "a": "Yes, but be aware that this update pulls the latest firmware. Firmware <strong>23.5.0</strong> is now out and is expected to patch some or all of the current entry points, so following the <a href=\"https://gitlab.com/fuyuka-group/ns2jb-guide/-/blob/main/SD.md?ref_type=heads\" target=\"_blank\" rel=\"noopener noreferrer\">SD Card Slot Update</a> guide right now will likely take you off the exploitable firmware. Stay on <strong>23.0.1</strong> if you want to keep the currently known exploits."
+    "a": "Yes, but be aware that this update pulls the latest firmware. Firmware newer than <strong>23.0.1</strong> is expected to patch some or all of the current entry points, so following the <a href=\"https://gitlab.com/fuyuka-group/ns2jb-guide/-/blob/main/SD.md?ref_type=heads\" target=\"_blank\" rel=\"noopener noreferrer\">SD Card Slot Update</a> guide right now will likely take you off the exploitable firmware. Stay on <strong>23.0.1</strong> if you want to keep the currently known exploits."
   },
   {
     "id": "faq-how-to-update-below-23-0-1",
@@ -134,7 +134,7 @@
     "q": "Do I need to update my modded Switch 1 to transfer the save?",
     "a": [
       "Yes, it is necessary. You need to log in with the same account as your Switch 2, and the console will ask you to update before it lets you proceed. The transfer process happens locally, but the authentication requires a connection to Nintendo, so you cannot even have <strong>90dns</strong> set.",
-      "<strong>However, this is not recommended at all right now.</strong> The escalation methods have been patched for <strong>23.5.0</strong> and upwards, so updating your modded Switch 1 may take it off the exploitable firmware and break the setup you need to prepare and transfer the save in the first place. Make sure you fully understand that risk before proceeding."
+      "<strong>However, this is not recommended at all right now.</strong> The escalation methods have been patched for <strong>firmware above 23.0.1</strong>, so updating your modded Switch 1 may take it off the exploitable firmware and break the setup you need to prepare and transfer the save in the first place. Make sure you fully understand that risk before proceeding."
     ]
   },
   {
@@ -190,7 +190,7 @@
   },
   {
     "q": "Will I be able to play new games on my \"hacked\" console?",
-    "a": "Games that support <strong>23.0.1</strong> will work and run just fine, but any new games that require a later version will not be playable on your \"hacked\" console while it stays on that firmware. Now that <strong>23.5.0</strong> is out, <strong>23.0.1</strong> is the previous version, but it remains the one to stay on if you want to keep the current exploits. So don't get your hopes up too much; we just have to wait. Maybe some solution will come up eventually."
+    "a": "Games that support <strong>23.0.1</strong> will work and run just fine, but any new games that require a later version will not be playable on your \"hacked\" console while it stays on that firmware. Firmware above <strong>23.0.1</strong> is out now, so <strong>23.0.1</strong> is no longer the latest, but it remains the one to stay on if you want to keep the current exploits. So don't get your hopes up too much; we just have to wait. Maybe some solution will come up eventually."
   },
   {
     "id": "faq-will-we-be-able-to-dump-games-from-future-versions",
@@ -199,11 +199,11 @@
   },
   {
     "q": "Do we know when a new firmware update will come out?",
-    "a": "Firmware <strong>23.5.0</strong> is already out. The recommendation is not to update to it, since it is expected to patch some or all of the current entry points. Stay on <strong>23.0.1</strong> and keep <strong>90dns</strong> enabled to prevent <strong>forced updates</strong>. More updates will eventually arrive, but the advice is the same: stay blocked until new research is available."
+    "a": "Newer firmware is already out. The recommendation is not to update to it, since it is expected to patch some or all of the current entry points. Stay on <strong>23.0.1</strong> and keep <strong>90dns</strong> enabled to prevent <strong>forced updates</strong>. More updates will eventually arrive, but the advice is the same: stay blocked until new research is available."
   },
   {
     "id": "faq-is-fs-patched-for-all-entrypoints",
-    "q": "Now that FS is patched for 23.5.0 and upwards, does this mean it's patched for all entrypoints?",
+    "q": "Now that FS is patched for firmware above 23.0.1, does this mean it's patched for all entrypoints?",
     "a": [
       "<strong>FS</strong> itself, or the method for privileged escalation, is patched. But our way of running arbitrary code through the entrypoints is in many cases still possible, which may allow us to keep investigating new breaking points for elevation in the future.",
       "Even though new payloads that use FS for escalation might only work on <strong>23.0.1</strong>, new developments might still appear eventually."

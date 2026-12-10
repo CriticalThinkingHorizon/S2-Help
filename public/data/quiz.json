@@ -12,7 +12,7 @@
         "value": "lower"
       },
       {
-        "label": "23.5.0 or newer",
+        "label": "Newer than 23.0.1",
         "value": "higher"
       },
       {
@@ -48,7 +48,7 @@
       "type": "blocked",
       "title": "That firmware is patched",
       "paragraphs": [
-        "Firmware 23.5.0 and newer patches the FS escalation used by every current entrypoint. If your console is already there, there is no payload path for it right now — read the FAQs and watch the Resources page for progress.",
+        "Firmware newer than 23.0.1 patches the FS escalation used by every current entrypoint. If your console is already there, there is no payload path for it right now — read the FAQs and watch the Resources page for progress.",
         "If you have another Switch 2 still on 23.0.1 or lower, keep it there and keep it offline."
       ],
       "links": [
@@ -121,7 +121,7 @@
       ],
       "homebrewNote": "With seedsow-fs-kaihen or seedsow-semi-untethered, you can start kaiHEN from Seedsow Lullaby, then run a wide variety of native homebrew from hbmenu and greatly extend your console's capabilities.",
       "missingTitle": "You needed the modded save transfer on 23.0.1 or lower",
-      "missingText": "You need a modded save that was transferred while your console was still on 23.0.1 or lower. Doing the transfer now is not safe: it requires updating your modded Switch 1, and the escalation methods have been patched for 23.5.0 and upwards, which may break the modded setup needed to prepare and transfer the save."
+      "missingText": "You need a modded save that was transferred while your console was still on 23.0.1 or lower. Doing the transfer now is not safe: it requires updating your modded Switch 1, and the escalation methods have been patched for firmware above 23.0.1, which may break the modded setup needed to prepare and transfer the save."
     },
     {
       "id": "nora",
@@ -144,7 +144,7 @@
         "type": "progress"
       },
       "missingTitle": "You needed the modded save transfer on 23.0.1 or lower",
-      "missingText": "You need a modded save that was transferred while your console was still on 23.0.1 or lower. Doing the transfer now is not safe: it requires updating your modded Switch 1, and the escalation methods have been patched for 23.5.0 and upwards, which may break the modded setup needed to prepare and transfer the save."
+      "missingText": "You need a modded save that was transferred while your console was still on 23.0.1 or lower. Doing the transfer now is not safe: it requires updating your modded Switch 1, and the escalation methods have been patched for firmware above 23.0.1, which may break the modded setup needed to prepare and transfer the save."
     },
     {
       "id": "hamidashi",
@@ -186,7 +186,7 @@
       ],
       "homebrewNote": "With hamidashi-semi-untethered you can start kaiHEN from the Hamidashi Creative demo, then run native homebrew from hbmenu by holding R while opening a donor title.",
       "missingTitle": "You needed the modded save transfer on 23.0.1 or lower",
-      "missingText": "You need a modded save that was transferred while your console was still on 23.0.1 or lower. Doing the transfer now is not safe: it requires updating your modded Switch 1, and the escalation methods have been patched for 23.5.0 and upwards, which may break the modded setup needed to prepare and transfer the save."
+      "missingText": "You need a modded save that was transferred while your console was still on 23.0.1 or lower. Doing the transfer now is not safe: it requires updating your modded Switch 1, and the escalation methods have been patched for firmware above 23.0.1, which may break the modded setup needed to prepare and transfer the save."
     },
     {
       "id": "civ7",
@@ -228,7 +228,7 @@
         "type": "none"
       },
       "missingTitle": "You needed the modded save transfer on 23.0.1 or lower",
-      "missingText": "You need a modded save that was transferred while your console was still on 23.0.1 or lower. Doing the transfer now is not safe: it requires updating your modded Switch 1, and the escalation methods have been patched for 23.5.0 and upwards, which may break the modded setup needed to prepare and transfer the save."
+      "missingText": "You need a modded save that was transferred while your console was still on 23.0.1 or lower. Doing the transfer now is not safe: it requires updating your modded Switch 1, and the escalation methods have been patched for firmware above 23.0.1, which may break the modded setup needed to prepare and transfer the save."
     },
     {
       "id": "gravitycircuit",
@@ -242,7 +242,7 @@
         "type": "progress"
       },
       "missingTitle": "You needed the modded save transfer on 23.0.1 or lower",
-      "missingText": "You need a modded save that was transferred while your console was still on 23.0.1 or lower. Doing the transfer now is not safe: it requires updating your modded Switch 1, and the escalation methods have been patched for 23.5.0 and upwards, which may break the modded setup needed to prepare and transfer the save (for example with JKSV)."
+      "missingText": "You need a modded save that was transferred while your console was still on 23.0.1 or lower. Doing the transfer now is not safe: it requires updating your modded Switch 1, and the escalation methods have been patched for firmware above 23.0.1, which may break the modded setup needed to prepare and transfer the save (for example with JKSV)."
     },
     {
       "id": "none",

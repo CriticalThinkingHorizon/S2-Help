@@ -12,7 +12,7 @@
   "precheckHint": "kaiHEN depends on the current FS escalation methods. Confirm this before downloading anything.",
   "blocked": {
     "title": "Your console is not ready for this path yet",
-    "text": "Do not proceed yet. The current FS escalation methods are documented on firmware 23.0.1, and firmware 23.5.0 and newer are expected to patch them. If you are still on 23.0.1, enable 90DNS before connecting your console to the network and avoid updating. If your console is already above 23.0.1, there is no official way to downgrade, so stay offline and wait for new research.",
+    "text": "Do not proceed yet. The current FS escalation methods are documented on firmware 23.0.1, and firmware newer than 23.0.1 is expected to patch them. If you are still on 23.0.1, enable 90DNS before connecting your console to the network and avoid updating. If your console is already above 23.0.1, there is no official way to downgrade, so stay offline and wait for new research.",
     "resources": [
       "90dns"
     ]
