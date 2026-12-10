@@ -219,6 +219,13 @@
         "title": "Gravity Circuit",
         "desc": "General repository covering the Gravity Circuit exploit.",
         "url": "https://github.com/figurophobia/GravCirc-Switch-rce"
+      },
+      {
+        "id": "minecraft-bedrop",
+        "title": "Minecraft Bedrock — bedROP (userland entrypoint)",
+        "desc": "Minecraft Bedrock Switch entrypoint that installs a payload resource pack over local wireless play, then runs JavaScript when you press Play. It is userland-only: there is no permission-escalation (FS) payload yet.",
+        "notes": "Requires a modded Switch with Minecraft Bedrock and a Switch 2 running the Switch 1 edition of Minecraft on version 26.62, with both consoles friends and on the same local wireless network. Merge the save's games folder from the release, inject it on the modded Switch, start the exploit world on the modded console, join it from the Switch 2, then quit the world to install. Unstable reads/writes can crash the game, especially on Switch 2. If you restart the game without receiving a JavaScript payload, re-enable the resource pack under settings -> global resource packs.",
+        "url": "https://github.com/falsidge/bedROP"
       }
     ]
   },

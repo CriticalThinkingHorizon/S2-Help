@@ -48,5 +48,9 @@
   ],
   "gravitycircuit": [
     "gravitycircuit-exploit"
+  ],
+  "minecraft": [
+    "minecraft-bedrop",
+    "90dns"
   ]
 }
