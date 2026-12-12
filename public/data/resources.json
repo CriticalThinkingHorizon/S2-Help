@@ -218,7 +218,7 @@
       },
       {
         "id": "jinkies",
-        "title": "Jinki: Resurrection ' Jinkies! (semi-untethered)",
+        "title": "Jinki: Resurrection — Jinkies! (semi-untethered)",
         "desc": "Semi-untethered jailbreak for firmware 23.0.1 that uses Jinki: Resurrection (1.0.0) as the entrypoint. The game's Artemis engine runs Lua 5.1 from the save, so launching the game boots the whole chain and hands off to kaiHEN ' no extra hardware, about 30 seconds on the first run.",
         "notes": "JINKI -Infinity- is not supported: it runs on Unreal Engine 4, not Artemis. Put a current kaiHEN release on the SD card first (extract the release's sdcard/ folder to the card root: hbmenu.nro, kaihen/ and switch/ounceshell/). Install by copying the repo's save/ folder into the game's save slot with a save manager such as Checkpoint or ns2-savekit, or push it over HTTP with sh tools/deploy.sh <switch-ip> (or node tools/upload-semi-untethered.cjs --host <ip>) while the Artemis HTTP server is open on :8080. A missed run retries automatically, up to 10 attempts. Hold MINUS at the launcher for recovery mode on :8080; logs are written to sdmc:/kaihen/jinki_run.log. Experimental: keep save backups.",
         "url": "https://github.com/cpypwn/Jinkies"
