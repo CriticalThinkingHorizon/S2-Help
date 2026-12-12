@@ -196,7 +196,7 @@
       "yesOutcome": "success",
       "payloadStatus": {
         "label": "Payload status",
-        "text": "Your payload loading save is ready. You can now use CivSwitch Kit for permission escalation. The kit is still in early stages of development and requires firmware 23.0.1, the Switch 1 physical cartridge version 1.0.0, a one-time homebrew install from a modded Switch 1, and a Windows PC with both consoles wired to the same LAN. Expect roughly a 30% success rate per boot, so several reloads may be needed. Once you have an RPC connection, you can also use OunceCake-Civ7 to dump games over FTP.",
+        "text": "Your payload loading save is ready. Civ-Autoloader can now install a one-time save that boots kaiHEN automatically whenever you choose Load Game, using an ESP32-S3 board, a modded Switch 1, an already-hacked Switch 2, or a Linux PC. Alternatively, you can use CivSwitch Kit for permission escalation. Both require firmware 23.0.1 and the Switch 1 physical cartridge version 1.0.0; expect several attempts and reloads. Once you have an RPC connection, you can also use OunceCake-Civ7 to dump games over FTP.",
         "type": "done"
       },
       "availablePossibilities": [
@@ -204,7 +204,7 @@
         "Dump games",
         "Run native homebrew"
       ],
-      "homebrewNote": "With civ7-fs-kaihen or the semi-untethered CivSwitchFS-kaiHEN, you can start kaiHEN through Civilization VII, then run a wide variety of native homebrew from hbmenu and greatly extend your console's capabilities.",
+      "homebrewNote": "With Civ-Autoloader, civ7-fs-kaihen, or the semi-untethered CivSwitchFS-kaiHEN, you can start kaiHEN through Civilization VII, then run a wide variety of native homebrew from hbmenu and greatly extend your console's capabilities.",
       "futurePossibilities": [
         "Mod games",
         "Modify saves"
@@ -248,7 +248,7 @@
       "id": "minecraft",
       "label": "Minecraft Bedrock (Switch 1 edition)",
       "optionLabel": "Minecraft Bedrock (Switch 1 edition, version 26.62)",
-      "subQuestion": "Did you install the payload resource pack using a modded Switch running Minecraft Bedrock?",
+      "subQuestion": "Did you install the payload resource pack using a modded Switch or the bedROPldn LDN host?",
       "yesOutcome": "wait",
       "payloadStatus": {
         "label": "Payload status",
@@ -256,7 +256,29 @@
         "type": "progress"
       },
       "missingTitle": "You need to install the payload resource pack first",
-      "missingText": "You need a modded Switch running Minecraft Bedrock and a Switch 2 with the Switch 1 edition of Minecraft on version 26.62, both friends and on the same local wireless network. Merge the bedROP save, inject it on the modded Switch, start the exploit world, join it on the Switch 2, then quit the world to let the install finish. Unstable reads/writes can crash the game, especially on Switch 2, so several attempts may be needed."
+      "missingText": "You need a Switch 2 with the Switch 1 edition of Minecraft on version 26.62 and a way to host the exploit world over local wireless. You can inject the bedROP save on a modded Switch running Minecraft Bedrock, or run the bedROPldn LDN host on a Linux PC (Python 3.12+, a monitor-mode Wi-Fi adapter, Switch 1 prod.keys and a friend's cached NSA ID), which needs no modded Switch. Both consoles must be friends on the same local wireless network. Join the exploit world on the Switch 2, then quit it to let the install finish. Unstable reads/writes can crash the game, especially on Switch 2, so several attempts may be needed."
+    },
+    {
+      "id": "jinkies",
+      "label": "Jinki: Resurrection (Jinkies!)",
+      "optionLabel": "Jinki: Resurrection (Jinkies!)",
+      "subQuestion": "Did you install the Jinkies! save and launch Jinki: Resurrection?",
+      "yesOutcome": "success",
+      "payloadStatus": {
+        "label": "Payload status",
+        "text": "Jinkies! runs the FS exploit and starts kaiHEN straight from the game save: launch Jinki: Resurrection, wait about 30 seconds, then close the game and hold R while opening another game to reach hbmenu. A missed run retries automatically, up to 10 attempts.",
+        "type": "done"
+      },
+      "availablePossibilities": [
+        "Dump games",
+        "Dump firmware",
+        "Mod games",
+        "Modify saves",
+        "Run native homebrew"
+      ],
+      "homebrewNote": "With Jinkies! you get kaiHEN directly from Jinki: Resurrection, so native homebrew runs from hbmenu just like with the other FS entrypoints.",
+      "missingTitle": "You need to install the Jinkies! save first",
+      "missingText": "Copy the repo's save/ folder into Jinki: Resurrection's save slot with a save manager such as Checkpoint or ns2-savekit, or push it over HTTP with tools/deploy.sh while the game's Artemis server is open on :8080. JINKI -Infinity- is not supported (Unreal Engine 4, not Artemis), and a current kaiHEN release has to be on the SD card first."
     },
     {
       "id": "none",

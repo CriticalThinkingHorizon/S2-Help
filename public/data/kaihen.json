@@ -35,8 +35,9 @@
       "id": "civ7",
       "label": "Civilization VII",
       "title": "Start kaiHEN with Civilization VII",
-      "summary": "Use CivSwitch to run the FS exploit, then start kaiHEN with either the one-shot launcher or the semi-untethered CivSwitchFS-kaiHEN chain.",
+      "summary": "Use Civ-Autoloader to boot kaiHEN automatically from Load Game, or use CivSwitch to run the FS exploit and start kaiHEN with the one-shot launcher or the semi-untethered CivSwitchFS-kaiHEN chain.",
       "resources": [
+        "civ7-autoloader",
         "civ7-fs-kaihen",
         "civswitchfs-kaihen",
         "kaihen",
@@ -51,6 +52,29 @@
       "resources": [
         "seedsow-fs-kaihen",
         "seedsow-semi-untethered",
+        "kaihen",
+        "switch2-homebrew-list"
+      ]
+    },
+    {
+      "id": "hamidashi",
+      "label": "Hamidashi Creative (demo)",
+      "title": "Start kaiHEN with Hamidashi Creative",
+      "summary": "hamidashi-semi-untethered runs the FS exploit and starts kaiHEN from the demo's save. After the one-time upload it needs no PC or network.",
+      "resources": [
+        "hamidashi-semi-untethered",
+        "seedsow-nora-exploit",
+        "kaihen",
+        "switch2-homebrew-list"
+      ]
+    },
+    {
+      "id": "jinkies",
+      "label": "Jinki: Resurrection (Jinkies!)",
+      "title": "Start kaiHEN with Jinkies!",
+      "summary": "Jinkies! runs the FS exploit and starts kaiHEN straight from a Jinki: Resurrection save, with no PC or extra hardware after the one-time install.",
+      "resources": [
+        "jinkies",
         "kaihen",
         "switch2-homebrew-list"
       ]

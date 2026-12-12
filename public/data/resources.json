@@ -5,15 +5,15 @@
       {
         "id": "kaihen",
         "title": "kaiHEN (native homebrew + minimal CFW)",
-        "desc": "Homebrew environment and minimal custom firmware for Switch 2. It runs native homebrew from hbmenu and includes OunceShell, a file manager with an FTP server. The current release is 20261128.1, which adds built-in LayeredFS: game mods (RomFS and ExeFS replacement, IPS/IPS32 patches) load straight from the SD card, including for Switch 1 games.",
-        "notes": "Still a work in progress. It requires an existing Switch 2 entrypoint and an acquisition tool to start (the documented path is ns2jb's hen.cjs); do not copy the release files to the SD card yourself. It allows full access to the system and NAND, so malicious or buggy homebrew could permanently brick your console. Shipped as libkaihen in devkitPro's [ounce] pacman repo. LayeredFS mods live in sdmc:/kaihen/contents/<program-id>/ (the folder is named in sdmc:/kaihen/layeredfs/status.txt after a game's first launch); Switch 1 game mods use sdmc:/kaihen/contents/<01 ID>/.",
+        "desc": "Homebrew environment and minimal custom firmware for Switch 2. It runs native homebrew from hbmenu and includes OunceShell, a file manager with an FTP server. Current builds add built-in LayeredFS (game mods: RomFS and ExeFS replacement plus IPS/IPS32 patches, loaded from the SD card, including Switch 1 games), a settings file at sdmc:/kaihen/config/kaihen.ini, memory access for plugins through RO's ro:dmnt, JIT mapping and hbmenu's netloader.",
+        "notes": "Still a work in progress. It requires an existing Switch 2 entrypoint and an acquisition tool to start (the documented path is ns2jb's hen.cjs); do not copy the release files to the SD card yourself. It allows full access to the system and NAND, so malicious or buggy homebrew could permanently brick your console. Shipped as libkaihen in devkitPro's [ounce] pacman repo. LayeredFS mods live in sdmc:/kaihen/contents/<program-id>/ (the folder is named in sdmc:/kaihen/layeredfs/status.txt after a game's first launch); Switch 1 game mods use sdmc:/kaihen/contents/<01 ID>/. LayeredFS installs once per boot, so restart the console before starting a different kaiHEN build.",
         "url": "https://github.com/ouncebrew/kaihen"
       },
       {
         "id": "ounce-devkit",
         "title": "ounce-devkit (Switch 2 homebrew development)",
         "desc": "Switch 2 support for devkitPro, including libounce, OunceVK (Vulkan, OpenGL, and OpenGL ES), libkaihen, and a CMake toolchain. Existing Switch 1 libnx homebrew that uses OpenGL or Vulkan can be compiled for Switch 2.",
-        "notes": "Install devkitPro pacman first, then run sh install.sh: it adds the [ounce] repository (pkg.ouncebrew.org) and installs libounce, OunceVK and libkaihen. Update them like any devkitPro package with sudo dkp-pacman -Syu. Current packages: libounce 20261127, libkaihen 20261128.1, OunceVK 20261123.1. See the README for building homebrew.",
+        "notes": "Install devkitPro pacman first, then run sh install.sh: it adds the [ounce] repository (pkg.ouncebrew.org) and installs libounce, OunceVK and libkaihen. Update them like any devkitPro package with sudo dkp-pacman -Syu. The repo ships libounce, libkaihen, OunceVK and drako3d; check dkp-pacman -Ss for the current versions. See the README for building homebrew.",
         "url": "https://github.com/ouncebrew/ounce-devkit"
       },
       {
@@ -33,7 +33,7 @@
       {
         "id": "drako3d",
         "title": "drako3d (low-level 3D graphics API for homebrew)",
-        "desc": "Homebrew low-level 3D graphics API for the Switch 2's Tegra T239, modelled on deko3d: devices, queues, command buffers and explicit resource management, without a state tracker in the way. 0.5.0 is the first release.",
+        "desc": "Homebrew low-level 3D graphics API for the Switch 2's Tegra T239, modelled on deko3d: devices, queues, command buffers and explicit resource management, without a state tracker in the way.",
         "notes": "For homebrew developers, not something you install on the console. Early, so expect API changes. Its shaders are built with the uam2 compiler, and it sits on the ounce SDK next to libounce and OunceVK.",
         "url": "https://github.com/ouncebrew/drako3d"
       }
@@ -152,16 +152,23 @@
       {
         "id": "civ7-fs-kaihen",
         "title": "Civilization 7 — kaiHEN (native homebrew)",
-        "desc": "Starts kaiHEN 20261114c through Civilization VII instead of SmileBASIC, using civ7-fs and CivSwitch. Once HEN is running, hold R while opening a native game to reach hbmenu.",
-        "notes": "Requires Switch 2 firmware 23.0.1 (only tested there), Civilization VII on cartridge with CivSwitch already set up and showing \"Awaiting payload\", an SD card inserted, the extracted kaiHEN 20261114c release, and a Linux or macOS computer with a recent Node.js on the same network. Run: node engine/hen.cjs <console-ip> --dir /path/to/extracted/kaihen. HEN lasts until the console restarts.",
+        "desc": "Starts kaiHEN through Civilization VII instead of SmileBASIC, using civ7-fs and CivSwitch. Once HEN is running, hold R while opening a native game to reach hbmenu.",
+        "notes": "Requires Switch 2 firmware 23.0.1 (only tested there), Civilization VII on cartridge with CivSwitch already set up and showing \"Awaiting payload\", an SD card inserted, an extracted current kaiHEN release, and a Linux or macOS computer with a recent Node.js on the same network. Run: node engine/hen.cjs <console-ip> --dir /path/to/extracted/kaihen. HEN lasts until the console restarts.",
         "url": "https://github.com/s8n/civ7-fs-kaihen"
       },
       {
         "id": "civswitchfs-kaihen",
         "title": "Civilization 7 — CivSwitchFS-kaiHEN (semi-untethered)",
         "desc": "Semi-untethered kaiHEN loader for Civilization VII using CivSwitchFS. The chain is persisted once, and later Civ 7 launches automatically acquire FS and start kaiHEN without an RPC connection.",
-        "notes": "Tested on firmware 23.0.1 with Civilization VII 1.0.0 physical cartridge and the CivSwitch Remote JS Loader. Requires Node.js 20+ with npm, a microSD card formatted FAT32 or exFAT, a Switch 2 game, and kaiHEN 20261117.1 or the SD-shaped release from this repo. Run npm install once, then: npm run persist:chain -- <console-ip>. HEN lasts until the console restarts; after a restart, load Civ 7 again.",
+        "notes": "Tested on firmware 23.0.1 with Civilization VII 1.0.0 physical cartridge and the CivSwitch Remote JS Loader. Requires Node.js 20+ with npm, a microSD card formatted FAT32 or exFAT, a Switch 2 game, and a current kaiHEN release or the SD-shaped release from this repo. Run npm install once, then: npm run persist:chain -- <console-ip>. HEN lasts until the console restarts; after a restart, load Civ 7 again.",
         "url": "https://github.com/s8n/CivSwitchFS-kaiHEN"
+      },
+      {
+        "id": "civ7-autoloader",
+        "title": "Civilization 7 — Civ-Autoloader (automatic kaiHEN boot)",
+        "desc": "Fully automatic Civilization VII autoloader for Switch 2: install a save once, then choosing Load Game runs the userland and FS exploits and boots kaiHEN on every launch. The one-time installer can be an ESP32-S3 board (full auto, offline, with N-Hole), a second modded Switch 1, an already-hacked Switch 2 via the S2 updater NRO, or a Linux PC.",
+        "notes": "Requires firmware 23.0.1, Civilization VII 1.0.0 physical cartridge, an SD card with a current kaiHEN release, and the game's wireless lobby open during install. The ESP32 path needs your own prod.keys; the Switch 1/Switch 2 NROs do not. After the one-time save install, close Civ VII, reopen it, choose Load Game, wait for kaiHEN to boot, then close the game and hold R while opening a Switch 1 or Switch 2 game to reach hbmenu. The S2 updater NRO is the recommended way to refresh the save once kaiHEN is already running.",
+        "url": "https://github.com/SeanHeuc/civ-autoloader"
       },
       {
         "id": "moonlight-civswitch",
@@ -210,6 +217,13 @@
         "url": "https://github.com/leanne-purple/hamidashi-semi-untethered"
       },
       {
+        "id": "jinkies",
+        "title": "Jinki: Resurrection ' Jinkies! (semi-untethered)",
+        "desc": "Semi-untethered jailbreak for firmware 23.0.1 that uses Jinki: Resurrection (1.0.0) as the entrypoint. The game's Artemis engine runs Lua 5.1 from the save, so launching the game boots the whole chain and hands off to kaiHEN ' no extra hardware, about 30 seconds on the first run.",
+        "notes": "JINKI -Infinity- is not supported: it runs on Unreal Engine 4, not Artemis. Put a current kaiHEN release on the SD card first (extract the release's sdcard/ folder to the card root: hbmenu.nro, kaihen/ and switch/ounceshell/). Install by copying the repo's save/ folder into the game's save slot with a save manager such as Checkpoint or ns2-savekit, or push it over HTTP with sh tools/deploy.sh <switch-ip> (or node tools/upload-semi-untethered.cjs --host <ip>) while the Artemis HTTP server is open on :8080. A missed run retries automatically, up to 10 attempts. Hold MINUS at the launcher for recovery mode on :8080; logs are written to sdmc:/kaihen/jinki_run.log. Experimental: keep save backups.",
+        "url": "https://github.com/cpypwn/Jinkies"
+      },
+      {
         "id": "balatro-exploit",
         "title": "Balatro",
         "url": "https://github.com/Luminger/balatro-switch-rce"
@@ -226,6 +240,13 @@
         "desc": "Minecraft Bedrock Switch entrypoint that installs a payload resource pack over local wireless play, then runs JavaScript when you press Play. It is userland-only: there is no permission-escalation (FS) payload yet.",
         "notes": "Requires a modded Switch with Minecraft Bedrock and a Switch 2 running the Switch 1 edition of Minecraft on version 26.62, with both consoles friends and on the same local wireless network. Merge the save's games folder from the release, inject it on the modded Switch, start the exploit world on the modded console, join it from the Switch 2, then quit the world to install. Unstable reads/writes can crash the game, especially on Switch 2. If you restart the game without receiving a JavaScript payload, re-enable the resource pack under settings -> global resource packs.",
         "url": "https://github.com/falsidge/bedROP"
+      },
+      {
+        "id": "minecraft-bedropldn",
+        "title": "Minecraft Bedrock — bedROPldn (LDN host, no modded Switch)",
+        "desc": "Hosts the bedROP exploit over Nintendo Switch / Switch 2 local wireless (LDN) from a Linux PC, so no modded Switch is needed. On first run it downloads and configures the official Linux Bedrock Dedicated Server and copies the bundled world (and resource pack) into it.",
+        "notes": "Requires Linux with Python 3.12+, a Wi-Fi adapter that supports monitor mode and frame injection, Switch 1 prod.keys in switch/prod.keys, and a friend's NSA ID cached on the console. Install dependencies in a venv, stop NetworkManager before hosting, then run: sudo -E .venv/bin/python main.py --nsa-id <friend_nsa_id> --phy phy0. On the Switch open Minecraft, press Y (Local Network), then Play -> Friends to join; quit the world after joining to install bedROP.",
+        "url": "https://github.com/Belopode/bedROPldn"
       }
     ]
   },

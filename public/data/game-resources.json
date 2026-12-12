@@ -26,6 +26,11 @@
     "kaihen",
     "switch2-homebrew-list"
   ],
+  "jinkies": [
+    "jinkies",
+    "kaihen",
+    "switch2-homebrew-list"
+  ],
   "civ7": [
     "civ7-exploit",
     "civ7-ouncecake",
@@ -39,6 +44,7 @@
     "civhomebrew",
     "civ7-fs-kaihen",
     "civswitchfs-kaihen",
+    "civ7-autoloader",
     "switch2-homebrew-list",
     "moonlight-civswitch",
     "jellyfin-civhomebrew"
@@ -51,6 +57,7 @@
   ],
   "minecraft": [
     "minecraft-bedrop",
+    "minecraft-bedropldn",
     "90dns"
   ]
 }
