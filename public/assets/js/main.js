@@ -1,12 +1,13 @@
-import { getHash } from "./utils.js";
+import { getHash, setHash } from "./utils.js";
 import { initNavigation, showSection, sectionExists } from "./navigation.js?v=20261214b";
+import { initGlobalSearch } from "./search.js?v=20261214e";
 import { initQuiz } from "./quiz.js?v=20261104h";
 import { initKaihen } from "./kaihen.js?v=20261118e";
-import { initBrickWall } from "./brick-wall.js?v=20261214a";
+import { initBrickWall } from "./brick-wall.js?v=20261214f";
 import { initFaq } from "./faq.js";
 import { initTutorials } from "./tutorials.js?v=20261104f";
 import { initExploits } from "./exploits.js";
-import { initResources } from "./resources.js";
+import { initResources } from "./resources.js?v=20261214e";
 import { initKernelGame } from "./kernel-game.js?v=20261104l";
 import { createFaqStats } from "./faq-stats.js";
 import { initAlert } from "./alert.js";
@@ -68,6 +69,51 @@ async function boot() {
   await initResources();
   initKernelGame();
 
+  function scrollToTarget(id, block) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    requestAnimationFrame(function () {
+      target.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: block || "center"
+      });
+      target.classList.add("search-target");
+      setTimeout(function () {
+        target.classList.remove("search-target");
+      }, 1800);
+    });
+  }
+
+  function navigateFromSearch(target) {
+    if (!target || !sectionExists(target.section)) return;
+    if (target.section === "faq" && target.id) {
+      showSection("faq");
+      faq.clearSearch();
+      faq.openById(target.id);
+      setHash(target.id);
+      scrollToTarget(target.id, "center");
+      return;
+    }
+    if (target.section === "tutorials" && target.id) {
+      showSection("tutorials");
+      tutorials.openById(target.id);
+      setHash(target.id);
+      scrollToTarget(target.id, "start");
+      return;
+    }
+    showSection(target.section);
+    if (target.id) {
+      setHash(target.id);
+      scrollToTarget(target.id, "center");
+    } else {
+      setHash(target.section);
+    }
+  }
+
+  initGlobalSearch({ onNavigate: navigateFromSearch }).catch(function (error) {
+    console.error("Failed to initialize global search:", error);
+  });
+
   function applyHashState() {
     const hash = getHash();
 
@@ -84,12 +130,7 @@ async function boot() {
     if (hash.indexOf("tutorial-") === 0) {
       showSection("tutorials");
       tutorials.openById(hash);
-      const target = document.getElementById(hash);
-      if (target) {
-        requestAnimationFrame(function () {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      }
+      scrollToTarget(hash, "start");
       return;
     }
 
@@ -97,12 +138,19 @@ async function boot() {
       showSection("faq");
       faq.clearSearch();
       faq.openById(hash);
-      const target = document.getElementById(hash);
-      if (target) {
-        requestAnimationFrame(function () {
-          target.scrollIntoView({ behavior: "smooth", block: "center" });
-        });
-      }
+      scrollToTarget(hash, "center");
+      return;
+    }
+
+    if (hash.indexOf("resource-") === 0) {
+      showSection("resources");
+      scrollToTarget(hash, "center");
+      return;
+    }
+
+    if (hash.indexOf("exploit-") === 0) {
+      showSection("exploits");
+      scrollToTarget(hash, "center");
       return;
     }
 

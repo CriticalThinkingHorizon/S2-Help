@@ -315,6 +315,9 @@ export async function initBrickWall() {
 
     const ChartCtor = window.Chart;
     if (ChartCtor) {
+      const rootStyles = window.getComputedStyle(document.documentElement);
+      const surfaceColor = rootStyles.getPropertyValue("--surface").trim() || "#141414";
+      const emptyColor = rootStyles.getPropertyValue("--border-strong").trim() || "#2a2420";
       const hasData = brickEntries.length > 0;
       const dataItems = hasData ? brickEntries : [{ key: "empty", label: "No bricks", count: 1 }];
       state.brickChart = new ChartCtor(canvas.getContext("2d"), {
@@ -324,9 +327,9 @@ export async function initBrickWall() {
           datasets: [{
             data: dataItems.map(function (item) { return item.count; }),
             backgroundColor: dataItems.map(function (item, index) {
-              return hasData ? entrypointColor(item.key, index) : "#2a2420";
+              return hasData ? entrypointColor(item.key, index) : emptyColor;
             }),
-            borderColor: "#141414",
+            borderColor: surfaceColor,
             borderWidth: 2,
             hoverOffset: 6
           }]
@@ -747,6 +750,10 @@ export async function initBrickWall() {
       failConnection("Reporting is temporarily unavailable.");
     }
   }
+
+  window.addEventListener("themechange", function () {
+    if (state.stats) renderStats();
+  });
 
   await chartLoad;
 

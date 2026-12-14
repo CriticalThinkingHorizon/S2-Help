@@ -1,4 +1,4 @@
-import { el, fetchJSON } from "./utils.js";
+import { el, fetchJSON, slugify } from "./utils.js";
 
 export async function initResources() {
   const resourceGroups = await fetchJSON("data/resources.json");
@@ -8,7 +8,10 @@ export async function initResources() {
     const groupEl = el("div", { class: "resource-group" });
     groupEl.appendChild(el("h3", {}, [group.title]));
     group.items.forEach(function (item) {
-      const itemEl = el("div", { class: "resource-item" });
+      const itemEl = el("div", {
+        class: "resource-item",
+        id: "resource-" + (item.id || slugify(item.title))
+      });
       itemEl.appendChild(el("span", { class: "resource-title" }, [item.title]));
       if (item.desc) {
         itemEl.appendChild(el("span", { class: "resource-desc" }, [item.desc]));
