@@ -10,6 +10,9 @@ those components.
   <https://github.com/expressjs/express>
 - **Socket.IO** — Copyright (c) 2014-2025 Automattic. Licensed under the MIT
   License. <https://github.com/socketio/socket.io>
+- **Chart.js** — Copyright (c) 2014-2024 Chart.js Contributors. Licensed under
+  the MIT License. <https://github.com/chartjs/Chart.js> (vendored browser build
+  at `public/assets/vendor/chart.umd.min.js`)
 
 The full text of the MIT License is available in the project's `LICENSE` file
 and in each package's repository.

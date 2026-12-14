@@ -67,13 +67,21 @@ const SCHEMA = [
 class PollUnavailableError extends Error {}
 class PollNotFoundError extends Error {}
 
+const SCHEMA_TABLES = ["polls", "poll_questions", "poll_options", "poll_responses", "poll_answers"];
+
 let initialized = null;
 const seededPolls = new Map();
 
 async function ensureSchema() {
   const pool = getPool();
-  for (const statement of SCHEMA) {
-    await pool.query(statement);
+  const [rows] = await pool.query("SHOW TABLES");
+  const existing = new Set(rows.map(function (row) {
+    return Object.values(row)[0];
+  }));
+  for (let index = 0; index < SCHEMA.length; index++) {
+    if (!existing.has(SCHEMA_TABLES[index])) {
+      await pool.query(SCHEMA[index]);
+    }
   }
 }
 
@@ -97,40 +105,83 @@ async function seedPoll(definition) {
   const [pollRows] = await pool.execute("SELECT id FROM polls WHERE slug = ? LIMIT 1", [definition.slug]);
   const pollId = pollRows[0].id;
 
-  const questions = new Map();
-  const questionList = [];
-
-  for (const [index, question] of definition.questions.entries()) {
-    const questionConfig = JSON.stringify({ type: question.type });
+  if (definition.questions.length) {
+    const questionPlaceholders = [];
+    const questionParams = [];
+    for (const [index, question] of definition.questions.entries()) {
+      questionPlaceholders.push("(?, ?, ?, ?, ?, ?, ?)");
+      questionParams.push(
+        crypto.randomUUID(),
+        pollId,
+        question.key,
+        question.prompt,
+        question.type,
+        index,
+        JSON.stringify({ type: question.type })
+      );
+    }
     await pool.execute(
       `INSERT INTO poll_questions (id, poll_id, question_key, prompt, type, sort_order, config)
-       VALUES (?, ?, ?, ?, ?, ?, ?)
+       VALUES ${questionPlaceholders.join(", ")}
        ON DUPLICATE KEY UPDATE prompt = VALUES(prompt), type = VALUES(type),
          sort_order = VALUES(sort_order), config = VALUES(config)`,
-      [crypto.randomUUID(), pollId, question.key, question.prompt, question.type, index, questionConfig]
+      questionParams
     );
+  }
 
-    const [questionRows] = await pool.execute(
-      "SELECT id FROM poll_questions WHERE poll_id = ? AND question_key = ? LIMIT 1",
-      [pollId, question.key]
-    );
-    const questionId = questionRows[0].id;
-    const options = [];
+  const [questionRows] = await pool.execute(
+    "SELECT id, question_key FROM poll_questions WHERE poll_id = ?",
+    [pollId]
+  );
+  const questionIds = new Map(questionRows.map(function (row) {
+    return [row.question_key, row.id];
+  }));
 
-    for (const [optionIndex, option] of question.options.entries()) {
-      await pool.execute(
-        `INSERT INTO poll_options (id, question_id, option_key, label, sort_order, metadata)
-         VALUES (?, ?, ?, ?, ?, NULL)
-         ON DUPLICATE KEY UPDATE label = VALUES(label), sort_order = VALUES(sort_order)`,
-        [crypto.randomUUID(), questionId, option.key, option.label, optionIndex]
+  const optionPlaceholders = [];
+  const optionParams = [];
+  for (const question of definition.questions) {
+    const questionId = questionIds.get(question.key);
+    for (const [index, option] of question.options.entries()) {
+      optionPlaceholders.push("(?, ?, ?, ?, ?, NULL)");
+      optionParams.push(
+        crypto.randomUUID(),
+        questionId,
+        option.key,
+        option.label,
+        index
       );
-      const [optionRows] = await pool.execute(
-        "SELECT id FROM poll_options WHERE question_id = ? AND option_key = ? LIMIT 1",
-        [questionId, option.key]
-      );
-      options.push({ ...option, id: optionRows[0].id });
     }
+  }
+  if (optionPlaceholders.length) {
+    await pool.execute(
+      `INSERT INTO poll_options (id, question_id, option_key, label, sort_order, metadata)
+       VALUES ${optionPlaceholders.join(", ")}
+       ON DUPLICATE KEY UPDATE label = VALUES(label), sort_order = VALUES(sort_order)`,
+      optionParams
+    );
+  }
 
+  const [optionRows] = await pool.execute(
+    `SELECT o.id, o.question_id, o.option_key
+     FROM poll_options o
+     JOIN poll_questions q ON q.id = o.question_id
+     WHERE q.poll_id = ?`,
+    [pollId]
+  );
+  const optionIds = new Map(optionRows.map(function (row) {
+    return [row.question_id + ":" + row.option_key, row.id];
+  }));
+
+  const questions = new Map();
+  const questionList = [];
+  for (const question of definition.questions) {
+    const questionId = questionIds.get(question.key);
+    const options = question.options.map(function (option) {
+      return {
+        ...option,
+        id: optionIds.get(questionId + ":" + option.key)
+      };
+    });
     const seededQuestion = {
       ...question,
       id: questionId,

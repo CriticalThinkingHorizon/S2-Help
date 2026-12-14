@@ -2,6 +2,43 @@ import { el, fetchJSON } from "./utils.js";
 
 const POLL_SLUG = "brick-wall";
 const DEVICE_KEY = "s2-brick-wall-device-id";
+const CHART_SCRIPT = "assets/vendor/chart.umd.min.js?v=4.6.3";
+
+const ENTRYPOINT_COLORS = {
+  smilebasic: "#4f8cff",
+  civ7: "#f5a623",
+  seedsow: "#7ad48a",
+  hamidashi: "#e879a8",
+  jinkies: "#a78bfa",
+  minecraft: "#9c7a54"
+};
+const FALLBACK_COLORS = ["#4f8cff", "#f5a623", "#7ad48a", "#e879a8", "#a78bfa", "#9c7a54", "#64b5f6", "#ff8a65"];
+
+function entrypointColor(key, index) {
+  return ENTRYPOINT_COLORS[key] || FALLBACK_COLORS[index % FALLBACK_COLORS.length];
+}
+
+let chartJsPromise = null;
+
+function loadChartJS() {
+  if (window.Chart) return Promise.resolve(window.Chart);
+  if (chartJsPromise) return chartJsPromise;
+  chartJsPromise = new Promise(function (resolve, reject) {
+    const script = document.createElement("script");
+    script.src = CHART_SCRIPT;
+    script.async = true;
+    script.onload = function () {
+      if (window.Chart) resolve(window.Chart);
+      else reject(new Error("Chart.js did not load"));
+    };
+    script.onerror = function () {
+      chartJsPromise = null;
+      reject(new Error("Chart.js failed to load"));
+    };
+    document.head.appendChild(script);
+  });
+  return chartJsPromise;
+}
 
 function createDeviceId() {
   if (window.crypto && typeof window.crypto.randomUUID === "function") {
@@ -113,6 +150,36 @@ function renderAnswerSummary(answers, config) {
   return list;
 }
 
+function renderBrickWall(wall, bricks) {
+  wall.innerHTML = "";
+  const styles = window.getComputedStyle(wall);
+  const gap = parseFloat(styles.getPropertyValue("--mortar")) || 4;
+  const brickWidth = parseFloat(styles.getPropertyValue("--brick-w")) || 44;
+  const paddingX = (parseFloat(styles.paddingLeft) || 0) + (parseFloat(styles.paddingRight) || 0);
+  const innerWidth = Math.max(brickWidth, wall.clientWidth - paddingX);
+  const baseColumns = Math.max(1, Math.floor((innerWidth + gap) / (brickWidth + gap)));
+  let brickIndex = 0;
+  let rowIndex = 0;
+
+  while (brickIndex < bricks.length) {
+    const offset = rowIndex % 2 === 1;
+    const columns = offset ? baseColumns + 1 : baseColumns;
+    const course = el("div", { class: "brickwall-course" + (offset ? " is-offset" : "") });
+    for (let column = 0; column < columns && brickIndex < bricks.length; column++, brickIndex++) {
+      const brick = bricks[brickIndex];
+      const date = new Date(brick.createdAt);
+      const label = brick.entrypointLabel + " — " + (isNaN(date.getTime()) ? brick.createdAt : date.toLocaleDateString());
+      course.appendChild(el("span", {
+        class: "brickwall-brick brickwall-brick-" + brick.entrypoint + " brickwall-tone-" + (brickIndex % 4),
+        title: label,
+        "aria-label": label
+      }));
+    }
+    wall.appendChild(course);
+    rowIndex++;
+  }
+}
+
 export async function initBrickWall() {
   const root = document.getElementById("brickwall-content");
   if (!root) return;
@@ -145,8 +212,14 @@ export async function initBrickWall() {
     submitting: false,
     error: null,
     retries: 0,
-    retryTimer: null
+    retryTimer: null,
+    brickChart: null,
+    wallObserver: null
   };
+
+  const chartLoad = loadChartJS().catch(function () {
+    return null;
+  });
 
   const intro = el("div", { class: "brickwall-intro" });
   intro.appendChild(el("p", { class: "kaihen-intro" }, [config.description]));
@@ -163,6 +236,14 @@ export async function initBrickWall() {
   root.appendChild(statsPanel);
 
   function renderStats() {
+    if (state.brickChart) {
+      state.brickChart.destroy();
+      state.brickChart = null;
+    }
+    if (state.wallObserver) {
+      state.wallObserver.disconnect();
+      state.wallObserver = null;
+    }
     statsPanel.innerHTML = "";
     const stats = state.stats;
     if (!stats) {
@@ -173,6 +254,7 @@ export async function initBrickWall() {
     }
 
     const labels = config.labels || {};
+    const overview = el("div", { class: "brickwall-overview" });
     const cards = el("div", { class: "brickwall-stat-grid" });
     [
       { label: labels.bricked || "Bricked consoles", value: stats.bricked },
@@ -184,24 +266,116 @@ export async function initBrickWall() {
       card.appendChild(el("span", { class: "brickwall-stat-label" }, [item.label]));
       cards.appendChild(card);
     });
-    statsPanel.appendChild(cards);
+    overview.appendChild(cards);
 
-    const breakdown = el("div", { class: "brickwall-breakdown" });
-    breakdown.appendChild(el("h4", {}, [labels.entrypoints || "Bricked by entrypoint"]));
-    stats.brickedByEntrypoint.forEach(function (item) {
-      const row = el("div", { class: "brickwall-bar-row" });
-      const heading = el("div", { class: "brickwall-bar-heading" });
-      heading.appendChild(el("span", {}, [item.label]));
-      heading.appendChild(el("span", {}, [String(item.count)]));
-      row.appendChild(heading);
-      const progress = el("progress", { class: "brickwall-bar", max: "100", value: String(stats.bricked > 0 ? Math.round(item.count / stats.bricked * 100) : 0) });
-      row.appendChild(progress);
-      breakdown.appendChild(row);
+    const brickEntries = (stats.brickedByEntrypoint || [])
+      .filter(function (item) { return item.count > 0; })
+      .slice()
+      .sort(function (a, b) { return b.count - a.count; });
+    const brickTotal = stats.bricked || brickEntries.reduce(function (sum, item) {
+      return sum + item.count;
+    }, 0);
+
+    const chartCard = el("div", { class: "brickwall-chart-card" });
+    chartCard.appendChild(el("h4", {}, [labels.entrypoints || "Bricked by entrypoint"]));
+    const chartBody = el("div", { class: "brickwall-chart-body" });
+    const chartWrap = el("div", { class: "brickwall-chart-wrap" });
+    const canvas = el("canvas", {
+      role: "img",
+      "aria-label": "Donut chart of bricked consoles by entrypoint"
     });
-    statsPanel.appendChild(breakdown);
+    chartWrap.appendChild(canvas);
+    const center = el("div", { class: "brickwall-chart-center" });
+    center.appendChild(el("span", { class: "brickwall-chart-total" }, [String(brickTotal)]));
+    center.appendChild(el("span", { class: "brickwall-chart-caption" }, ["bricks"]));
+    chartWrap.appendChild(center);
+    chartBody.appendChild(chartWrap);
+
+    const chartLegend = el("div", { class: "brickwall-chart-legend" });
+    if (brickEntries.length) {
+      brickEntries.forEach(function (item) {
+        const entry = el("div", { class: "brickwall-chart-legend-item" });
+        entry.appendChild(el("span", { class: "brickwall-swatch brickwall-brick-" + item.key }));
+        entry.appendChild(el("span", { class: "brickwall-chart-legend-label" }, [item.label]));
+        const pct = brickTotal > 0 ? Math.round(item.count / brickTotal * 1000) / 10 : 0;
+        entry.appendChild(el("span", { class: "brickwall-chart-legend-count" }, [
+          item.count + " (" + pct + "%)"
+        ]));
+        chartLegend.appendChild(entry);
+      });
+    } else {
+      chartLegend.appendChild(el("p", { class: "brickwall-chart-empty" }, [
+        labels.wallEmpty || "No bricks yet. Keep it that way."
+      ]));
+    }
+    chartBody.appendChild(chartLegend);
+    chartCard.appendChild(chartBody);
+    overview.appendChild(chartCard);
+    statsPanel.appendChild(overview);
+
+    const ChartCtor = window.Chart;
+    if (ChartCtor) {
+      const hasData = brickEntries.length > 0;
+      const dataItems = hasData ? brickEntries : [{ key: "empty", label: "No bricks", count: 1 }];
+      state.brickChart = new ChartCtor(canvas.getContext("2d"), {
+        type: "doughnut",
+        data: {
+          labels: dataItems.map(function (item) { return item.label; }),
+          datasets: [{
+            data: dataItems.map(function (item) { return item.count; }),
+            backgroundColor: dataItems.map(function (item, index) {
+              return hasData ? entrypointColor(item.key, index) : "#2a2420";
+            }),
+            borderColor: "#141414",
+            borderWidth: 2,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "70%",
+          animation: { duration: 450 },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              enabled: hasData,
+              callbacks: {
+                label: function (context) {
+                  const value = context.parsed || 0;
+                  const total = context.dataset.data.reduce(function (sum, item) {
+                    return sum + item;
+                  }, 0);
+                  const pct = total > 0 ? Math.round(value / total * 1000) / 10 : 0;
+                  return " " + context.label + ": " + value + " (" + pct + "%)";
+                }
+              }
+            }
+          }
+        }
+      });
+    } else {
+      const fallback = el("div", { class: "brickwall-breakdown" });
+      fallback.appendChild(el("h4", {}, [labels.entrypoints || "Bricked by entrypoint"]));
+      (stats.brickedByEntrypoint || []).forEach(function (item) {
+        const row = el("div", { class: "brickwall-bar-row" });
+        const heading = el("div", { class: "brickwall-bar-heading" });
+        heading.appendChild(el("span", {}, [item.label]));
+        heading.appendChild(el("span", {}, [String(item.count)]));
+        row.appendChild(heading);
+        const progress = el("progress", {
+          class: "brickwall-bar",
+          max: "100",
+          value: String(brickTotal > 0 ? Math.round(item.count / brickTotal * 100) : 0)
+        });
+        row.appendChild(progress);
+        fallback.appendChild(row);
+      });
+      statsPanel.appendChild(fallback);
+    }
 
     if (Array.isArray(stats.workingByEntrypoint) && stats.workingByEntrypoint.length) {
-      const workingBreakdown = el("div", { class: "brickwall-breakdown" });
+      const workingBreakdown = el("div", { class: "brickwall-breakdown brickwall-working-breakdown" });
       const workingTotal = stats.workingByEntrypoint.reduce(function (sum, item) {
         return sum + item.count;
       }, 0);
@@ -212,7 +386,11 @@ export async function initBrickWall() {
         heading.appendChild(el("span", {}, [item.label]));
         heading.appendChild(el("span", {}, [String(item.count)]));
         row.appendChild(heading);
-        const progress = el("progress", { class: "brickwall-bar", max: "100", value: String(workingTotal > 0 ? Math.round(item.count / workingTotal * 100) : 0) });
+        const progress = el("progress", {
+          class: "brickwall-bar",
+          max: "100",
+          value: String(workingTotal > 0 ? Math.round(item.count / workingTotal * 100) : 0)
+        });
         row.appendChild(progress);
         workingBreakdown.appendChild(row);
       });
@@ -226,21 +404,34 @@ export async function initBrickWall() {
     wallBox.appendChild(wallHeading);
 
     if (!stats.bricks.length) {
-      wallBox.appendChild(el("p", { class: "brickwall-empty" }, [
+      const emptyWall = el("div", {
+        class: "brickwall-wall brickwall-wall-empty",
+        role: "img",
+        "aria-label": "Brick wall of reported bricked consoles"
+      });
+      emptyWall.appendChild(el("p", { class: "brickwall-empty" }, [
         labels.wallEmpty || "No bricks yet. Keep it that way."
       ]));
+      wallBox.appendChild(emptyWall);
     } else {
-      const wall = el("div", { class: "brickwall-wall", role: "img", "aria-label": "Brick wall of reported bricked consoles" });
-      stats.bricks.forEach(function (brick) {
-        const date = new Date(brick.createdAt);
-        const label = brick.entrypointLabel + " — " + (isNaN(date.getTime()) ? brick.createdAt : date.toLocaleDateString());
-        wall.appendChild(el("span", {
-          class: "brickwall-brick brickwall-brick-" + brick.entrypoint,
-          title: label,
-          "aria-label": label
-        }));
+      const wall = el("div", {
+        class: "brickwall-wall",
+        role: "img",
+        "aria-label": "Brick wall of reported bricked consoles"
       });
       wallBox.appendChild(wall);
+      renderBrickWall(wall, stats.bricks);
+      if (typeof ResizeObserver === "function") {
+        let lastWidth = wall.clientWidth;
+        const observer = new ResizeObserver(function () {
+          const width = wall.clientWidth;
+          if (!width || width === lastWidth) return;
+          lastWidth = width;
+          renderBrickWall(wall, stats.bricks);
+        });
+        observer.observe(wall);
+        state.wallObserver = observer;
+      }
       if (stats.bricked > stats.bricks.length) {
         wallBox.appendChild(el("p", { class: "brickwall-note" }, [
           "Showing the latest " + stats.bricks.length + " of " + stats.bricked + " bricks."
@@ -556,6 +747,8 @@ export async function initBrickWall() {
       failConnection("Reporting is temporarily unavailable.");
     }
   }
+
+  await chartLoad;
 
   try {
     const statsResponse = await fetch("polls/" + POLL_SLUG + "/stats", {
