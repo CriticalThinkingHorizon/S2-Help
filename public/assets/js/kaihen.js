@@ -39,6 +39,22 @@ function renderResources(container, ids, resourceIndex) {
   container.appendChild(box);
 }
 
+function renderSafety(container, safety, resourceIndex) {
+  if (!safety) return;
+  const box = el("div", { class: "payload-status status-none" });
+  box.appendChild(el("span", { class: "status-label" }, [safety.label]));
+  const links = (safety.resources || [])
+    .map(function (id) {
+      return resolveResourceRef(id, resourceIndex);
+    })
+    .filter(Boolean);
+  const linkHtml = links.map(function (link) {
+    return ' <a href="' + link.url + '" target="_blank" rel="noopener noreferrer">' + link.title + "</a>";
+  }).join("");
+  box.appendChild(el("span", { html: safety.text + linkHtml }));
+  container.appendChild(box);
+}
+
 function renderBack(container, label, onClick) {
   const row = el("div", { class: "nav-row" });
   const button = el("button", { class: "btn-secondary", type: "button" }, [label]);
@@ -63,6 +79,8 @@ function renderIntro(root, data, resourceIndex) {
   warning.appendChild(el("span", { class: "status-label" }, ["Warning"]));
   warning.appendChild(el("span", {}, [data.warning]));
   info.appendChild(warning);
+
+  renderSafety(info, data.safety, resourceIndex);
 
   renderResources(info, data.resources, resourceIndex);
 
@@ -172,6 +190,7 @@ export async function initKaihen() {
       " " + entrypoint.title
     ]));
     box.appendChild(el("p", {}, [entrypoint.summary]));
+    renderSafety(box, data.safety, resourceIndex);
     renderResources(box, entrypoint.resources, resourceIndex);
     renderBack(box, "<< Start over", function () {
       state.step = "precheck";

@@ -8,14 +8,16 @@
     "smilebasic-exploit",
     "smilebasic-mac2jb",
     "kaihen",
-    "switch2-homebrew-list"
+    "switch2-homebrew-list",
+    "cheeky-nands"
   ],
   "seedsow": [
     "seedsow-nora-exploit",
     "seedsow-fs-kaihen",
     "seedsow-semi-untethered",
     "kaihen",
-    "switch2-homebrew-list"
+    "switch2-homebrew-list",
+    "cheeky-nands"
   ],
   "nora": [
     "seedsow-nora-exploit"
@@ -24,12 +26,14 @@
     "seedsow-nora-exploit",
     "hamidashi-semi-untethered",
     "kaihen",
-    "switch2-homebrew-list"
+    "switch2-homebrew-list",
+    "cheeky-nands"
   ],
   "jinkies": [
     "jinkies",
     "kaihen",
-    "switch2-homebrew-list"
+    "switch2-homebrew-list",
+    "cheeky-nands"
   ],
   "civ7": [
     "civ7-exploit",
@@ -47,7 +51,8 @@
     "civ7-autoloader",
     "switch2-homebrew-list",
     "moonlight-civswitch",
-    "jellyfin-civhomebrew"
+    "jellyfin-civhomebrew",
+    "cheeky-nands"
   ],
   "balatro": [
     "balatro-exploit"

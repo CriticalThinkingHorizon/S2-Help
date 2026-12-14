@@ -10,6 +10,13 @@
         "url": "https://github.com/ouncebrew/kaihen"
       },
       {
+        "id": "cheeky-nands",
+        "title": "cheeky-nands (NAND backup dumper)",
+        "desc": "Switch 2 homebrew to read NAND partitions and dump them to the SD card or over the network to a PC. With kaiHEN running, it lets you keep a raw backup before doing anything risky.",
+        "notes": "Copy the Switch 2 NRO to /switch/ on the SD card and launch it from hbmenu. On Switch 2, dump partitions 0 (BootPartition1Root, LUN0), 10 (BootPartition2Root, LUN1) and 20 (UserDataRoot), which could be used to reconstruct the UFS contents after a brick; the boot partitions are decrypted while UserDataRoot is encrypted and is about 256 GB, so it needs plenty of free space and roughly an hour over gigabit Ethernet (2-6 hours over Wi-Fi). Dump to sdmc:/cheeky-nands/ or enable the network reader (ZR, port 28900) and pull with net_pull.py, then validate with verify. Compress the dump afterwards (for example with zstd). Partitions 28/30/31/33 are locked on Switch 2; 28 (PRODINFOF) is copied as files instead of raw bytes. There is currently no software-based way to restore a NAND backup: treat this as a better repair path (in theory the raw partitions can be written back to the NAND chip with a hardware programmer by an expert), not a guaranteed recovery.",
+        "url": "https://github.com/s8n/cheeky-nands"
+      },
+      {
         "id": "ounce-devkit",
         "title": "ounce-devkit (Switch 2 homebrew development)",
         "desc": "Switch 2 support for devkitPro, including libounce, OunceVK (Vulkan, OpenGL, and OpenGL ES), libkaihen, and a CMake toolchain. Existing Switch 1 libnx homebrew that uses OpenGL or Vulkan can be compiled for Switch 2.",

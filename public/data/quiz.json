@@ -69,6 +69,11 @@
     "Modify saves",
     "Run native homebrew"
   ],
+  "safetyNotice": {
+    "label": "Back up your NAND before critical operations",
+    "text": "As soon as an FS-capable path such as kaiHEN is running, back up your NAND with <strong>cheeky-nands</strong> before modifying the system, running risky homebrew, or doing anything else that could brick the console. There is currently no software-based way to restore a NAND backup, but a raw dump is still a better repair path than none: in theory the partitions can be written back directly to the NAND chip with a hardware programmer by an expert. Do not skip it just because restoration is not guaranteed.",
+    "resource": "cheeky-nands"
+  },
   "games": [
     {
       "id": "smilebasic",

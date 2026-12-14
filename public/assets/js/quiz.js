@@ -311,6 +311,19 @@ export async function initQuiz() {
     container.appendChild(box);
   }
 
+  function renderSafetyNotice(container) {
+    const notice = data.safetyNotice;
+    if (!notice) return;
+    const box = el("div", { class: "payload-status status-none" });
+    box.appendChild(el("span", { class: "status-label" }, [notice.label]));
+    const link = notice.resource ? resolveResourceRef(notice.resource, resourceIndex) : null;
+    const linkHtml = link
+      ? ' <a href="' + link.url + '" target="_blank" rel="noopener noreferrer">' + link.title + "</a>"
+      : "";
+    box.appendChild(el("span", { html: notice.text + linkHtml }));
+    container.appendChild(box);
+  }
+
   function renderVersionDisclaimer(container, game) {
     if (!game.versionDisclaimer || !state.version) return;
     const text = game.versionDisclaimer[state.version];
@@ -363,6 +376,7 @@ export async function initQuiz() {
       ]));
     }
 
+    renderSafetyNotice(box);
     renderRelatedResources(box, game.id);
     quizCard.appendChild(box);
   }
@@ -382,6 +396,7 @@ export async function initQuiz() {
     box.appendChild(el("p", {}, [
       "Those are the only things possible anyway as a normal user without tinkering too much, and a lot of new stuff will be released in the future for you to take advantage of all the possibilities in your console (Probably)."
     ]));
+    renderSafetyNotice(box);
     renderRelatedResources(box, game.id);
     quizCard.appendChild(box);
   }

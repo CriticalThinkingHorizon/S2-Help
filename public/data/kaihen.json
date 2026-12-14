@@ -7,7 +7,14 @@
     "Run homebrew apps and plugins built with the Switch 2 devkit",
     "Greatly extend what your console can do beyond the stock firmware"
   ],
-  "warning": "kaiHEN is still a work in progress. It allows full access to the system, including the NAND, so malicious or buggy homebrew could permanently brick your console. There is no NAND restore method.",
+  "warning": "kaiHEN is still a work in progress. It allows full access to the system, including the NAND, so malicious or buggy homebrew could permanently brick your console. There is currently no software-based NAND restore method.",
+  "safety": {
+    "label": "Back up your NAND before critical operations",
+    "text": "Before modifying anything or running risky homebrew, dump your NAND with <strong>cheeky-nands</strong> from hbmenu. A NAND backup cannot currently be restored from software, so this is not a guaranteed recovery, but it is a better repair path than none: in theory the raw partitions can be written back directly to the NAND chip with a hardware programmer by an expert.",
+    "resources": [
+      "cheeky-nands"
+    ]
+  },
   "precheckQuestion": "Are you on firmware 23.0.1 with 90DNS enabled?",
   "precheckHint": "kaiHEN depends on the current FS escalation methods. Confirm this before downloading anything.",
   "blocked": {
@@ -90,6 +97,7 @@
     ]
   },
   "resources": [
-    "switch2-homebrew-list"
+    "switch2-homebrew-list",
+    "cheeky-nands"
   ]
 }
