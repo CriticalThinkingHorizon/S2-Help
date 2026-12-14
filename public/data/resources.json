@@ -244,16 +244,23 @@
       {
         "id": "minecraft-bedrop",
         "title": "Minecraft Bedrock — bedROP (userland entrypoint)",
-        "desc": "Minecraft Bedrock Switch entrypoint that installs a payload resource pack over local wireless play, then runs JavaScript when you press Play. It is userland-only: there is no permission-escalation (FS) payload yet.",
-        "notes": "Requires a modded Switch with Minecraft Bedrock and a Switch 2 running the Switch 1 edition of Minecraft on version 26.62, with both consoles friends and on the same local wireless network. Merge the save's games folder from the release, inject it on the modded Switch, start the exploit world on the modded console, join it from the Switch 2, then quit the world to install. Unstable reads/writes can crash the game, especially on Switch 2. If you restart the game without receiving a JavaScript payload, re-enable the resource pack under settings -> global resource packs.",
+        "desc": "Minecraft Bedrock Switch entrypoint that installs a payload resource pack over local wireless play, then runs JavaScript when you press Play. The base entrypoint is userland-only; the separate bedROPfs-kaiHEN project adds an experimental FS escalation and kaiHEN chain that is not recommended at all and carries a high risk of bricking your console.",
+        "notes": "Requires a modded Switch with Minecraft Bedrock and a Switch 2 running the Switch 1 edition of Minecraft on version 26.62, with both consoles friends and on the same local wireless network. Merge the save's games folder from the release, inject it on the modded Switch, start the exploit world on the modded console, join it from the Switch 2, then quit the world to install. Unstable reads/writes can crash the game, especially on Switch 2. If you restart the game without receiving a JavaScript payload, re-enable the resource pack under settings -> global resource packs. A persistent FS/kaiHEN path is available through bedROPfs-kaiHEN, but it is experimental, not recommended at all, and has a high risk of bricking the console.",
         "url": "https://github.com/falsidge/bedROP"
       },
       {
         "id": "minecraft-bedropldn",
         "title": "Minecraft Bedrock — bedROPldn (LDN host, no modded Switch)",
         "desc": "Hosts the bedROP exploit over Nintendo Switch / Switch 2 local wireless (LDN) from a Linux PC, so no modded Switch is needed. On first run it downloads and configures the official Linux Bedrock Dedicated Server and copies the bundled world (and resource pack) into it.",
-        "notes": "Requires Linux with Python 3.12+, a Wi-Fi adapter that supports monitor mode and frame injection, Switch 1 prod.keys in switch/prod.keys, and a friend's NSA ID cached on the console. Install dependencies in a venv, stop NetworkManager before hosting, then run: sudo -E .venv/bin/python main.py --nsa-id <friend_nsa_id> --phy phy0. On the Switch open Minecraft, press Y (Local Network), then Play -> Friends to join; quit the world after joining to install bedROP.",
+        "notes": "Requires Linux with Python 3.12+, a Wi-Fi adapter that supports monitor mode and frame injection, Switch 1 prod.keys in switch/prod.keys, and a friend's NSA ID cached on the console. Install dependencies in a venv, stop NetworkManager before hosting, then run: sudo -E .venv/bin/python main.py --nsa-id <friend_nsa_id> --phy phy0. On the Switch open Minecraft, press Y (Local Network), then Play -> Friends to join; quit the world after joining to install bedROP. It can also install the BedROP runner used by bedROPfs-kaiHEN, which is not recommended at all and carries a high risk of brick.",
         "url": "https://github.com/Belopode/bedROPldn"
+      },
+      {
+        "id": "minecraft-bedropfs-kaihen",
+        "title": "Minecraft Bedrock — bedROPfs-kaiHEN (FS escalation + kaiHEN)",
+        "desc": "Persistent on-device CivSwitchFS → kaiHEN chain for Minecraft Bedrock on firmware 23.0.1, delivered through BedROP resource-pack subpacks. After a one-time deploy from a PC, launching the game boots into kaiHEN with no PC or network needed on later runs. NOT RECOMMENDED AT ALL — HIGH RISK OF BRICK: this is unsafe research tooling.",
+        "notes": "NOT RECOMMENDED AT ALL. HIGH RISK OF BRICK: experimental research tooling provided as-is, with no support or warranty; back up your NAND with cheeky-nands first if you can. Requires firmware 23.0.1, Minecraft Bedrock v1.26.62 (Switch 1 edition) with the BedROP runner installed, the kaiHEN-20261201-civswitchfs release (the only tested release) copied to the SD card, and its /kaihen/payload.js overwritten with the custom kaihen/kaihen-payload.js from this repo. One-time deploy from a PC on the same network: python3 persist/persist_send.py <console-ip>. The deploy validates the whole candidate set before writing and commits once; fully restart Minecraft afterwards. The FS-kaiHEN subpack is the default slider position; Net Runner is the rollback/listener mode, and changing subpacks requires a full game close and reopen.",
+        "url": "https://github.com/CanadaBry/bedROPfs-kaiHEN"
       }
     ]
   },

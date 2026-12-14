@@ -35,6 +35,18 @@
         {
           "key": "seedsow",
           "label": "Seedsow Lullaby"
+        },
+        {
+          "key": "hamidashi",
+          "label": "Hamidashi Creative (demo)"
+        },
+        {
+          "key": "jinkies",
+          "label": "Jinki: Resurrection (Jinkies!)"
+        },
+        {
+          "key": "minecraft",
+          "label": "Minecraft Bedrock (Switch 1 edition)"
         }
       ]
     },
@@ -69,6 +81,18 @@
         {
           "key": "seedsow",
           "label": "Seedsow Lullaby"
+        },
+        {
+          "key": "hamidashi",
+          "label": "Hamidashi Creative (demo)"
+        },
+        {
+          "key": "jinkies",
+          "label": "Jinki: Resurrection (Jinkies!)"
+        },
+        {
+          "key": "minecraft",
+          "label": "Minecraft Bedrock (Switch 1 edition)"
         }
       ]
     }

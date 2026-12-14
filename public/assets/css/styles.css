@@ -1212,6 +1212,15 @@
   .brickwall-brick-seedsow{
     background:#7ad48a;
   }
+  .brickwall-brick-hamidashi{
+    background:#e879a8;
+  }
+  .brickwall-brick-jinkies{
+    background:#a78bfa;
+  }
+  .brickwall-brick-minecraft{
+    background:#9c7a54;
+  }
   .brickwall-legend{
     display:flex;
     flex-wrap:wrap;

@@ -254,14 +254,26 @@
       "label": "Minecraft Bedrock (Switch 1 edition)",
       "optionLabel": "Minecraft Bedrock (Switch 1 edition, version 26.62)",
       "subQuestion": "Did you install the payload resource pack using a modded Switch or the bedROPldn LDN host?",
-      "yesOutcome": "wait",
+      "yesOutcome": "success",
       "payloadStatus": {
         "label": "Payload status",
-        "text": "BedROP provides a userland payload: a resource pack that runs JavaScript when you press Play. It can run code inside the game, but there is still no payload for permission escalation (no FS payload), so native homebrew and system-level access are not available yet.",
+        "text": "BedROP provides a userland payload: a resource pack that runs JavaScript when you press Play. An FS escalation and kaiHEN path is now available through bedROPfs-kaiHEN, which delivers a persistent on-device CivSwitchFS → kaiHEN chain via resource-pack subpacks on firmware 23.0.1. It is NOT RECOMMENDED AT ALL: it is experimental research tooling with a HIGH RISK OF BRICKING your console.",
         "type": "progress"
       },
+      "availablePossibilities": [
+        "Dump games",
+        "Dump firmware",
+        "Mod games",
+        "Modify saves",
+        "Run native homebrew"
+      ],
+      "homebrewNote": "With bedROPfs-kaiHEN you can boot kaiHEN through Minecraft Bedrock and run native homebrew from hbmenu after a one-time PC deploy. It is not recommended at all and carries a high risk of brick; back up your NAND with cheeky-nands before deploying it if you can.",
+      "successNotes": [
+        "NOT RECOMMENDED AT ALL — HIGH RISK OF BRICK: bedROPfs-kaiHEN is unsafe experimental research tooling with no support or warranty. Back up your NAND with cheeky-nands before using it, and remember that a NAND backup cannot currently be restored from software.",
+        "bedROPfs-kaiHEN requires firmware 23.0.1, Minecraft Bedrock v1.26.62 with the BedROP runner installed, the kaiHEN-20261201-civswitchfs release on the SD card and the repo's custom kaihen/kaihen-payload.js, plus a one-time deploy from a PC on the same network."
+      ],
       "missingTitle": "You need to install the payload resource pack first",
-      "missingText": "You need a Switch 2 with the Switch 1 edition of Minecraft on version 26.62 and a way to host the exploit world over local wireless. You can inject the bedROP save on a modded Switch running Minecraft Bedrock, or run the bedROPldn LDN host on a Linux PC (Python 3.12+, a monitor-mode Wi-Fi adapter, Switch 1 prod.keys and a friend's cached NSA ID), which needs no modded Switch. Both consoles must be friends on the same local wireless network. Join the exploit world on the Switch 2, then quit it to let the install finish. Unstable reads/writes can crash the game, especially on Switch 2, so several attempts may be needed."
+      "missingText": "You need a Switch 2 with the Switch 1 edition of Minecraft on version 26.62 and a way to host the exploit world over local wireless. You can inject the bedROP save on a modded Switch running Minecraft Bedrock, or run the bedROPldn LDN host on a Linux PC (Python 3.12+, a monitor-mode Wi-Fi adapter, Switch 1 prod.keys and a friend's cached NSA ID), which needs no modded Switch. Both consoles must be friends on the same local wireless network. Join the exploit world on the Switch 2, then quit it to let the install finish. Unstable reads/writes can crash the game, especially on Switch 2, so several attempts may be needed. Once installed, bedROPfs-kaiHEN can add FS escalation and kaiHEN, but it is not recommended at all and carries a high risk of bricking the console."
     },
     {
       "id": "jinkies",
