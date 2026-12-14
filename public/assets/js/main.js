@@ -1,5 +1,5 @@
 import { getHash } from "./utils.js";
-import { initNavigation, showSection, sectionExists } from "./navigation.js?v=20261104h";
+import { initNavigation, showSection, sectionExists } from "./navigation.js?v=20261214b";
 import { initQuiz } from "./quiz.js?v=20261104h";
 import { initKaihen } from "./kaihen.js?v=20261118e";
 import { initBrickWall } from "./brick-wall.js?v=20261214a";

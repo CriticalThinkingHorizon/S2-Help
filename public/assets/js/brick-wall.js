@@ -184,7 +184,7 @@ export async function initBrickWall() {
   const root = document.getElementById("brickwall-content");
   if (!root) return;
   root.innerHTML = "";
-  root.appendChild(el("p", { class: "brickwall-loading" }, ["Loading the brick wall..."]));
+  root.appendChild(el("p", { class: "brickwall-loading" }, ["Loading the brick wall…"]));
 
   let config;
   try {
@@ -248,7 +248,7 @@ export async function initBrickWall() {
     const stats = state.stats;
     if (!stats) {
       statsPanel.appendChild(el("p", { class: "brickwall-loading" }, [
-        state.error ? "Community stats are temporarily unavailable." : "Loading community stats..."
+        state.error ? "Community stats are temporarily unavailable." : "Loading community stats…"
       ]));
       return;
     }
@@ -466,7 +466,7 @@ export async function initBrickWall() {
     const submitAttrs = { class: "btn-primary", type: "button" };
     if (state.submitting) submitAttrs.disabled = "";
     const submit = el("button", submitAttrs, [
-      state.submitting ? "Saving..." : "Submit report"
+      state.submitting ? "Saving…" : "Submit report"
     ]);
     submit.addEventListener("click", submitReport);
     const back = el("button", { class: "btn-secondary", type: "button" }, ["<< Back"]);
@@ -518,7 +518,7 @@ export async function initBrickWall() {
     }
 
     if (state.connection === "connecting") {
-      flow.appendChild(el("p", { class: "brickwall-loading" }, ["Connecting to the reporting service..."]));
+      flow.appendChild(el("p", { class: "brickwall-loading" }, ["Connecting to the reporting service…"]));
       return;
     }
 
@@ -528,7 +528,7 @@ export async function initBrickWall() {
     }
 
     if (state.submitting) {
-      flow.appendChild(el("p", { class: "brickwall-loading" }, ["Saving your report..."]));
+      flow.appendChild(el("p", { class: "brickwall-loading" }, ["Saving your report…"]));
       return;
     }
 

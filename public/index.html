@@ -3,13 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <title>Switch 2 Hacking Info</title>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261214a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261214b">
+  <link rel="stylesheet" href="assets/css/geist.css?v=20261214d">
 </head>
 <body class="booting">
+<a class="skip-link" href="#main-content">Skip to content</a>
 <div class="boot-screen" id="boot-screen" role="status" aria-live="polite">
   <span class="boot-spinner" aria-hidden="true"></span>
-  <p>Loading Switch 2 Hacking Info...</p>
+  <p>Loading Switch 2 Hacking Info…</p>
 </div>
 <div class="alert-bar" id="alert-bar" role="alert" hidden>
   <p class="alert-bar-text">ALERT: If you're on 23.0.1 and have any of the existing entry points, STAY ON 90DNS OR STAY TOTALLY OFFLINE. An ultra-nag is currently forcing an update when you try to use any of them. Prevent these forced update messages by staying offline or using 90DNS.</p>
@@ -18,160 +22,252 @@
     <button type="button" class="alert-bar-btn alert-bar-btn-forever" id="alert-dismiss-forever">Dismiss forever</button>
   </div>
 </div>
-<div class="tv">
-  <header>
-    <h1>Switch 2 Hacking Info</h1>
-    <p>A quick questionnaire to check if you can run payloads on your console.</p>
-    <p class="last-updated">Last updated: <time id="last-updated-date" datetime="2026-11-18">November 18, 2026</time></p>
-  </header>
 
-  <nav class="menu" id="main-menu">
-    <button type="button" class="active" data-section="quiz">Questionnaire</button>
-    <button type="button" data-section="kaihen">kaiHEN</button>
-    <button type="button" data-section="faq">FAQ</button>
-    <button type="button" data-section="resources">Resources</button>
-    <button type="button" data-section="exploits">About the exploits</button>
-    <button type="button" data-section="tutorials">Quick Tutorials</button>
-    <button type="button" data-section="game">
-      <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
-        <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect>
-        <path d="M7 9l3 3-3 3M13 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-      </svg>
-      Kernel Exploit
-    </button>
-    <button type="button" data-section="brickwall">
-      <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
-        <rect x="3" y="4" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
-        <rect x="13" y="4" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
-        <rect x="3" y="12" width="18" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
-      </svg>
-      Brick Wall
-    </button>
-  </nav>
-
-  <!-- QUESTIONNAIRE SECTION -->
-  <section class="section visible" id="section-quiz">
-    <div class="progress" id="progress">
-      <span class="active" data-idx="0"></span>
-      <span data-idx="1"></span>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Site navigation">
+    <div class="sidebar-head">
+      <a class="brand" href="#quiz">
+        <span class="brand-mark" aria-hidden="true">S2</span>
+        <span class="brand-copy">
+          <span class="brand-title">Switch 2</span>
+          <span class="brand-subtitle">Hacking Info</span>
+        </span>
+      </a>
+      <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close navigation">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+        </svg>
+      </button>
     </div>
-    <div class="card" id="quiz-card"></div>
-  </section>
 
-  <!-- KAIHEN SECTION -->
-  <section class="section" id="section-kaihen">
-    <div class="card kaihen-card">
-      <h2>kaiHEN</h2>
-      <p class="sub">Homebrew enabler and minimal custom firmware for Switch 2.</p>
-      <div id="kaihen-content"></div>
-    </div>
-  </section>
+    <nav class="menu" id="main-menu" aria-label="Primary">
+      <p class="nav-section-label">Start</p>
+      <a class="nav-link active" href="#quiz" data-section="quiz" aria-current="page">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
+          <path d="M8 8.5h8M8 12.5h8M8 16.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+        <span>Questionnaire</span>
+      </a>
 
-  <!-- BRICK WALL SECTION -->
-  <section class="section" id="section-brickwall">
-    <div class="card brickwall-card">
-      <h2>Brick Wall</h2>
-      <p class="sub">Anonymous community reports about bricked consoles and the entrypoints involved.</p>
-      <div id="brickwall-content"></div>
-    </div>
-  </section>
+      <p class="nav-section-label">Tools</p>
+      <a class="nav-link" href="#kaihen" data-section="kaihen">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
+          <path d="M7 9l3 3-3 3M13 15h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>kaiHEN</span>
+      </a>
+      <a class="nav-link" href="#faq" data-section="faq">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+          <path d="M9.7 9.2a2.5 2.5 0 1 1 3.8 2.1c-.9.6-1.5 1.1-1.5 2.2M12 16.8h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+        <span>FAQ</span>
+      </a>
+      <a class="nav-link" href="#brickwall" data-section="brickwall">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <rect x="3" y="4.5" width="8" height="5.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <rect x="13" y="4.5" width="8" height="5.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <rect x="8" y="12" width="8" height="5.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <rect x="3" y="19.5" width="8" height="1" rx=".5" fill="currentColor" opacity=".45"></rect>
+          <rect x="13" y="19.5" width="8" height="1" rx=".5" fill="currentColor" opacity=".45"></rect>
+        </svg>
+        <span>Brick Wall</span>
+      </a>
 
-  <!-- FAQ SECTION -->
-  <section class="section" id="section-faq">
-    <div class="card faq-card">
-      <h2>FAQ</h2>
-      <p class="sub">Common questions, answered honestly.</p>
-      <p class="sub faq-sort-note" id="faq-sort-note" hidden>Sorted live by how often visitors open each question.</p>
-      <div class="faq-search">
-        <span class="faq-search-icon" aria-hidden="true">&#128269;</span>
-        <input type="text" id="faq-search-input" placeholder="Search questions..." aria-label="Search FAQ">
-        <button type="button" class="faq-search-clear" id="faq-search-clear" aria-label="Clear search">&times;</button>
+      <p class="nav-section-label">Guides</p>
+      <a class="nav-link" href="#tutorials" data-section="tutorials">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M5 4.5h9.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2V4.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+          <path d="M5 17.5h11.5M8.5 8.5h5M8.5 12h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+        <span>Quick Tutorials</span>
+      </a>
+      <a class="nav-link" href="#exploits" data-section="exploits">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M12 3.5l7 3v5.2c0 4.2-2.8 7.2-7 8.8-4.2-1.6-7-4.6-7-8.8V6.5l7-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+          <path d="M9.3 11.8l1.9 1.9 3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>About the Exploits</span>
+      </a>
+      <a class="nav-link" href="#resources" data-section="resources">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5v14l-7-3.2-7 3.2v-14A1.5 1.5 0 0 1 6.5 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+        </svg>
+        <span>Resources</span>
+      </a>
+      <a class="nav-link" href="#game" data-section="game">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <rect x="3" y="4.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
+          <path d="M8 21h8M12 17.5V21M7.5 9.5l2.5 2-2.5 2M12.5 13.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>Kernel Exploit</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-meta">
+        <span class="sidebar-meta-label">Last updated</span>
+        <time id="last-updated-date" datetime="2026-11-18">November 18, 2026</time>
       </div>
-      <div id="faq-list"></div>
-      <p class="faq-empty" id="faq-empty" hidden>No questions match your search.</p>
+      <a class="sidebar-external" href="https://github.com/CriticalThinkingHorizon/S2-Help" target="_blank" rel="noopener noreferrer">
+        <span>Source on GitHub</span>
+        <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false">
+          <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
     </div>
-  </section>
+  </aside>
 
-  <!-- TUTORIALS SECTION -->
-  <section class="section" id="section-tutorials">
-    <div class="card tutorials-card">
-      <h2>Quick Tutorials</h2>
-      <p class="sub">Quick, step-by-step guides for setting up exploits, blocking Nintendo servers, and getting the most out of your console.</p>
-      <div id="tutorials-list"></div>
-    </div>
-  </section>
+  <button type="button" class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Close navigation" aria-hidden="true" tabindex="-1"></button>
 
-  <!-- EXPLOITS SECTION -->
-  <section class="section" id="section-exploits">
-    <div class="card exploits-card">
-      <h2>About the exploits</h2>
-      <p class="sub">This section provides information about the various exploits available for different games and software, including their purpose, usage, and relevant resources. It aims to guide users in understanding and utilizing these exploits effectively.</p>
-      <div id="exploits-list"></div>
-    </div>
-  </section>
+  <div class="page">
+    <header class="topbar">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <span class="topbar-brand">Switch 2 Hacking Info</span>
+      <a class="topbar-github" href="https://github.com/CriticalThinkingHorizon/S2-Help" target="_blank" rel="noopener noreferrer" aria-label="Source on GitHub">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </header>
 
-  <!-- RESOURCES SECTION -->
-  <section class="section" id="section-resources">
-    <div class="card resources-card">
-      <h2>Resources</h2>
-      <p class="sub">Community repositories and guides. Use at your own discretion.</p>
-      <div id="resources-list"></div>
-    </div>
-  </section>
+    <main class="content" id="main-content" tabindex="-1">
+      <header class="page-header">
+        <h1>Switch 2 Hacking Info</h1>
+        <p>A quick questionnaire to check if you can run payloads on your console.</p>
+      </header>
 
-  <!-- MINIGAME SECTION -->
-  <section class="section" id="section-game">
-    <div class="card game-card">
-      <h2>Kernel Exploit</h2>
-      <p class="sub">There is no kernel exploit for this firmware, and there probably never will be. Play this game instead for stimulation purposes.</p>
-      <div class="kernel-game" id="kernel-game">
-        <div class="kernel-screen">
-          <canvas
-            id="kernel-canvas"
-            width="600"
-            height="600"
-            tabindex="0"
-            aria-label="Kernel Exploit minigame. Move the terminal left and right with the arrow keys, A and D, or by dragging."
-          ></canvas>
-          <div class="kernel-hud" id="kernel-hud" hidden>
-            <div class="kernel-stat">
-              <span class="kernel-stat-label">Progress</span>
-              <span class="kernel-stat-value" id="kernel-progress">0.0%</span>
-            </div>
-            <div class="kernel-stat">
-              <span class="kernel-stat-label">Checkpoint</span>
-              <span class="kernel-stat-value" id="kernel-checkpoint">0/4</span>
-            </div>
-            <div class="kernel-stat">
-              <span class="kernel-stat-label">Vulnerabilities lost</span>
-              <span class="kernel-stat-value" id="kernel-misses">0/10</span>
+      <!-- QUESTIONNAIRE SECTION -->
+      <section class="section visible" id="section-quiz">
+        <div class="progress" id="progress" aria-hidden="true">
+          <span class="active" data-idx="0"></span>
+          <span data-idx="1"></span>
+        </div>
+        <div class="card" id="quiz-card"></div>
+      </section>
+
+      <!-- KAIHEN SECTION -->
+      <section class="section" id="section-kaihen">
+        <div class="card kaihen-card">
+          <h2>kaiHEN</h2>
+          <p class="sub">Homebrew enabler and minimal custom firmware for Switch 2.</p>
+          <div id="kaihen-content"></div>
+        </div>
+      </section>
+
+      <!-- BRICK WALL SECTION -->
+      <section class="section" id="section-brickwall">
+        <div class="card brickwall-card">
+          <h2>Brick Wall</h2>
+          <p class="sub">Anonymous community reports about bricked consoles and the entrypoints involved.</p>
+          <div id="brickwall-content"></div>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION -->
+      <section class="section" id="section-faq">
+        <div class="card faq-card">
+          <h2>FAQ</h2>
+          <p class="sub">Common questions, answered honestly.</p>
+          <p class="sub faq-sort-note" id="faq-sort-note" hidden>Sorted live by how often visitors open each question.</p>
+          <div class="faq-search">
+            <span class="faq-search-icon" aria-hidden="true">&#128269;</span>
+            <input type="search" id="faq-search-input" name="faq-search" placeholder="Search questions…" aria-label="Search FAQ" autocomplete="off" spellcheck="false">
+            <button type="button" class="faq-search-clear" id="faq-search-clear" aria-label="Clear search">&times;</button>
+          </div>
+          <div id="faq-list"></div>
+          <p class="faq-empty" id="faq-empty" hidden>No questions match your search.</p>
+        </div>
+      </section>
+
+      <!-- TUTORIALS SECTION -->
+      <section class="section" id="section-tutorials">
+        <div class="card tutorials-card">
+          <h2>Quick Tutorials</h2>
+          <p class="sub">Quick, step-by-step guides for setting up exploits, blocking Nintendo servers, and getting the most out of your console.</p>
+          <div id="tutorials-list"></div>
+        </div>
+      </section>
+
+      <!-- EXPLOITS SECTION -->
+      <section class="section" id="section-exploits">
+        <div class="card exploits-card">
+          <h2>About the Exploits</h2>
+          <p class="sub">This section provides information about the various exploits available for different games and software, including their purpose, usage, and relevant resources. It aims to guide users in understanding and utilizing these exploits effectively.</p>
+          <div id="exploits-list"></div>
+        </div>
+      </section>
+
+      <!-- RESOURCES SECTION -->
+      <section class="section" id="section-resources">
+        <div class="card resources-card">
+          <h2>Resources</h2>
+          <p class="sub">Community repositories and guides. Use at your own discretion.</p>
+          <div id="resources-list"></div>
+        </div>
+      </section>
+
+      <!-- MINIGAME SECTION -->
+      <section class="section" id="section-game">
+        <div class="card game-card">
+          <h2>Kernel Exploit</h2>
+          <p class="sub">There is no kernel exploit for this firmware, and there probably never will be. Play this game instead for stimulation purposes.</p>
+          <div class="kernel-game" id="kernel-game">
+            <div class="kernel-screen">
+              <canvas
+                id="kernel-canvas"
+                width="600"
+                height="600"
+                tabindex="0"
+                aria-label="Kernel Exploit minigame. Move the terminal left and right with the arrow keys, A and D, or by dragging."
+              ></canvas>
+              <div class="kernel-hud" id="kernel-hud" hidden>
+                <div class="kernel-stat">
+                  <span class="kernel-stat-label">Progress</span>
+                  <span class="kernel-stat-value" id="kernel-progress">0.0%</span>
+                </div>
+                <div class="kernel-stat">
+                  <span class="kernel-stat-label">Checkpoint</span>
+                  <span class="kernel-stat-value" id="kernel-checkpoint">0/4</span>
+                </div>
+                <div class="kernel-stat">
+                  <span class="kernel-stat-label">Vulnerabilities lost</span>
+                  <span class="kernel-stat-value" id="kernel-misses">0/10</span>
+                </div>
+              </div>
+              <div class="kernel-overlay" id="kernel-overlay"></div>
+              <div class="kernel-crt" aria-hidden="true"></div>
             </div>
           </div>
-          <div class="kernel-overlay" id="kernel-overlay"></div>
-          <div class="kernel-crt" aria-hidden="true"></div>
+          <p class="game-controls">
+            Move: <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or <kbd>A</kbd>/<kbd>D</kbd> &middot; Mouse/touch drag &middot; <kbd>Esc</kbd> pause
+          </p>
         </div>
-      </div>
-      <p class="game-controls">
-        Move: <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or <kbd>A</kbd>/<kbd>D</kbd> &middot; Mouse/touch drag &middot; <kbd>Esc</kbd> pause
-      </p>
-    </div>
-  </section>
+      </section>
 
-  <footer class="site-footer">
-    <div class="footer-legal">
-      <p>Not legal advice. Modding may violate Nintendo's terms of service and void warranties. Use at your own risk.</p>
-      <p>This site does not share cryptographic material or copyrighted game files and does not encourage piracy in any way. It is informational and educational only.</p>
-      <p>Nintendo, Nintendo Switch, and Nintendo Switch 2 are registered trademarks of Nintendo Co., Ltd. This guide is an independent technical resource and is not affiliated with, endorsed, or sponsored by Nintendo.</p>
-    </div>
-    <p class="footer-tagline">Made for the community. Verify everything independently before attempting anything on your console.</p>
-    <nav class="footer-links" aria-label="Legal">
-      <a href="terms.html">Terms of Use</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="https://github.com/CriticalThinkingHorizon/S2-Help" target="_blank" rel="noopener noreferrer" title="Source repository — pull requests welcome">GitHub</a>
-    </nav>
-  </footer>
+      <footer class="site-footer">
+        <div class="footer-legal">
+          <p>Not legal advice. Modding may violate Nintendo's terms of service and void warranties. Use at your own risk.</p>
+          <p>This site does not share cryptographic material or copyrighted game files and does not encourage piracy in any way. It is informational and educational only.</p>
+          <p>Nintendo, Nintendo Switch, and Nintendo Switch 2 are registered trademarks of Nintendo Co., Ltd. This guide is an independent technical resource and is not affiliated with, endorsed, or sponsored by Nintendo.</p>
+        </div>
+        <p class="footer-tagline">Made for the community. Verify everything independently before attempting anything on your console.</p>
+        <nav class="footer-links" aria-label="Legal">
+          <a href="terms.html">Terms of Use</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="https://github.com/CriticalThinkingHorizon/S2-Help" target="_blank" rel="noopener noreferrer" title="Source repository — pull requests welcome">GitHub</a>
+        </nav>
+      </footer>
+    </main>
+  </div>
 </div>
 
-  <script type="module" src="assets/js/main.js?v=20261214a"></script>
+  <script type="module" src="assets/js/main.js?v=20261214b"></script>
 </body>
 </html>
