@@ -28,7 +28,7 @@
       "title": "Get to 23.0.1 before anything else",
       "paragraphs": [
         "The payloads and guides here are built around firmware 23.0.1. If your console is below that, update to 23.0.1 first, and do it offline, so it never talks to Nintendo.",
-        "A hacked Switch 1 on HOS 23.0.1 + Atmosphère 1.12.1 can serve the 23.0.1 update to a stock, air-gapped Switch 2 through Nintendo's own “Match version with local users”. You need Mario Kart 8 Deluxe (updated to 4.0.1 on the Switch 1, cartridge in the Switch 2) and the 23.0.1 firmware NCAs from your own dump.",
+        "A hacked Switch 1 on HOS 23.0.1 + Atmosph\u00e8re 1.12.1 can serve the 23.0.1 update to a stock, air-gapped Switch 2 through Nintendo's own \u201cMatch version with local users\u201d. You need Mario Kart 8 Deluxe (updated to 4.0.1 on the Switch 1, cartridge in the Switch 2) and the 23.0.1 firmware NCAs from your own dump.",
         "Delete every saved Wi-Fi network on the Switch 2 before turning Airplane Mode off, and clear a pending update task in Maintenance Mode if you get 2211-0525."
       ],
       "links": [
@@ -83,7 +83,7 @@
       "yesOutcome": "success",
       "payloadStatus": {
         "label": "Payload status",
-        "text": "Done, and tested. You can use either Kurumuz ns2jb (the longer-established, generally recommended default) or so1anum ns2jb (a newer fork with Windows support, automatic retries, and extra repair tools). Both use the same SmileBASIC setup; compare them in the SmileBASIC guide.",
+        "text": "Done, and tested. Use Kurumuz ns2jb, the most tested and recommended ns2jb tool, with the same SmileBASIC setup.",
         "type": "done"
       },
       "availablePossibilities": [
@@ -93,9 +93,9 @@
         "Modify saves",
         "Run native homebrew"
       ],
-      "homebrewNote": "With kaiHEN, you can run a wide variety of native homebrew from hbmenu and greatly extend your console's capabilities through SmileBASIC 4 using either Kurumuz ns2jb or the newer so1anum fork.",
+      "homebrewNote": "With kaiHEN, you can run a wide variety of native homebrew from hbmenu and greatly extend your console's capabilities through SmileBASIC 4 using Kurumuz ns2jb.",
       "missingTitle": "You need the payload first",
-      "missingText": "You need to obtain the payload (bootstrap.bas file) before proceeding. You can research about automatic writing methods using a Modded Switch 1, Raspberry Pico, Apple Silicon Mac, Android Device, SteamDeck and other methods. You can then run the exploit with Kurumuz ns2jb (longer track record, generally recommended) or so1anum ns2jb (newer fork with Windows support and extra recovery tools); compare them in the SmileBASIC guide. Writing the payload manually is virtually impossible unless you have extreme calm."
+      "missingText": "You need to obtain the payload (bootstrap.bas file) before proceeding. You can research about automatic writing methods using a Modded Switch 1, Raspberry Pico, Apple Silicon Mac, Android Device, SteamDeck and other methods. You can then run the exploit with Kurumuz ns2jb, the most tested and recommended option. Writing the payload manually is virtually impossible unless you have extreme calm."
     },
     {
       "id": "seedsow",
@@ -103,8 +103,14 @@
       "optionLabel": "Seedsow Lullaby (Full/Demo)",
       "versionQuestion": "Do you have the demo or the full version?",
       "versionOptions": [
-        { "label": "Demo", "value": "demo" },
-        { "label": "Full version", "value": "full" }
+        {
+          "label": "Demo",
+          "value": "demo"
+        },
+        {
+          "label": "Full version",
+          "value": "full"
+        }
       ],
       "versionDisclaimer": {
         "demo": "You have the demo version. Seedsow Lullaby is supported by both the tethered and standalone semi-untethered FS/kaiHEN paths, so you can proceed.",
@@ -134,8 +140,14 @@
       "optionLabel": "Nora, Princess and Crying Cat 2 (Full/Demo)",
       "versionQuestion": "Do you have the demo or the full version?",
       "versionOptions": [
-        { "label": "Demo", "value": "demo" },
-        { "label": "Full version", "value": "full" }
+        {
+          "label": "Demo",
+          "value": "demo"
+        },
+        {
+          "label": "Full version",
+          "value": "full"
+        }
       ],
       "versionDisclaimer": {
         "demo": "You have the demo version. The demos are the ones currently being worked on because they are more accessible, so this is the version you want.",
@@ -157,8 +169,14 @@
       "optionLabel": "Hamidashi Creative (Full/Demo)",
       "versionQuestion": "Do you have the demo or the full version?",
       "versionOptions": [
-        { "label": "Demo", "value": "demo" },
-        { "label": "Full version", "value": "full" }
+        {
+          "label": "Demo",
+          "value": "demo"
+        },
+        {
+          "label": "Full version",
+          "value": "full"
+        }
       ],
       "versionDisclaimer": {
         "demo": "You have the demo version. The Hamidashi Creative demo is supported by the standalone semi-untethered FS/kaiHEN path, so you can proceed.",
@@ -166,7 +184,10 @@
       },
       "subQuestion": "Did you complete the modded save transfer while your console was still on 23.0.1 or lower?",
       "yesOutcome": "success",
-      "versionOutcome": { "demo": "success", "full": "wait" },
+      "versionOutcome": {
+        "demo": "success",
+        "full": "wait"
+      },
       "payloadStatus": {
         "label": "Payload status",
         "byVersion": {
@@ -201,7 +222,7 @@
       "yesOutcome": "success",
       "payloadStatus": {
         "label": "Payload status",
-        "text": "Your payload loading save is ready. Civ-Autoloader can now install a one-time save that boots kaiHEN automatically whenever you choose Load Game, using an ESP32-S3 board, a modded Switch 1, an already-hacked Switch 2, or a Linux PC. Alternatively, you can use CivSwitch Kit for permission escalation. Both require firmware 23.0.1 and the Switch 1 physical cartridge version 1.0.0; expect several attempts and reloads. Once you have an RPC connection, you can also use OunceCake-Civ7 to dump games over FTP.",
+        "text": "Your payload loading save is ready. Civ-Autoloader can now install a one-time save that boots kaiHEN automatically whenever you choose Load Game, using an ESP32-S3 board, a modded Switch 1, an already-hacked Switch 2, or a Linux PC. Alternatively, you can use CivSwitch Kit for permission escalation. Both require firmware 23.0.1 and the Switch 1 physical cartridge version 1.0.0; expect several attempts and reloads. Once you have an FS/RPC connection, you can dump games and firmware.",
         "type": "done"
       },
       "availablePossibilities": [
@@ -215,7 +236,7 @@
         "Modify saves"
       ],
       "successNotes": [
-        "These are currently possible via FS escalation in other entrypoints, and game dumping is now possible on Civilization 7 with OunceCake-Civ7.",
+        "These are currently possible via FS escalation in other entrypoints, and game dumping is available on Civilization 7 once FS/RPC access is working.",
         "It might also be possible to use other methods and other operating systems to run the exploit and achieve escalation, even if the README does not mention these alternatives."
       ],
       "missingTitle": "You need to set up the payload loading save first",
@@ -243,7 +264,7 @@
       "yesOutcome": "wait",
       "payloadStatus": {
         "label": "Payload status",
-        "text": "A working userland payload is available (RPC and FTP over the game's LÖVE runtime), but there is still no payload for permission escalation (no FS payload).",
+        "text": "A working userland payload is available (RPC and FTP over the game's L\u00d6VE runtime), but there is still no payload for permission escalation (no FS payload).",
         "type": "progress"
       },
       "missingTitle": "You needed the modded save transfer on 23.0.1 or lower",
@@ -257,7 +278,7 @@
       "yesOutcome": "success",
       "payloadStatus": {
         "label": "Payload status",
-        "text": "BedROP provides a userland payload: a resource pack that runs JavaScript when you press Play. An FS escalation and kaiHEN path is now available through bedROPfs-kaiHEN, which delivers a persistent on-device CivSwitchFS → kaiHEN chain via resource-pack subpacks on firmware 23.0.1. It is NOT RECOMMENDED AT ALL: it is experimental research tooling with a HIGH RISK OF BRICKING your console.",
+        "text": "BedROP provides a userland payload: a resource pack that runs JavaScript when you press Play. An FS escalation and kaiHEN path is now available through bedROPfs-kaiHEN, which delivers a persistent on-device CivSwitchFS \u2192 kaiHEN chain via resource-pack subpacks on firmware 23.0.1. It is NOT RECOMMENDED AT ALL: it is experimental research tooling with a HIGH RISK OF BRICKING your console.",
         "type": "progress"
       },
       "availablePossibilities": [
@@ -295,7 +316,7 @@
       ],
       "homebrewNote": "With Jinkies! you get kaiHEN directly from Jinki: Resurrection, so native homebrew runs from hbmenu just like with the other FS entrypoints.",
       "missingTitle": "You need to install the Jinkies! save first",
-      "missingText": "Copy the repo's save/ folder into Jinki: Resurrection's save slot with a save manager such as Checkpoint or ns2-savekit, or push it over HTTP with tools/deploy.sh while the game's Artemis server is open on :8080. JINKI -Infinity- is not supported (Unreal Engine 4, not Artemis), and a current kaiHEN release has to be on the SD card first."
+      "missingText": "Copy the repo's save/ folder into Jinki: Resurrection's save slot with a save manager such as Checkpoint, or push it over HTTP with tools/deploy.sh while the game's Artemis server is open on :8080. JINKI -Infinity- is not supported (Unreal Engine 4, not Artemis), and a current kaiHEN release has to be on the SD card first."
     },
     {
       "id": "none",

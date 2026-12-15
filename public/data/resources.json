@@ -51,42 +51,17 @@
     "items": [
       {
         "id": "smilebasic-kurumuz-ns2jb",
-        "title": "ns2jb (Kurumuz) — SmileBASIC 4 entrypoint",
+        "title": "ns2jb (Kurumuz) \u2014 SmileBASIC 4 entrypoint",
         "desc": "Original/mainline ns2jb tool for the SmileBASIC 4 entrypoint. It is the version most people have used and the one kaiHEN development was built on top of. It runs the FS exploit, loads kaiHEN with hen.cjs, and supports held RPC and firmware dumps.",
-        "notes": "Requirements: SmileBASIC 4.4.9 (retail or demo), firmware 23.0.1, Node.js 22+ on macOS or Linux, over 20 MiB free in the SmileBASIC save, and the console reachable on port 39380. Keep the game on internal storage; Ethernet is recommended because Wi-Fi is timing-sensitive. Commands: node hen.cjs --dir <kaihen-dir>, node run.cjs (FS-only), --rpc, and --dump-firmware/dump-firmware.cjs. The README describes the FS exploit as very unstable (at best around a 20% success rate). This is the general recommendation until the newer fork sees more community testing.",
+        "notes": "Requirements: SmileBASIC 4.4.9 (retail or demo), firmware 23.0.1, Node.js 22+ on macOS or Linux, over 20 MiB free in the SmileBASIC save, and the console reachable on port 39380. Keep the game on internal storage; Ethernet is recommended because Wi-Fi is timing-sensitive. Commands: node hen.cjs --dir <kaihen-dir>, node run.cjs (FS-only), --rpc, and --dump-firmware/dump-firmware.cjs. The README describes the FS exploit as very unstable (at best around a 20% success rate). This is the most tested option and our recommendation.",
         "url": "https://gitlab.com/kurumuz/ns2jb"
       },
       {
         "id": "smilebasic-so1anum-ns2jb",
-        "title": "ns2jb (so1anum fork) — SmileBASIC 4 entrypoint",
-        "desc": "Newer fork of ns2jb with a rebuilt Stage 2/launch sequence, reusable console-resident VM, synchronous native workers, larger batches, cleanup-aware automatic retries, and extra repair tools. Some known scene users report its newer techniques should make the exploit a little safer. It supports Windows, macOS, and Linux, but has seen much less community testing than Kurumuz ns2jb.",
-        "notes": "SmileBASIC 4.4.9 (retail or demo), firmware 23.0.1, Node.js 22+ on Windows, macOS or Linux, over 20 MiB free in the SmileBASIC save, console reachable on port 39380. Same commands as Kurumuz (node hen.cjs --dir <kaihen-dir>, node run.cjs, --rpc, --dump-firmware) plus --repair-tag-language; firmware dumps go to per-run dumps/switch2-* folders and NS2_FIRMWARE_NPDM_ONLY=1 collects only main.npdm files. Accepts bundled, original nine-argument, and Kurumuz five-argument bootstraps. Still timing-sensitive and experimental; rare failures are still under investigation.",
+        "title": "ns2jb (so1anum fork) \u2014 SmileBASIC 4 entrypoint",
+        "desc": "Newer fork of ns2jb with a rebuilt Stage 2/launch sequence, reusable console-resident VM, synchronous native workers, larger batches, cleanup-aware automatic retries, and extra repair tools. It supports Windows, macOS, and Linux. Some known scene users report its newer techniques may be somewhat safer, but success rates seem to be really low and the Kurumuz port remains the most tested option.",
+        "notes": "SmileBASIC 4.4.9 (retail or demo), firmware 23.0.1, Node.js 22+ on Windows, macOS or Linux, over 20 MiB free in the SmileBASIC save, console reachable on port 39380. Same commands as Kurumuz (node hen.cjs --dir <kaihen-dir>, node run.cjs, --rpc, --dump-firmware) plus --repair-tag-language; firmware dumps go to per-run dumps/switch2-* folders and NS2_FIRMWARE_NPDM_ONLY=1 collects only main.npdm files. Accepts bundled, original nine-argument, and Kurumuz five-argument bootstraps. Still timing-sensitive and experimental; rare failures are still under investigation. We still recommend Kurumuz ns2jb as the most tested option.",
         "url": "https://gitlab.com/so1anum/ns2jb"
-      },
-      {
-        "id": "smilebasic-ns2jb-comparison",
-        "title": "ns2jb comparison: Kurumuz vs so1anum",
-        "desc": "Side-by-side comparison of the two SmileBASIC 4 ns2jb tools, including pros and cons, use cases, requirements, and a feature comparison table.",
-        "notes": "Use this guide to choose between the longer-established Kurumuz ns2jb and the newer so1anum fork.",
-        "url": "#smilebasic"
-      },
-      {
-        "id": "game-dumping",
-        "title": "Game Dumping",
-        "desc": "This repository covers how to dump games.",
-        "url": "https://github.com/misshexa66/OunceCake"
-      },
-      {
-        "id": "game-modding",
-        "title": "Game Modding",
-        "desc": "This repository covers how to mod games.",
-        "url": "https://github.com/SebaaMG/ns2jb-modloader"
-      },
-      {
-        "id": "save-backup",
-        "title": "Save Backup/Restore/Modification",
-        "desc": "This repository covers how to backup, restore, and modify save data.",
-        "url": "https://github.com/dougchansan/ns2-savekit"
       },
       {
         "id": "smilebasic-mac2jb",
@@ -105,13 +80,6 @@
         "title": "Civilization 7",
         "desc": "General repository covering the Civilization 7 exploit.",
         "url": "https://github.com/Gezine/CivSwitch/tree/main"
-      },
-      {
-        "id": "civ7-ouncecake",
-        "title": "Civilization 7, OunceCake-Civ7 (Game Dumping)",
-        "desc": "Tool to dump unencrypted romFS and exeFS from Switch 2 games, updates, and DLC, modified to work with Civilization 7. Supports digital games, game cards, Switch 2 Editions, and NSO titles, and serves the files over FTP.",
-        "notes": "Requires a working civswitch-kit RPC connection and the Switch 2's local IP address. Pick a title, then connect an FTP client to port 2121 in binary mode. Only dump your own games; the tool does not provide keys or decrypt files.",
-        "url": "https://github.com/BlafKing/OunceCake-Civ7"
       },
       {
         "id": "civ7-civswitch-kit",
@@ -153,8 +121,8 @@
       {
         "id": "civ7-mac2jb",
         "title": "Civilization 7, mac2jb (Mac payload injection)",
-        "desc": "All-in-one ns2jb and CivSwitch tool for Apple Silicon Macs. For CivSwitch it can type the chat payload via USB keyboard transfer, install the boot trigger, connect to the loader, send JavaScript payloads, and manage CivHomebrew and Moonlight. It also works for SmileBASIC and other keyboard-based payload injection workflows.",
-        "notes": "Requires an Apple Silicon Mac with macOS 14+, a USB-C data cable, and an unsigned USB driver with reduced macOS security/SIP disabled. The Switch and Mac must be on the same network, the Switch language set to English (US), firmware 23.0.1, and the Switch 1 physical Civilization VII cartridge at version 1.0.0. First-time chat payload typing takes roughly 20–25 minutes.",
+        "desc": "All-in-one ns2jb and CivSwitch tool for Apple Silicon Macs. For CivSwitch it can type the chat payload via USB keyboard transfer, install the boot trigger, connect to the loader, send JavaScript payloads, and manage CivHomebrew. It also works for SmileBASIC and other keyboard-based payload injection workflows.",
+        "notes": "Requires an Apple Silicon Mac with macOS 14+, a USB-C data cable, and an unsigned USB driver with reduced macOS security/SIP disabled. The Switch and Mac must be on the same network, the Switch language set to English (US), firmware 23.0.1, and the Switch 1 physical Civilization VII cartridge at version 1.0.0. First-time chat payload typing takes roughly 20\u201325 minutes.",
         "url": "https://github.com/cpypwn/mac2jb"
       },
       {
@@ -184,20 +152,6 @@
         "desc": "Fully automatic Civilization VII autoloader for Switch 2: install a save once, then choosing Load Game runs the userland and FS exploits and boots kaiHEN on every launch. The one-time installer can be an ESP32-S3 board (full auto, offline, with N-Hole), a second modded Switch 1, an already-hacked Switch 2 via the S2 updater NRO, or a Linux PC.",
         "notes": "Requires firmware 23.0.1, Civilization VII 1.0.0 physical cartridge, an SD card with a current kaiHEN release, and the game's wireless lobby open during install. The ESP32 path needs your own prod.keys; the Switch 1/Switch 2 NROs do not. After the one-time save install, close Civ VII, reopen it, choose Load Game, wait for kaiHEN to boot, then close the game and hold R while opening a Switch 1 or Switch 2 game to reach hbmenu. The S2 updater NRO is the recommended way to refresh the save once kaiHEN is already running.",
         "url": "https://github.com/SeanHeuc/civ-autoloader"
-      },
-      {
-        "id": "moonlight-civswitch",
-        "title": "Civilization 7, Moonlight for CivSwitch",
-        "desc": "Experimental Moonlight client running inside CivSwitch, letting you stream PC games to Switch 2 through Sunshine with a game library, controller input, video, and stereo audio.",
-        "notes": "Requires the Switch 1 edition of Civilization VII, physical cartridge version 1.0.0, and CivSwitch already set up.",
-        "url": "https://github.com/XITRIX/Moonlight-CivSwitch"
-      },
-      {
-        "id": "jellyfin-civhomebrew",
-        "title": "Civilization 7, Jellyfin for CivHomebrew",
-        "desc": "Unofficial Jellyfin client running inside CivHomebrew. Browse your libraries and watch media in fullscreen with controller support, using server-side transcoding and the console's native H.264/Opus player.",
-        "notes": "Requires an existing CivHomebrew environment. Supports HTTP only (no HTTPS), so use a trusted local network or VPN. Saved credentials are stored unencrypted in the game save if enabled.",
-        "url": "https://github.com/THZoria/jellyfin"
       }
     ]
   },
@@ -235,7 +189,7 @@
         "id": "jinkies",
         "title": "Jinki: Resurrection, Jinkies! (semi-untethered)",
         "desc": "Semi-untethered jailbreak for firmware 23.0.1 that uses Jinki: Resurrection (1.0.0) as the entrypoint. The game's Artemis engine runs Lua 5.1 from the save, so launching the game boots the whole chain and hands off to kaiHEN ' no extra hardware, about 30 seconds on the first run.",
-        "notes": "JINKI -Infinity- is not supported: it runs on Unreal Engine 4, not Artemis. Put a current kaiHEN release on the SD card first (extract the release's sdcard/ folder to the card root: hbmenu.nro, kaihen/ and switch/ounceshell/). Install by copying the repo's save/ folder into the game's save slot with a save manager such as Checkpoint or ns2-savekit, or push it over HTTP with sh tools/deploy.sh <switch-ip> (or node tools/upload-semi-untethered.cjs --host <ip>) while the Artemis HTTP server is open on :8080. A missed run retries automatically, up to 10 attempts. Hold MINUS at the launcher for recovery mode on :8080; logs are written to sdmc:/kaihen/jinki_run.log. Experimental: keep save backups.",
+        "notes": "JINKI -Infinity- is not supported: it runs on Unreal Engine 4, not Artemis. Put a current kaiHEN release on the SD card first (extract the release's sdcard/ folder to the card root: hbmenu.nro, kaihen/ and switch/ounceshell/). Install by copying the repo's save/ folder into the game's save slot with a save manager such as Checkpoint, or push it over HTTP with sh tools/deploy.sh <switch-ip> (or node tools/upload-semi-untethered.cjs --host <ip>) while the Artemis HTTP server is open on :8080. A missed run retries automatically, up to 10 attempts. Hold MINUS at the launcher for recovery mode on :8080; logs are written to sdmc:/kaihen/jinki_run.log. Experimental: keep save backups.",
         "url": "https://github.com/cpypwn/Jinkies"
       },
       {
@@ -266,7 +220,7 @@
       {
         "id": "minecraft-bedropfs-kaihen",
         "title": "Minecraft Bedrock, bedROPfs-kaiHEN (FS escalation + kaiHEN)",
-        "desc": "Persistent on-device CivSwitchFS → kaiHEN chain for Minecraft Bedrock on firmware 23.0.1, delivered through BedROP resource-pack subpacks. After a one-time deploy from a PC, launching the game boots into kaiHEN with no PC or network needed on later runs. NOT RECOMMENDED AT ALL, HIGH RISK OF BRICK: this is unsafe research tooling.",
+        "desc": "Persistent on-device CivSwitchFS \u2192 kaiHEN chain for Minecraft Bedrock on firmware 23.0.1, delivered through BedROP resource-pack subpacks. After a one-time deploy from a PC, launching the game boots into kaiHEN with no PC or network needed on later runs. NOT RECOMMENDED AT ALL, HIGH RISK OF BRICK: this is unsafe research tooling.",
         "notes": "NOT RECOMMENDED AT ALL. HIGH RISK OF BRICK: experimental research tooling provided as-is, with no support or warranty; back up your NAND with cheeky-nands first if you can. Requires firmware 23.0.1, Minecraft Bedrock v1.26.62 (Switch 1 edition) with the BedROP runner installed, the kaiHEN-20261201-civswitchfs release (the only tested release) copied to the SD card, and its /kaihen/payload.js overwritten with the custom kaihen/kaihen-payload.js from this repo. One-time deploy from a PC on the same network: python3 persist/persist_send.py <console-ip>. The deploy validates the whole candidate set before writing and commits once; fully restart Minecraft afterwards. The FS-kaiHEN subpack is the default slider position; Net Runner is the rollback/listener mode, and changing subpacks requires a full game close and reopen.",
         "url": "https://github.com/CanadaBry/bedROPfs-kaiHEN"
       }
@@ -278,20 +232,9 @@
       {
         "id": "s2-offline-update-23-0-1",
         "title": "Offline update to 23.0.1 from a modded Switch 1 (Local Version Matching)",
-        "desc": "Updates an air-gapped, stock Switch 2 to firmware 23.0.1 using only a hacked Switch 1 on HOS 23.0.1 + Atmosphère 1.12.1 and Nintendo's built-in “Match version with local users” feature, no internet connection and no exploit on the Switch 2. Validated 22.5.0 → 23.0.1 (771.5 MB), plus an optional offline exFAT activation on 23.0.1 consoles running kaiHEN.",
+        "desc": "Updates an air-gapped, stock Switch 2 to firmware 23.0.1 using only a hacked Switch 1 on HOS 23.0.1 + Atmosph\u00e8re 1.12.1 and Nintendo's built-in \u201cMatch version with local users\u201d feature, no internet connection and no exploit on the Switch 2. Validated 22.5.0 \u2192 23.0.1 (771.5 MB), plus an optional offline exFAT activation on 23.0.1 consoles running kaiHEN.",
         "notes": "Experimental, no warranty. Requires Mario Kart 8 Deluxe 4.0.1 on the Switch 1 and its cartridge in the Switch 2, the 23.0.1 firmware NCAs from your own dump (299 files, not included), a PC with Python 3.8+, and ~800 MB free on the Switch 1 SD card. Delete every saved Wi-Fi network on the Switch 2 before turning Airplane Mode off, and clear a stuck update task in Maintenance Mode if you hit 2211-0525. The patches are tied to the exact module builds of HOS 23.0.1.",
         "url": "https://gbatemp.net/threads/updating-a-switch-2-to-23-0-1-from-a-modded-switch-1.686892/"
-      }
-    ]
-  },
-  {
-    "title": "Kinda obsolete, but good for reference",
-    "items": [
-      {
-        "id": "smilebasic-exploit",
-        "title": "SmileBasic 4",
-        "url": "https://gitlab.com/pepsipu/ns2jb",
-        "notes": "This is the original implementation of the exploit, and a lot of things have improved since then. It is better to try other implementations, such as the Firmware Dumping one, which offers the same features through the RPC server with much better results overall."
       }
     ]
   },

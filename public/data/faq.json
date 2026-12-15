@@ -50,7 +50,7 @@
   },
   {
     "q": "Can I install custom firmware with this?",
-    "a": "Not a full custom firmware like Atmosphère, but <a href=\"https://github.com/ouncebrew/kaihen\" target=\"_blank\" rel=\"noopener noreferrer\">kaiHEN</a> is a homebrew environment and minimal custom firmware for Switch 2 that enables native homebrew. It is still a work in progress, so expect bugs and limitations."
+    "a": "Not a full custom firmware like Atmosph\u00e8re, but <a href=\"https://github.com/ouncebrew/kaihen\" target=\"_blank\" rel=\"noopener noreferrer\">kaiHEN</a> is a homebrew environment and minimal custom firmware for Switch 2 that enables native homebrew. It is still a work in progress, so expect bugs and limitations."
   },
   {
     "id": "faq-can-i-play-my-legally-dumped-games-with-this-on-my-switch-2-console",
@@ -59,7 +59,7 @@
       "Yes, it is fully possible now. Three homebrew projects cover it, all of them on kaiHEN and all of them requiring dumps of games you own, made by you:",
       "<strong>nx2-relink</strong>, turns a Switch 2 game you own into a homebrew program (<code>.nro</code>) that runs the game's own code: its modules are kept as they are and the console's loader is replaced by the port's, so nothing is emulated. It is a desktop tool: pick the game and the SD card, press <em>Build and install</em>. Good when you want a game as a standalone port with its own folder, saved data and optional loose-file mods. <a href=\"https://github.com/Olmectron/nx2-relink\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/Olmectron/nx2-relink</a>",
       "<strong>nx2-flow</strong>, a WiiFlow-style shelf and loader for NUP files kept on the card: it shows your games with covers, per-game options (log level, mod set, save slot, advanced settings), and launches the one you pick straight from its NUP. Unzip the release onto the card root, put your dumps in <code>/nx2-flow/games/</code>, then open hbmenu over a game (hold R while starting it) and run nx2-flow. <a href=\"https://github.com/Olmectron/nx2-flow\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/Olmectron/nx2-flow</a>",
-      "<strong>nup-loader</strong>, a minimal standalone NUP bootloader, and the narrowest of the three: it can currently only boot <em>Fire Emblem Fortunes Weave</em> (it needs per-game traces) and <em>Pokémon Z-A Switch 2 Edition</em>. Useful mainly as a small reference implementation. <a href=\"https://github.com/HerXayah/nup-loader\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/HerXayah/nup-loader</a>",
+      "<strong>nup-loader</strong>, a minimal standalone NUP bootloader, and the narrowest of the three: it can currently only boot <em>Fire Emblem Fortunes Weave</em> (it needs per-game traces) and <em>Pok\u00e9mon Z-A Switch 2 Edition</em>. Useful mainly as a small reference implementation. <a href=\"https://github.com/HerXayah/nup-loader\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/HerXayah/nup-loader</a>",
       "<strong>Before you try:</strong> all three are experimental and games can crash, freeze or lose saved data, keep backups. None of them include games, keys or Nintendo files, and none will get them for you; only use your own dumps. nx2-relink and nx2-flow were tested against kaiHEN builds from that period, so report the build you use if something misbehaves."
     ]
   },
@@ -104,7 +104,7 @@
   {
     "q": "How does this work?",
     "a": [
-      "Basically, we run arbitrary code on the console to trigger a vulnerability that allows <strong>privilege escalation</strong> by giving our process <strong>PID 1</strong>. That's cool because every process with a PID ≤ 6 has elevated privileges, and we can manipulate it to our advantage.",
+      "Basically, we run arbitrary code on the console to trigger a vulnerability that allows <strong>privilege escalation</strong> by giving our process <strong>PID 1</strong>. That's cool because every process with a PID \u2264 6 has elevated privileges, and we can manipulate it to our advantage.",
       "A payload starts an <strong>RPC server</strong>, which lets a server PC make a series of native calls to the console. This effectively gives it control over various system functions and enables the actions described above."
     ]
   },
@@ -143,7 +143,7 @@
     "q": "What can I do with this \"hack\"?",
     "a": [
       "Quite a lot now. You can <strong>dump games</strong>, <strong>dump firmware</strong>, <strong>modify saves</strong>, run <strong>native homebrew</strong> from hbmenu through kaiHEN (OunceShell with FTP, tools, ports), and kaiHEN now lets you <strong>mod games natively with LayeredFS</strong>, no PC, no patched ROM: the console loads replacement RomFS/ExeFS files and IPS patches from the SD card, for both Switch 2 and Switch 1 games.",
-      "LayeredFS mods go in <code>sdmc:/kaihen/contents/&lt;program-id&gt;/</code>, with the game's folder ID named in <code>sdmc:/kaihen/layeredfs/status.txt</code> after its first launch; Switch 1 game mods use <code>sdmc:/kaihen/contents/&lt;01 ID&gt;/</code>, the same folder Atmosphère uses. Mods can add or replace files under <code>romfs/</code> (or a whole <code>romfs.bin</code>), replace code under <code>exefs/</code> (with <code>.stub</code> files to remove one), and patch code by build ID with IPS/IPS32.",
+      "LayeredFS mods go in <code>sdmc:/kaihen/contents/&lt;program-id&gt;/</code>, with the game's folder ID named in <code>sdmc:/kaihen/layeredfs/status.txt</code> after its first launch; Switch 1 game mods use <code>sdmc:/kaihen/contents/&lt;01 ID&gt;/</code>, the same folder Atmosph\u00e8re uses. Mods can add or replace files under <code>romfs/</code> (or a whole <code>romfs.bin</code>), replace code under <code>exefs/</code> (with <code>.stub</code> files to remove one), and patch code by build ID with IPS/IPS32.",
       "Still early: LayeredFS is new and may have bugs, the whole feature set depends on staying on an exploitable firmware, and a broken mod or homebrew can still brick the console. Before modifying anything, back up your NAND with <a href=\"https://github.com/s8n/cheeky-nands\" target=\"_blank\" rel=\"noopener noreferrer\">cheeky-nands</a>; it is not a guarantee you can restore it from software, but it is a much better repair path than having no backup.",
       "You can check the <a href=\"#resources\">resources</a> tab for the tools and guides, and if you have the technical proficiency and elevated permissions you can tinker yourself."
     ]
@@ -158,9 +158,9 @@
     "q": "I'm on a firmware below 23.0.1, how do I update to 23.0.1?",
     "a": [
       "There is now an offline path: a stock, air-gapped Switch 2 on a firmware below 23.0.1 can be updated to 23.0.1 with just a hacked Switch 1, no internet connection and no exploit on the Switch 2. It uses Nintendo's own <strong>Match version with local users</strong> feature: a sysmodule package on the Switch 1 makes it look like a legitimate Switch 2 update source, announcing firmware 23.0.1 and serving the update over local Wi-Fi.",
-      "The Switch 1 must run <strong>HOS 23.0.1 with Atmosphère 1.12.1</strong>; the patches are tied to the exact module builds of that firmware. You also need <strong>Mario Kart 8 Deluxe 4.0.1</strong> on the Switch 1 and its cartridge in the Switch 2 (the game opens the local-communication session), the <strong>23.0.1 firmware NCAs</strong> (299 files, 771.5 MB) from your own dump, they are not included, a PC with Python 3.8+, and about 800 MB free on the Switch 1 SD card.",
-      "Before you start, <strong>delete every saved Wi-Fi network on the Switch 2</strong> so it cannot reach Nintendo when Airplane Mode is turned off. If the Switch 2 ever started an update, clear the pending task first by booting into Maintenance Mode (hold Vol+ and Vol− while pressing power, change nothing, power off), otherwise every attempt fails immediately with <strong>2211-0525</strong>.",
-      "Then start the local update from Mario Kart 8 Deluxe on the Switch 1, join its group from the Switch 2 and accept the system update. The progress bar sits at <strong>0% for about 65–70 seconds</strong> while the console checks the 150 meta entries, do not cancel it. The full 771.5 MB transfer follows and the console reboots on 23.0.1.",
+      "The Switch 1 must run <strong>HOS 23.0.1 with Atmosph\u00e8re 1.12.1</strong>; the patches are tied to the exact module builds of that firmware. You also need <strong>Mario Kart 8 Deluxe 4.0.1</strong> on the Switch 1 and its cartridge in the Switch 2 (the game opens the local-communication session), the <strong>23.0.1 firmware NCAs</strong> (299 files, 771.5 MB) from your own dump, they are not included, a PC with Python 3.8+, and about 800 MB free on the Switch 1 SD card.",
+      "Before you start, <strong>delete every saved Wi-Fi network on the Switch 2</strong> so it cannot reach Nintendo when Airplane Mode is turned off. If the Switch 2 ever started an update, clear the pending task first by booting into Maintenance Mode (hold Vol+ and Vol\u2212 while pressing power, change nothing, power off), otherwise every attempt fails immediately with <strong>2211-0525</strong>.",
+      "Then start the local update from Mario Kart 8 Deluxe on the Switch 1, join its group from the Switch 2 and accept the system update. The progress bar sits at <strong>0% for about 65\u201370 seconds</strong> while the console checks the 150 meta entries, do not cancel it. The full 771.5 MB transfer follows and the console reboots on 23.0.1.",
       "The same package also covers an <strong>optional offline exFAT activation</strong> for a 23.0.1 Switch 2 running kaiHEN (a ~5 MB delta through Nintendo's own updater), and includes uninstall steps to restore normal local multiplayer on the Switch 1.",
       "<strong>Risks:</strong> this is experimental software with no warranty. A brick, ban or data loss is on you, and future firmware versions will need new patches. Full guide, troubleshooting and compatibility notes: <a href=\"https://gbatemp.net/threads/updating-a-switch-2-to-23-0-1-from-a-modded-switch-1.686892/\" target=\"_blank\" rel=\"noopener noreferrer\">GBAtemp, Updating a Switch 2 to 23.0.1 from a modded Switch 1</a>."
     ]
@@ -179,7 +179,7 @@
   },
   {
     "q": "Is there a way to modify the save without a Modded Switch 1 to transfer it?",
-    "a": "Technically yes, but you need a fully exploitable app to gain the privileges required to run saves. If you already have one, why bother? Still, you can use <a href=\"#resources\">ns2-savekit</a> to inject the modded save."
+    "a": "Technically yes, but you need a fully exploitable app to gain the privileges required to run saves. If you already have one, why bother? Still, you can use the archived <a href=\"#archive-save-backup\">ns2-savekit</a> tool to inject the modded save."
   },
   {
     "q": "Is there a risk of ban for using this?",
@@ -203,7 +203,7 @@
     "a": [
       "<strong>Nag</strong> (normal update nag): the standard system-update prompt. It usually has three options and can typically be cleared by powering the console off and booting into maintenance mode, which deletes the downloaded update data.",
       "<strong>Supernag:</strong> a persistent update prompt seen historically on Switch 1. It usually has two options, cannot be cleared through maintenance mode, and is tied to an update record or system save. It was often triggered by connecting to Nintendo's servers on older firmware, or by 90DNS not fully blocking a connection. It is not the same as the Switch 2 ultranag.",
-      "<strong>Ultranag:</strong> the mechanism added around system update <strong>21.x</strong> on Switch and Switch 2. When the console's update-check state is <code>update_needed</code> or <code>network_error</code>, Webkit-based features show “This feature is not available.” Non-captive Webkit features such as the eShop also lock if there has not been a successful update check in 24 hours. 90DNS does not cause it, but it makes it apply to the captive portal too. It does not block the game entrypoints used for payloads.",
+      "<strong>Ultranag:</strong> the mechanism added around system update <strong>21.x</strong> on Switch and Switch 2. When the console's update-check state is <code>update_needed</code> or <code>network_error</code>, Webkit-based features show \u201cThis feature is not available.\u201d Non-captive Webkit features such as the eShop also lock if there has not been a successful update check in 24 hours. 90DNS does not cause it, but it makes it apply to the captive portal too. It does not block the game entrypoints used for payloads.",
       "<strong>tl;dr:</strong> nag is the normal update prompt, supernag is the older and harder-to-clear update prompt on Switch 1, and ultranag is the Switch 2-era Webkit lockout tied to the console's update-check state.",
       "You can read the technical details in the <a href=\"https://gitlab.com/a/90dns#on-switch-2-ultranag\" target=\"_blank\" rel=\"noopener noreferrer\">90DNS documentation</a>."
     ]
@@ -287,7 +287,7 @@
       "The process is extremely time-sensitive, so it's normal not to get it after a few tries.",
       "What you can do (and what is normally recommended) is connect your Switch via <strong>Ethernet</strong> to reduce network latency and improve your chances of success.",
       "Additionally, some users report that removing the <strong>SD card</strong> improves the chances of success, and having only one <strong>user profile</strong> on the system can also help.",
-      "Two ns2jb acquisition tools are commonly used with SmileBASIC: <a href=\"https://gitlab.com/kurumuz/ns2jb\" target=\"_blank\" rel=\"noopener noreferrer\">Kurumuz ns2jb</a> (the longer-established mainline tool, and our general recommendation until the newer fork sees more testing) and <a href=\"https://gitlab.com/so1anum/ns2jb\" target=\"_blank\" rel=\"noopener noreferrer\">so1anum ns2jb</a> (a newer fork with Windows support, automatic cleanup-aware retries, extra repair tools, and newer techniques that some known scene users report should make it a little safer). Both support the SmileBASIC demo and the two Switch 2 memory layouts we have seen. See the <a href=\"#smilebasic\">SmileBASIC ns2jb comparison</a> to choose between them. It is still timing-sensitive, so Ethernet and a few attempts remain the best advice."
+      "Use <a href=\"https://gitlab.com/kurumuz/ns2jb\" target=\"_blank\" rel=\"noopener noreferrer\">Kurumuz ns2jb</a>, the most tested ns2jb tool and our recommendation. It supports the SmileBASIC demo and the two Switch 2 memory layouts we have seen. The exploit is still timing-sensitive, so Ethernet and a few attempts remain the best advice."
     ]
   }
 ]

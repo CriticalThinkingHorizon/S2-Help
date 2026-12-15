@@ -1,0 +1,62 @@
+{
+  "notice": "These resources are archived for reference only. Most are obsolete due to newer homebrew implementations and native kaiHEN workflows; use the current resources on the main pages unless you specifically need an older method.",
+  "groups": [
+    {
+      "title": "SmileBASIC / ns2jb era",
+      "description": "Older SmileBASIC-era utilities and reference implementations. Prefer current ns2jb tools and kaiHEN-native workflows where available.",
+      "items": [
+        {
+          "id": "game-dumping",
+          "title": "Game Dumping",
+          "desc": "This repository covers how to dump games.",
+          "url": "https://github.com/misshexa66/OunceCake"
+        },
+        {
+          "id": "game-modding",
+          "title": "Game Modding",
+          "desc": "This repository covers how to mod games.",
+          "url": "https://github.com/SebaaMG/ns2jb-modloader"
+        },
+        {
+          "id": "save-backup",
+          "title": "Save Backup/Restore/Modification",
+          "desc": "This repository covers how to backup, restore, and modify save data.",
+          "url": "https://github.com/dougchansan/ns2-savekit"
+        },
+        {
+          "id": "smilebasic-exploit",
+          "title": "SmileBasic 4",
+          "url": "https://gitlab.com/pepsipu/ns2jb",
+          "notes": "This is the original implementation of the exploit, and a lot of things have improved since then. It is better to try other implementations, such as the Firmware Dumping one, which offers the same features through the RPC server with much better results overall."
+        }
+      ]
+    },
+    {
+      "title": "Civilization 7 / CivSwitch era",
+      "description": "Earlier CivSwitch and CivHomebrew utilities kept for reference. Prefer the current Civilization 7 and native kaiHEN workflows on the main Resources page.",
+      "items": [
+        {
+          "id": "civ7-ouncecake",
+          "title": "Civilization 7, OunceCake-Civ7 (Game Dumping)",
+          "desc": "Tool to dump unencrypted romFS and exeFS from Switch 2 games, updates, and DLC, modified to work with Civilization 7. Supports digital games, game cards, Switch 2 Editions, and NSO titles, and serves the files over FTP.",
+          "notes": "Requires a working civswitch-kit RPC connection and the Switch 2's local IP address. Pick a title, then connect an FTP client to port 2121 in binary mode. Only dump your own games; the tool does not provide keys or decrypt files.",
+          "url": "https://github.com/BlafKing/OunceCake-Civ7"
+        },
+        {
+          "id": "moonlight-civswitch",
+          "title": "Civilization 7, Moonlight for CivSwitch",
+          "desc": "Experimental Moonlight client running inside CivSwitch, letting you stream PC games to Switch 2 through Sunshine with a game library, controller input, video, and stereo audio.",
+          "notes": "Requires the Switch 1 edition of Civilization VII, physical cartridge version 1.0.0, and CivSwitch already set up.",
+          "url": "https://github.com/XITRIX/Moonlight-CivSwitch"
+        },
+        {
+          "id": "jellyfin-civhomebrew",
+          "title": "Civilization 7, Jellyfin for CivHomebrew",
+          "desc": "Unofficial Jellyfin client running inside CivHomebrew. Browse your libraries and watch media in fullscreen with controller support, using server-side transcoding and the console's native H.264/Opus player.",
+          "notes": "Requires an existing CivHomebrew environment. Supports HTTP only (no HTTPS), so use a trusted local network or VPN. Saved credentials are stored unencrypted in the game save if enabled.",
+          "url": "https://github.com/THZoria/jellyfin"
+        }
+      ]
+    }
+  ]
+}

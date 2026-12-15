@@ -3,12 +3,12 @@ import { setHash } from "./utils.js";
 const sections = {
   quiz: document.getElementById("section-quiz"),
   kaihen: document.getElementById("section-kaihen"),
-  smilebasic: document.getElementById("section-smilebasic"),
   brickwall: document.getElementById("section-brickwall"),
   faq: document.getElementById("section-faq"),
   tutorials: document.getElementById("section-tutorials"),
   exploits: document.getElementById("section-exploits"),
   resources: document.getElementById("section-resources"),
+  archive: document.getElementById("section-archive"),
   game: document.getElementById("section-game")
 };
 

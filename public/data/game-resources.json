@@ -1,12 +1,6 @@
 {
   "smilebasic": [
-    "smilebasic-ns2jb-comparison",
-    "smilebasic-so1anum-ns2jb",
     "smilebasic-kurumuz-ns2jb",
-    "game-dumping",
-    "game-modding",
-    "save-backup",
-    "smilebasic-exploit",
     "smilebasic-mac2jb",
     "kaihen",
     "switch2-homebrew-list",
@@ -38,7 +32,6 @@
   ],
   "civ7": [
     "civ7-exploit",
-    "civ7-ouncecake",
     "civ7-civswitch-kit",
     "civ7-android",
     "civ7-switch-carts",
@@ -51,8 +44,6 @@
     "civswitchfs-kaihen",
     "civ7-autoloader",
     "switch2-homebrew-list",
-    "moonlight-civswitch",
-    "jellyfin-civhomebrew",
     "cheeky-nands"
   ],
   "balatro": [

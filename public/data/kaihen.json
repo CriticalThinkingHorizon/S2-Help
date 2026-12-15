@@ -31,11 +31,9 @@
       "id": "smilebasic",
       "label": "SmileBASIC 4",
       "title": "Start kaiHEN with SmileBASIC 4",
-      "summary": "Use ns2jb with SmileBASIC 4 to run kaiHEN. Kurumuz ns2jb is the longer-established, generally recommended default; so1anum ns2jb is a newer fork with Windows support and extra recovery features. Both use the same SmileBASIC setup and stage kaiHEN for you; compare them on the SmileBASIC page.",
+      "summary": "Use Kurumuz ns2jb with SmileBASIC 4 to run kaiHEN. It is the most tested option and our recommendation. The tool stages kaiHEN for you; you do not copy the release files to the SD card yourself.",
       "resources": [
         "smilebasic-kurumuz-ns2jb",
-        "smilebasic-so1anum-ns2jb",
-        "smilebasic-ns2jb-comparison",
         "kaihen",
         "switch2-homebrew-list"
       ]
@@ -92,7 +90,7 @@
       "id": "minecraft",
       "label": "Minecraft Bedrock (Switch 1 edition)",
       "title": "Start kaiHEN with Minecraft Bedrock",
-      "summary": "bedROPfs-kaiHEN deploys a persistent on-device CivSwitchFS → kaiHEN chain through BedROP resource-pack subpacks on firmware 23.0.1. After a one-time deploy from a PC, launching Minecraft boots into kaiHEN with no PC or network needed. It is NOT RECOMMENDED AT ALL and carries a HIGH RISK OF BRICK: back up your NAND with cheeky-nands first if you can.",
+      "summary": "bedROPfs-kaiHEN deploys a persistent on-device CivSwitchFS \u2192 kaiHEN chain through BedROP resource-pack subpacks on firmware 23.0.1. After a one-time deploy from a PC, launching Minecraft boots into kaiHEN with no PC or network needed. It is NOT RECOMMENDED AT ALL and carries a HIGH RISK OF BRICK: back up your NAND with cheeky-nands first if you can.",
       "resources": [
         "minecraft-bedropfs-kaihen",
         "minecraft-bedrop",

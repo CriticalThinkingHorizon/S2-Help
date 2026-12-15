@@ -115,32 +115,19 @@ function buildEntries(data) {
     });
   });
 
-  if (data.smilebasic) {
-    const smilebasic = data.smilebasic;
-    entries.push(makeEntry(
-      "SmileBASIC",
-      "SmileBASIC 4: Kurumuz vs so1anum ns2jb",
-      [
-        smilebasic.intro,
-        smilebasic.callout,
-        smilebasic.requirements,
-        smilebasic.commonSteps,
-        smilebasic.notes,
-        smilebasic.comparison
-      ].map(flattenText).join(" "),
-      "#smilebasic",
-      { section: "smilebasic" }
-    ));
-    (smilebasic.profiles || []).forEach(function (profile) {
-      entries.push(makeEntry(
-        "SmileBASIC",
-        profile.name,
-        [profile.tag, profile.summary, profile.bestFor, profile.pros, profile.cons]
-          .map(flattenText).join(" "),
-        "#smilebasic",
-        { section: "smilebasic" },
-        "ns2jb comparison"
-      ));
+  if (data.archive) {
+    (data.archive.groups || []).forEach(function (group) {
+      (group.items || []).forEach(function (item) {
+        const id = "archive-" + (item.id || slugify(item.title));
+        entries.push(makeEntry(
+          "Archive",
+          item.title,
+          [item.desc, item.notes, item.url, group.description].join(" "),
+          "#" + id,
+          { section: "archive", id: id },
+          group.title
+        ));
+      });
     });
   }
 
@@ -467,7 +454,7 @@ export async function initGlobalSearch(options) {
       fetchJSON("data/tutorials.json"),
       fetchJSON("data/exploits.json"),
       fetchJSON("data/quiz.json"),
-      fetchJSON("data/smilebasic.json")
+      fetchJSON("data/archive.json")
     ]);
     entries = buildEntries({
       faq: loaded[0],
@@ -476,7 +463,7 @@ export async function initGlobalSearch(options) {
       tutorials: loaded[3],
       exploits: loaded[4],
       quiz: loaded[5],
-      smilebasic: loaded[6]
+      archive: loaded[6]
     });
     loading = false;
   } catch (error) {
