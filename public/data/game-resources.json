@@ -1,7 +1,8 @@
 {
   "smilebasic": [
-    "smilebasic-ns2jb-fork",
-    "firmware-dumping",
+    "smilebasic-ns2jb-comparison",
+    "smilebasic-so1anum-ns2jb",
+    "smilebasic-kurumuz-ns2jb",
     "game-dumping",
     "game-modding",
     "save-backup",

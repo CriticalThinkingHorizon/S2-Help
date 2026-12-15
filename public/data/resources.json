@@ -50,17 +50,25 @@
     "title": "For SmileBasic 4 (for now, the server might work with other newer payloads eventually)",
     "items": [
       {
-        "id": "smilebasic-ns2jb-fork",
-        "title": "ns2jb fork (so1anum) \u2014 SmileBASIC 4 entrypoint",
-        "desc": "Fork of ns2jb that works on both Switch 2 memory layouts we have seen \u2014 before and after the microSD Express support update \u2014 and supports the SmileBASIC demo. It spends less time scanning memory, gives the timing-sensitive steps bounded retries, handles leftover files from interrupted runs and produces more useful diagnostics, which removes several avoidable failures.",
-        "notes": "SmileBASIC 4.4.9 (retail or demo), firmware 23.0.1, Node.js 22+ on Windows, macOS or Linux, over 20 MiB free in the SmileBASIC save, and the console reachable on port 39380. Ethernet has the most recorded successful runs; Wi-Fi works but is timing-sensitive. node hen.cjs --dir <kaihen-dir> loads kaiHEN, node run.cjs does the FS-only run (also --rpc, --dump-firmware, --repair-tag-language). Keep the game on internal storage, restart the console after a failed attempt, and expect it to stay timing-sensitive: better compatibility is not a guarantee.",
+        "id": "smilebasic-kurumuz-ns2jb",
+        "title": "ns2jb (Kurumuz) — SmileBASIC 4 entrypoint",
+        "desc": "Original/mainline ns2jb tool for the SmileBASIC 4 entrypoint. It is the version most people have used and the one kaiHEN development was built on top of. It runs the FS exploit, loads kaiHEN with hen.cjs, and supports held RPC and firmware dumps.",
+        "notes": "Requirements: SmileBASIC 4.4.9 (retail or demo), firmware 23.0.1, Node.js 22+ on macOS or Linux, over 20 MiB free in the SmileBASIC save, and the console reachable on port 39380. Keep the game on internal storage; Ethernet is recommended because Wi-Fi is timing-sensitive. Commands: node hen.cjs --dir <kaihen-dir>, node run.cjs (FS-only), --rpc, and --dump-firmware/dump-firmware.cjs. The README describes the FS exploit as very unstable (at best around a 20% success rate). This is the general recommendation until the newer fork sees more community testing.",
+        "url": "https://gitlab.com/kurumuz/ns2jb"
+      },
+      {
+        "id": "smilebasic-so1anum-ns2jb",
+        "title": "ns2jb (so1anum fork) — SmileBASIC 4 entrypoint",
+        "desc": "Newer fork of ns2jb with a rebuilt Stage 2/launch sequence, reusable console-resident VM, synchronous native workers, larger batches, cleanup-aware automatic retries, and extra repair tools. Some known scene users report its newer techniques should make the exploit a little safer. It supports Windows, macOS, and Linux, but has seen much less community testing than Kurumuz ns2jb.",
+        "notes": "SmileBASIC 4.4.9 (retail or demo), firmware 23.0.1, Node.js 22+ on Windows, macOS or Linux, over 20 MiB free in the SmileBASIC save, console reachable on port 39380. Same commands as Kurumuz (node hen.cjs --dir <kaihen-dir>, node run.cjs, --rpc, --dump-firmware) plus --repair-tag-language; firmware dumps go to per-run dumps/switch2-* folders and NS2_FIRMWARE_NPDM_ONLY=1 collects only main.npdm files. Accepts bundled, original nine-argument, and Kurumuz five-argument bootstraps. Still timing-sensitive and experimental; rare failures are still under investigation.",
         "url": "https://gitlab.com/so1anum/ns2jb"
       },
       {
-        "id": "firmware-dumping",
-        "title": "Firmware Dumping",
-        "desc": "This repository covers how to run the exploit, dump firmware, and load kaiHEN through SmileBASIC.",
-        "url": "https://gitlab.com/kurumuz/ns2jb"
+        "id": "smilebasic-ns2jb-comparison",
+        "title": "ns2jb comparison: Kurumuz vs so1anum",
+        "desc": "Side-by-side comparison of the two SmileBASIC 4 ns2jb tools, including pros and cons, use cases, requirements, and a feature comparison table.",
+        "notes": "Use this guide to choose between the longer-established Kurumuz ns2jb and the newer so1anum fork.",
+        "url": "#smilebasic"
       },
       {
         "id": "game-dumping",

@@ -19,11 +19,13 @@ export async function initResources() {
       if (item.notes) {
         itemEl.appendChild(el("span", { class: "resource-notes" }, [item.notes]));
       }
-      const link = el("a", {
-        href: item.url,
-        target: "_blank",
-        rel: "noopener noreferrer"
-      }, [item.url]);
+      const isInternal = typeof item.url === "string" && item.url.charAt(0) === "#";
+      const linkAttrs = { href: item.url };
+      if (!isInternal) {
+        linkAttrs.target = "_blank";
+        linkAttrs.rel = "noopener noreferrer";
+      }
+      const link = el("a", linkAttrs, [item.url]);
       itemEl.appendChild(link);
       groupEl.appendChild(itemEl);
     });

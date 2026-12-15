@@ -103,16 +103,46 @@ function buildEntries(data) {
   data.resources.forEach(function (group) {
     (group.items || []).forEach(function (item) {
       const id = "resource-" + (item.id || slugify(item.title));
+      const isInternal = typeof item.url === "string" && item.url.charAt(0) === "#";
       entries.push(makeEntry(
         "Resources",
         item.title,
         [item.desc, item.notes, item.url].join(" "),
-        "#" + id,
-        { section: "resources", id: id },
+        isInternal ? item.url : "#" + id,
+        isInternal ? { section: item.url.slice(1) } : { section: "resources", id: id },
         group.title
       ));
     });
   });
+
+  if (data.smilebasic) {
+    const smilebasic = data.smilebasic;
+    entries.push(makeEntry(
+      "SmileBASIC",
+      "SmileBASIC 4: Kurumuz vs so1anum ns2jb",
+      [
+        smilebasic.intro,
+        smilebasic.callout,
+        smilebasic.requirements,
+        smilebasic.commonSteps,
+        smilebasic.notes,
+        smilebasic.comparison
+      ].map(flattenText).join(" "),
+      "#smilebasic",
+      { section: "smilebasic" }
+    ));
+    (smilebasic.profiles || []).forEach(function (profile) {
+      entries.push(makeEntry(
+        "SmileBASIC",
+        profile.name,
+        [profile.tag, profile.summary, profile.bestFor, profile.pros, profile.cons]
+          .map(flattenText).join(" "),
+        "#smilebasic",
+        { section: "smilebasic" },
+        "ns2jb comparison"
+      ));
+    });
+  }
 
   data.tutorials.forEach(function (tutorial) {
     entries.push(makeEntry(
@@ -436,7 +466,8 @@ export async function initGlobalSearch(options) {
       fetchJSON("data/resources.json"),
       fetchJSON("data/tutorials.json"),
       fetchJSON("data/exploits.json"),
-      fetchJSON("data/quiz.json")
+      fetchJSON("data/quiz.json"),
+      fetchJSON("data/smilebasic.json")
     ]);
     entries = buildEntries({
       faq: loaded[0],
@@ -444,7 +475,8 @@ export async function initGlobalSearch(options) {
       resources: loaded[2],
       tutorials: loaded[3],
       exploits: loaded[4],
-      quiz: loaded[5]
+      quiz: loaded[5],
+      smilebasic: loaded[6]
     });
     loading = false;
   } catch (error) {

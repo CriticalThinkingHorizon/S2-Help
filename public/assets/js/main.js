@@ -1,13 +1,14 @@
 import { getHash, setHash } from "./utils.js";
-import { initNavigation, showSection, sectionExists } from "./navigation.js?v=20261214b";
-import { initGlobalSearch } from "./search.js?v=20261214e";
+import { initNavigation, showSection, sectionExists } from "./navigation.js?v=20261215a";
+import { initGlobalSearch } from "./search.js?v=20261215a";
 import { initQuiz } from "./quiz.js?v=20261104h";
 import { initKaihen } from "./kaihen.js?v=20261118e";
+import { initSmilebasic } from "./smilebasic.js?v=20261215a";
 import { initBrickWall } from "./brick-wall.js?v=20261214f";
 import { initFaq } from "./faq.js";
 import { initTutorials } from "./tutorials.js?v=20261104f";
 import { initExploits } from "./exploits.js";
-import { initResources } from "./resources.js?v=20261214e";
+import { initResources } from "./resources.js?v=20261215a";
 import { initKernelGame } from "./kernel-game.js?v=20261104l";
 import { createFaqStats } from "./faq-stats.js";
 import { initAlert } from "./alert.js";
@@ -64,6 +65,7 @@ async function boot() {
 
   const tutorials = await initTutorials();
   await initKaihen();
+  await initSmilebasic();
   await initExploits();
 
   await initResources();

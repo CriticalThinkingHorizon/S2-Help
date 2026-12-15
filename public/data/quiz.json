@@ -83,7 +83,7 @@
       "yesOutcome": "success",
       "payloadStatus": {
         "label": "Payload status",
-        "text": "Done, and tested.",
+        "text": "Done, and tested. You can use either Kurumuz ns2jb (the longer-established, generally recommended default) or so1anum ns2jb (a newer fork with Windows support, automatic retries, and extra repair tools). Both use the same SmileBASIC setup; compare them in the SmileBASIC guide.",
         "type": "done"
       },
       "availablePossibilities": [
@@ -93,9 +93,9 @@
         "Modify saves",
         "Run native homebrew"
       ],
-      "homebrewNote": "With kaiHEN, you can run a wide variety of native homebrew from hbmenu and greatly extend your console's capabilities.",
+      "homebrewNote": "With kaiHEN, you can run a wide variety of native homebrew from hbmenu and greatly extend your console's capabilities through SmileBASIC 4 using either Kurumuz ns2jb or the newer so1anum fork.",
       "missingTitle": "You need the payload first",
-      "missingText": "You need to obtain the payload (bootstrap.bas file) before proceeding. You can research about automatic writing methods using a Modded Switch 1, Raspberry Pico, Apple Silicon Mac, Android Device, SteamDeck and other methods. The one that fits your convenience, writing the payload manually is virtually impossible unless you have extreme calm."
+      "missingText": "You need to obtain the payload (bootstrap.bas file) before proceeding. You can research about automatic writing methods using a Modded Switch 1, Raspberry Pico, Apple Silicon Mac, Android Device, SteamDeck and other methods. You can then run the exploit with Kurumuz ns2jb (longer track record, generally recommended) or so1anum ns2jb (newer fork with Windows support and extra recovery tools); compare them in the SmileBASIC guide. Writing the payload manually is virtually impossible unless you have extreme calm."
     },
     {
       "id": "seedsow",
