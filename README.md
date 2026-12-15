@@ -8,16 +8,16 @@ Live deployment: <https://s2-help.wasmer.app/>
 
 ## Features
 
-- **Guided questionnaire** — pick the exploit game you own, answer a follow-up question, and get a `READY`, `ALMOST READY`, or `NOT YET` result with context and related links.
-- **Searchable FAQ** — accordion-style questions with deep links (`#faq-…`), permalink copying, and full-text search.
-- **Live popularity sorting** — an open FAQ emits `faq:open` over Socket.IO; the server increments a counter and broadcasts updated stats to every connected client, which re-sorts the list.
-- **Resources directory** — grouped community guides and exploit repositories.
-- **kaiHEN guide** — an interactive path that checks your firmware/90DNS setup and points you to the right kaiHEN resources for your entrypoint.
-- **Brick Wall poll** — anonymous community reports of bricked consoles, an undoable brick per device, entrypoint breakdowns, and a growing virtual brick wall.
-- **Quick Tutorials** — step-by-step guides for common setup and network-blocking tasks.
-- **Kernel Exploit minigame** — a CRT-styled browser minigame with keyboard, mouse, and touch controls, three difficulty modes (FS, KERNEL, BOOTROM), power-ups, progress checkpoints, and escalating difficulty.
-- **Hash-based routing** — `#quiz`, `#kaihen`, `#brickwall`, `#faq`, `#resources`, or a specific `#faq-<slug>` are all shareable and survive reloads.
-- **Persistent stats** — FAQ counters are stored in a JSON file (debounced writes) so they survive restarts.
+- **Guided questionnaire**, pick the exploit game you own, answer a follow-up question, and get a `READY`, `ALMOST READY`, or `NOT YET` result with context and related links.
+- **Searchable FAQ**, accordion-style questions with deep links (`#faq-…`), permalink copying, and full-text search.
+- **Live popularity sorting**, an open FAQ emits `faq:open` over Socket.IO; the server increments a counter and broadcasts updated stats to every connected client, which re-sorts the list.
+- **Resources directory**, grouped community guides and exploit repositories.
+- **kaiHEN guide**, an interactive path that checks your firmware/90DNS setup and points you to the right kaiHEN resources for your entrypoint.
+- **Brick Wall poll**, anonymous community reports of bricked consoles, an undoable brick per device, entrypoint breakdowns, and a growing virtual brick wall.
+- **Quick Tutorials**, step-by-step guides for common setup and network-blocking tasks.
+- **Kernel Exploit minigame**, a CRT-styled browser minigame with keyboard, mouse, and touch controls, three difficulty modes (FS, KERNEL, BOOTROM), power-ups, progress checkpoints, and escalating difficulty.
+- **Hash-based routing**, `#quiz`, `#kaihen`, `#brickwall`, `#faq`, `#resources`, or a specific `#faq-<slug>` are all shareable and survive reloads.
+- **Persistent stats**, FAQ counters are stored in a JSON file (debounced writes) so they survive restarts.
 
 ## Tech Stack
 
@@ -156,13 +156,13 @@ The frontend attempts to connect via Socket.IO on the page's origin first, then 
 
 All content is static JSON under `public/data/` and can be edited without touching code:
 
-- **`quiz.json`** — `stepTitle`, `footnote`, `possibilities`, and a `games` array. Each game defines its label, a follow-up question, `yesOutcome` (`success` | `wait`), an optional `payloadStatus`, and the `missingTitle`/`missingText` shown when the answer is "No". Include an entry with id `none` to handle "I don't have any of these".
-- **`kaihen.json`** — the kaiHEN guide: intro, possibilities, warning, firmware/90DNS precheck, and per-entrypoint summaries with resource IDs.
-- **`faq.json`** — array of `{ "q": "...", "a": "..." }`. Answers are rendered as HTML. Question IDs are derived by slugifying `q` into `faq-<slug>`.
-- **`tutorials.json`** — array of `{ id, title, tag?, intro?, sections, note? }` tutorials. Each section has a `title` and a list of `{ text, code? }` steps.
-- **`resources.json`** — array of `{ title, items: [{ id, title, desc?, notes?, url }] }` groups. Each item needs a unique `id` so it can be linked from the questionnaire.
-- **`game-resources.json`** — map of game id → array of related links. Each entry can be a resource `id` string to reuse an item from `resources.json`, or an object `{ id, notes?, title? }` to reference an item while overriding its `notes`/`title`. Inline `{ title, url, notes? }` objects are still supported.
-- **`polls/brick-wall.json`** — questions, options, flow, labels, and privacy text for the Brick Wall poll. The server seeds matching rows into MySQL automatically.
+- **`quiz.json`**, `stepTitle`, `footnote`, `possibilities`, and a `games` array. Each game defines its label, a follow-up question, `yesOutcome` (`success` | `wait`), an optional `payloadStatus`, and the `missingTitle`/`missingText` shown when the answer is "No". Include an entry with id `none` to handle "I don't have any of these".
+- **`kaihen.json`**, the kaiHEN guide: intro, possibilities, warning, firmware/90DNS precheck, and per-entrypoint summaries with resource IDs.
+- **`faq.json`**, array of `{ "q": "...", "a": "..." }`. Answers are rendered as HTML. Question IDs are derived by slugifying `q` into `faq-<slug>`.
+- **`tutorials.json`**, array of `{ id, title, tag?, intro?, sections, note? }` tutorials. Each section has a `title` and a list of `{ text, code? }` steps.
+- **`resources.json`**, array of `{ title, items: [{ id, title, desc?, notes?, url }] }` groups. Each item needs a unique `id` so it can be linked from the questionnaire.
+- **`game-resources.json`**, map of game id → array of related links. Each entry can be a resource `id` string to reuse an item from `resources.json`, or an object `{ id, notes?, title? }` to reference an item while overriding its `notes`/`title`. Inline `{ title, url, notes? }` objects are still supported.
+- **`polls/brick-wall.json`**, questions, options, flow, labels, and privacy text for the Brick Wall poll. The server seeds matching rows into MySQL automatically.
 
 `data/faq-stats.json` is managed by the server at runtime and is git-ignored. Poll reports are stored in MySQL. Only a one-way hash of a random local device ID is stored, along with the anonymous answers.
 

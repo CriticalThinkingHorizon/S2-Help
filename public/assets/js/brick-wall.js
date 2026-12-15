@@ -168,7 +168,7 @@ function renderBrickWall(wall, bricks) {
     for (let column = 0; column < columns && brickIndex < bricks.length; column++, brickIndex++) {
       const brick = bricks[brickIndex];
       const date = new Date(brick.createdAt);
-      const label = brick.entrypointLabel + " — " + (isNaN(date.getTime()) ? brick.createdAt : date.toLocaleDateString());
+      const label = brick.entrypointLabel + ", " + (isNaN(date.getTime()) ? brick.createdAt : date.toLocaleDateString());
       course.appendChild(el("span", {
         class: "brickwall-brick brickwall-brick-" + brick.entrypoint + " brickwall-tone-" + (brickIndex % 4),
         title: label,

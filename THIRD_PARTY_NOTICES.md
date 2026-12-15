@@ -5,12 +5,12 @@ those components.
 
 ## Runtime dependencies
 
-- **Express** — Copyright (c) 2009-2014 TJ Holowaychuk, 2013-2014 Roman Shtylman,
+- **Express**, Copyright (c) 2009-2014 TJ Holowaychuk, 2013-2014 Roman Shtylman,
   2014-2015 Douglas Christopher Wilson. Licensed under the MIT License.
   <https://github.com/expressjs/express>
-- **Socket.IO** — Copyright (c) 2014-2025 Automattic. Licensed under the MIT
+- **Socket.IO**, Copyright (c) 2014-2025 Automattic. Licensed under the MIT
   License. <https://github.com/socketio/socket.io>
-- **Chart.js** — Copyright (c) 2014-2024 Chart.js Contributors. Licensed under
+- **Chart.js**, Copyright (c) 2014-2024 Chart.js Contributors. Licensed under
   the MIT License. <https://github.com/chartjs/Chart.js> (vendored browser build
   at `public/assets/vendor/chart.umd.min.js`)
 

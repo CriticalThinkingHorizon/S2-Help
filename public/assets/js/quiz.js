@@ -258,7 +258,7 @@ export async function initQuiz() {
     ];
 
     quizCard.appendChild(el("h3", { class: "step-title" }, [
-      game.label + " — " + game.versionQuestion
+      game.label + ", " + game.versionQuestion
     ]));
 
     renderOptions(quizCard, options, function (value) {
@@ -284,7 +284,7 @@ export async function initQuiz() {
     }
 
     quizCard.appendChild(el("h3", { class: "step-title" }, [
-      game.label + " — " + game.subQuestion
+      game.label + ", " + game.subQuestion
     ]));
 
     renderOptions(quizCard, [
