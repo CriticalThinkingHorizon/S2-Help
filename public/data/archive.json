@@ -57,6 +57,19 @@
           "url": "https://github.com/THZoria/jellyfin"
         }
       ]
+    },
+    {
+      "title": "Minecraft Bedrock / bedROP era",
+      "description": "Earlier Minecraft Bedrock bedROP utilities kept for reference. Prefer the current bedropFS-kaiHEN and bedROP resources on the main Resources page.",
+      "items": [
+        {
+          "id": "minecraft-bedropfs-kaihen-canadabry",
+          "title": "Minecraft Bedrock, bedROPfs-kaiHEN (CanadaBry)",
+          "desc": "Earlier bedROPfs-kaiHEN implementation using CivSwitchFS and BedROP resource-pack subpacks on firmware 23.0.1. Superseded by the current bedropFS-kaiHEN resource, which ports the chain to the latest bedROP payload runner.",
+          "notes": "NOT RECOMMENDED AT ALL. HIGH RISK OF BRICK: experimental research tooling provided as-is, with no support or warranty; back up your NAND with cheeky-nands first if you can. Required firmware 23.0.1, Minecraft Bedrock v1.26.62 (Switch 1 edition) with the BedROP runner installed, the kaiHEN-20261201-civswitchfs release copied to the SD card, and its /kaihen/payload.js overwritten with the custom kaihen/kaihen-payload.js from this repo. One-time deploy from a PC on the same network: python3 persist/persist_send.py <console-ip>.",
+          "url": "https://github.com/CanadaBry/bedROPfs-kaiHEN"
+        }
+      ]
     }
   ]
 }
