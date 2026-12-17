@@ -298,6 +298,9 @@ body.booting .boot-screen{
   overscroll-behavior:contain;
   z-index:200;
 }
+.sidebar > *{
+  flex-shrink:0;
+}
 
 .sidebar-head{
   display:flex;
@@ -372,8 +375,8 @@ nav.menu{
   flex-wrap:nowrap;
   justify-content:flex-start;
   gap:2px;
-  flex:1;
-  min-height:0;
+  flex:1 0 auto;
+  min-height:auto;
   margin:0;
   padding:0;
   border-bottom:none;
