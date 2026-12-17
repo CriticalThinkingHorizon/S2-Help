@@ -100,6 +100,29 @@ function buildEntries(data) {
     });
   }
 
+  if (data.scripts) {
+    (data.scripts.scripts || []).forEach(function (script) {
+      const id = "script-" + script.id;
+      entries.push(makeEntry(
+        "Quick Scripts",
+        script.name,
+        [
+          script.summary,
+          script.risk,
+          script.tag,
+          script.requirements,
+          (script.snippets || []).map(function (snippet) {
+            return [snippet.label, snippet.lang, snippet.code].join(" ");
+          }),
+          script.notes
+        ].map(flattenText).join(" "),
+        "#" + id,
+        { section: "scripts", id: id },
+        "Copy-paste commands"
+      ));
+    });
+  }
+
   data.resources.forEach(function (group) {
     (group.items || []).forEach(function (item) {
       const id = "resource-" + (item.id || slugify(item.title));
@@ -454,11 +477,13 @@ export async function initGlobalSearch(options) {
       fetchJSON("data/tutorials.json"),
       fetchJSON("data/exploits.json"),
       fetchJSON("data/quiz.json"),
-      fetchJSON("data/archive.json")
+      fetchJSON("data/archive.json"),
+      fetchJSON("data/scripts.json")
     ]);
     entries = buildEntries({
       faq: loaded[0],
       kaihen: loaded[1],
+      scripts: loaded[7],
       resources: loaded[2],
       tutorials: loaded[3],
       exploits: loaded[4],

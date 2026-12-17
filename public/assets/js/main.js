@@ -1,8 +1,9 @@
 import { getHash, setHash } from "./utils.js";
-import { initNavigation, showSection, sectionExists } from "./navigation.js?v=20261215c";
-import { initGlobalSearch } from "./search.js?v=20261215c";
+import { initNavigation, showSection, sectionExists } from "./navigation.js?v=20261217b";
+import { initGlobalSearch } from "./search.js?v=20261217d";
 import { initQuiz } from "./quiz.js?v=20261104h";
 import { initKaihen } from "./kaihen.js?v=20261118e";
+import { initScripts } from "./scripts.js?v=20261217d";
 import { initBrickWall } from "./brick-wall.js?v=20261214f";
 import { initFaq } from "./faq.js";
 import { initTutorials } from "./tutorials.js?v=20261104f";
@@ -65,6 +66,7 @@ async function boot() {
 
   const tutorials = await initTutorials();
   await initKaihen();
+  const scripts = await initScripts();
   await initExploits();
 
   await initResources();
@@ -99,6 +101,13 @@ async function boot() {
     if (target.section === "tutorials" && target.id) {
       showSection("tutorials");
       tutorials.openById(target.id);
+      setHash(target.id);
+      scrollToTarget(target.id, "start");
+      return;
+    }
+    if (target.section === "scripts" && target.id) {
+      showSection("scripts");
+      scripts.openById(target.id);
       setHash(target.id);
       scrollToTarget(target.id, "start");
       return;
@@ -147,6 +156,13 @@ async function boot() {
     if (hash.indexOf("resource-") === 0) {
       showSection("resources");
       scrollToTarget(hash, "center");
+      return;
+    }
+
+    if (hash.indexOf("script-") === 0) {
+      showSection("scripts");
+      scripts.openById(hash);
+      scrollToTarget(hash, "start");
       return;
     }
 

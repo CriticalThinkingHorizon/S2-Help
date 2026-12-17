@@ -1,0 +1,90 @@
+{
+  "disclaimer": "<strong>Use these scripts at your own risk.</strong> This site and the script authors are not responsible for any damage, data loss, bans, or bricked consoles caused by running these tools. Only run code you trust.",
+  "picker": {
+    "label": "Pick your game first",
+    "hint": "Choose the game your console is running the remote loader in. Only the matching script will be shown.",
+    "empty": "Pick a game above to reveal its requirements and commands."
+  },
+  "scripts": [
+    {
+      "id": "bedropfs-kaihen",
+      "name": "kayvzXD/bedropFS-kaihen",
+      "repo": "https://github.com/kayvzXD/bedropFS-kaihen",
+      "game": "Minecraft Bedrock",
+      "gameMeta": "Switch 1 edition \u00b7 bedROP payload runner",
+      "tag": "Minecraft Bedrock \u00b7 FW 23.0.1",
+      "summary": "Install the persistent bedropFS + kaiHEN chain into Minecraft's Payload runner resource pack so each launch runs the chain with no PC after setup.",
+      "risk": "Read <a href=\"https://github.com/kayvzXD/bedropFS-kaihen/blob/main/BRICK_RISKS.md\" target=\"_blank\" rel=\"noopener noreferrer\">BRICK_RISKS.md for bedropFS-kaiHEN</a> before running this. A failed run can corrupt data or brick the console, and there is no software-based NAND restore.",
+      "requirements": [
+        "Node.js <strong>20 or later</strong> and npm on your PC, plus git to clone the repo.",
+        "Switch 2 on firmware <strong>23.0.1</strong>.",
+        "Minecraft Bedrock <strong>1.26.62</strong> (Switch 1 edition, physical cartridge with the local update).",
+        "The bedROP payload runner already installed and showing <code>Awaiting payload</code> on port 9026.",
+        "Your PC and Switch 2 on the same local network, with the console IP address ready."
+      ],
+      "snippets": [
+        {
+          "os": "linux",
+          "label": "Linux / macOS",
+          "lang": "bash",
+          "code": "git clone https://github.com/kayvzXD/bedropFS-kaihen.git\ncd bedropFS-kaihen\nnpm install\nread -r -p \"Enter console IP: \" CONSOLE_IP\nnpm run persist -- \"$CONSOLE_IP\" --yes --no-build"
+        },
+        {
+          "os": "windows",
+          "label": "Windows",
+          "lang": "powershell",
+          "code": "git clone https://github.com/kayvzXD/bedropFS-kaihen.git\nSet-Location bedropFS-kaihen\nnpm install\n$ConsoleIP = Read-Host \"Enter console IP\"\nnpm run persist -- $ConsoleIP --yes --no-build"
+        }
+      ],
+      "notes": [
+        "The console must be at <code>Awaiting payload</code> on the original bedROP runner when you run the install. Prebuilt artifacts are included in <code>dist/persist/</code>, so <code>--no-build</code> is all you need.",
+        "The installer patches Minecraft's Payload runner resource pack so each launch auto-runs bedropFS and kaiHEN with no PC. HEN lives in RAM and ends on power-off, so after each boot open Minecraft and press Play.",
+        "When kaiHEN is running, close Minecraft normally and hold <strong>R</strong> while opening a Switch 1 or Switch 2 game twice. The second launch opens hbmenu.",
+        "To uninstall and restore the original runner: <code>npm run persist -- &lt;console-ip&gt; --uninstall --yes --no-build</code>.",
+        "If the tool reports <code>STATE IS UNSAFE</code> or <code>STATE IS UNKNOWN</code>, do not close the game or reboot normally. Hard reboot by holding the power button for 15 seconds."
+      ]
+    },
+    {
+      "id": "civswitchfs-kaihen",
+      "name": "s8n/CivSwitchFS-kaiHEN",
+      "repo": "https://github.com/s8n/CivSwitchFS-kaiHEN",
+      "game": "Civilization VII",
+      "gameMeta": "1.0.0 physical cartridge \u00b7 CivSwitch loader",
+      "tag": "Civilization VII \u00b7 FW 23.0.1",
+      "summary": "Persist the full CivSwitchFS \u2192 kaiHEN chain from Civilization VII so later game launches acquire FS and start kaiHEN automatically.",
+      "risk": "Read <a href=\"https://github.com/s8n/CivSwitchFS-kaiHEN/blob/slop/BRICK_RISKS.md\" target=\"_blank\" rel=\"noopener noreferrer\">BRICK_RISKS.md for CivSwitchFS-kaiHEN</a> before running this. A failed run can corrupt data or brick the console, and there is no software-based NAND restore.",
+      "requirements": [
+        "Node.js <strong>20 or later</strong> and npm on your PC, plus git to clone the repo.",
+        "Switch 2 on firmware <strong>23.0.1</strong> (only exFAT has been tested; FAT32 should work). Do not use on lower firmware.",
+        "Civilization VII <strong>1.0.0</strong>, physical cartridge, with the CivSwitch Remote JS Loader already running and reachable at <code>Awaiting payload</code>.",
+        "Your CivSwitch save set up for Civilization VII. The README recommends the esp32 LDN approach.",
+        "A microSD card formatted FAT32 or exFAT. Before starting, copy the <code>sdcard/</code> contents from the kaiHEN 20261201 release to the card root, and put <code>bootstrap.bin</code> at <code>/kaihen/bin/bootstrap.bin</code>.",
+        "A Switch 1 or 2 game (physical, digital, or demo) to open hbmenu after kaiHEN starts.",
+        "A network setup that blocks Nintendo servers, such as 90DNS configured exactly as documented. Do not connect normally unless you know what you are doing.",
+        "Your PC and Switch 2 on the same local network, with the console IP address ready."
+      ],
+      "snippets": [
+        {
+          "os": "linux",
+          "label": "Linux / macOS",
+          "lang": "bash",
+          "code": "git clone https://github.com/s8n/CivSwitchFS-kaiHEN.git\ncd CivSwitchFS-kaiHEN\nnpm install\nread -r -p \"Enter console IP: \" CONSOLE_IP\nnpm run persist:chain -- \"$CONSOLE_IP\""
+        },
+        {
+          "os": "windows",
+          "label": "Windows",
+          "lang": "powershell",
+          "code": "git clone https://github.com/s8n/CivSwitchFS-kaiHEN.git\nSet-Location CivSwitchFS-kaiHEN\nnpm install\n$ConsoleIP = Read-Host \"Enter console IP\"\nnpm run persist:chain -- $ConsoleIP"
+        }
+      ],
+      "notes": [
+        "Wait about a minute while the save file is set up, then close Civilization VII normally. From then on, every launch of Civ 7 automatically acquires FS and runs kaiHEN.",
+        "Hold <strong>R</strong> while opening a Switch 1 or Switch 2 game. The first R-held launch only records the signing policy and starts the game normally; the next R-held launch opens hbmenu. If it does not work, restart the console and load Civ 7 again.",
+        "HEN lasts until the console restarts. To use homebrew again after a restart, open Civ 7 and choose Load Game.",
+        "Optional log streaming: append <code>--relay &lt;pc-ip&gt;</code> to <code>npm run persist:chain</code> when installing, then run <code>npm run relay</code> in a second terminal.",
+        "If attempts keep failing while the console is online, the README reports better results in airplane mode before launching Civ 7. Deleting and reinstalling the Civ 7 save can also help if persisted data gets stuck.",
+        "If the script reports <code>STATE IS UNSAFE</code> or <code>STATE IS UNKNOWN</code>, hard reboot by holding the power button for 15 seconds."
+      ]
+    }
+  ]
+}
