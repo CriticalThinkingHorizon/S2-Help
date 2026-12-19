@@ -25,14 +25,23 @@ router.get("/poll-session", requireSameOrigin, sessionLimiter.middleware(ipKey),
   res.json({ csrfToken: session.csrfToken, expiresAt: session.expiresAt });
 });
 
+function statsIncludeUnconfirmed(value) {
+  return value === "1" || value === "true" || value === "all";
+}
+
 router.get("/polls/:slug/stats", requireSameOrigin, statsLimiter.middleware(ipKey), async function (req, res) {
   if (!SLUG_RE.test(req.params.slug)) {
     res.status(404).json({ error: "Poll not found" });
     return;
   }
 
+  const includeUnconfirmed =
+    statsIncludeUnconfirmed(req.query.includeUnconfirmed) ||
+    statsIncludeUnconfirmed(req.query.all) ||
+    req.query.scope === "all";
+
   try {
-    const stats = await getStats(req.params.slug);
+    const stats = await getStats(req.params.slug, { includeUnconfirmed });
     res.setHeader("Cache-Control", "no-store");
     res.json(stats);
   } catch (error) {

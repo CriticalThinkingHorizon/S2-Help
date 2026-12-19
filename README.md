@@ -13,7 +13,7 @@ Live deployment: <https://s2-help.wasmer.app/>
 - **Live popularity sorting**, an open FAQ emits `faq:open` over Socket.IO; the server increments a counter and broadcasts updated stats to every connected client, which re-sorts the list.
 - **Resources directory**, grouped community guides and exploit repositories.
 - **kaiHEN guide**, an interactive path that checks your firmware/90DNS setup and points you to the right kaiHEN resources for your entrypoint.
-- **Brick Wall poll**, anonymous community reports of bricked consoles, an undoable brick per device, entrypoint breakdowns, and a growing virtual brick wall.
+- **Brick Wall poll**, anonymous community reports of bricked consoles, an undoable brick per device, entrypoint breakdowns, and a growing virtual brick wall. Reports are unconfirmed by default and public counts/charts show confirmed reports only, with a toggle to include unconfirmed ones. Duplicate submissions from the same IP are rejected, and a password-protected hidden admin section at `/#admin` (or `/admin`) lets moderators view, filter by entrypoint, and confirm or unconfirm submissions in bulk.
 - **Quick Tutorials**, step-by-step guides for common setup and network-blocking tasks.
 - **Kernel Exploit minigame**, a CRT-styled browser minigame with keyboard, mouse, and touch controls, three difficulty modes (FS, KERNEL, BOOTROM), power-ups, progress checkpoints, and escalating difficulty.
 - **Hash-based routing**, `#quiz`, `#kaihen`, `#brickwall`, `#faq`, `#resources`, or a specific `#faq-<slug>` are all shareable and survive reloads.
@@ -43,9 +43,11 @@ Live deployment: <https://s2-help.wasmer.app/>
 │   ├── routes/
 │   │   ├── index.js           # Root router
 │   │   ├── health.routes.js   # GET /health
-│   │   └── poll.routes.js     # Poll session and stats endpoints
+│   │   ├── poll.routes.js     # Poll session and stats endpoints
+│   │   └── admin.routes.js    # Password-protected brick wall moderation endpoints
 │   ├── security/
-│   │   ├── deviceId.js        # Hash anonymous device IDs
+│   │   ├── adminSession.js    # Signed admin session cookie and password check
+│   │   ├── deviceId.js        # Hash anonymous device IDs and IP addresses
 │   │   ├── origin.js          # Same-origin request checks
 │   │   ├── pollSession.js     # Signed poll sessions
 │   │   └── rateLimit.js       # In-memory rate limiting
@@ -59,7 +61,7 @@ Live deployment: <https://s2-help.wasmer.app/>
 │   ├── index.html             # Single-page app shell
 │   ├── assets/
 │   │   ├── css/styles.css
-│   │   └── js/                # main, navigation, quiz, kaihen, brick-wall, faq, resources, kernel-game, stats, utils
+│   │   └── js/                # main, navigation, quiz, kaihen, brick-wall, admin, faq, resources, kernel-game, stats, utils
 │   └── data/
 │       ├── quiz.json          # Questionnaire flow and results
 │       ├── kaihen.json        # kaiHEN guide and entrypoint paths
@@ -117,7 +119,9 @@ Configuration is read from environment variables (see `.env.example`). No `.env`
 | `DB_SSL`        | `false`                                             | Set to `true` when MySQL requires TLS.                                      |
 | `DB_SSL_CA`     | none                                                | Optional PEM certificate authority for MySQL TLS.                           |
 | `POLL_SESSION_SECRET` | ephemeral random                              | Secret used to sign anonymous poll sessions. Set this in production.        |
-| `BRICK_WALL_HASH_SECRET` | session secret                            | Secret used to hash anonymous device IDs. Set this in production.           |
+| `BRICK_WALL_HASH_SECRET` | session secret                            | Secret used to hash anonymous device IDs and IP addresses. Set this in production. |
+| `ADMIN_SESSION_SECRET` | session secret                              | Secret used to sign admin session cookies. Set this in production.          |
+| `ADMIN_PASSWORD` | none                                                | Password for the hidden brick wall admin section. Admin access is disabled when unset. |
 | `TRUST_PROXY`   | `false`                                             | Proxy hops to trust for client IP rate limiting, for example `1` on Wasmer. |
 
 The server automatically uses HTTPS when TLS is enabled, otherwise plain HTTP.
@@ -132,10 +136,16 @@ Set `TRUST_PROXY=1` when running behind one reverse-proxy hop so IP-based rate l
 | ------ | --------- | ------------------------------------------------------------ |
 | `GET`  | `/health` | Returns `{ "ok": true, "faqCount": <number> }`.              |
 | `GET`  | `/poll-session` | Issues a signed, short-lived poll session cookie and CSRF token. |
-| `GET`  | `/polls/:slug/stats` | Returns poll statistics and wall bricks. |
+| `GET`  | `/polls/:slug/stats` | Returns confirmed poll statistics and wall bricks. Add `?includeUnconfirmed=1` to include unconfirmed reports. |
+| `POST` | `/admin/login` | Exchanges `{ password }` for a signed admin session cookie. |
+| `POST` | `/admin/logout` | Clears the admin session cookie. |
+| `GET`  | `/admin/session` | Reports whether admin access is configured and authenticated. |
+| `GET`  | `/admin/submissions` | Lists all submissions with confirmation status; optional `?entrypoint=<key>` filter. Requires admin session. |
+| `PATCH` | `/admin/submissions/:id` | Sets `{ confirmed }` for one submission. Requires admin session. |
+| `POST` | `/admin/submissions/confirm` | Sets `{ ids, confirmed }` for multiple submissions. Requires admin session. |
 | `GET`  | `*`       | Serves the static frontend; unknown paths fall back to `index.html`. |
 
-The poll HTTP endpoints require a same-origin browser request. The poll Socket.IO namespace also requires the signed session cookie and CSRF token issued by `/poll-session`.
+The poll HTTP endpoints require a same-origin browser request. The poll Socket.IO namespace also requires the signed session cookie and CSRF token issued by `/poll-session`. Admin endpoints require the same-origin check and a signed admin session cookie; login attempts are rate-limited.
 
 ### Socket.IO events
 
@@ -145,7 +155,7 @@ The poll HTTP endpoints require a same-origin browser request. The poll Socket.I
 | client → server | `faq:open`  | `{ userId, faqId }`         | Increments the open counter for a question.              |
 | server → client | `poll:stats` | `{ slug, stats }`          | Sent after poll submissions and undos.                   |
 | client → server | `poll:status` | `{ slug, deviceId }`       | Returns the device report and current stats.             |
-| client → server | `poll:submit` | `{ slug, deviceId, answers }` | Creates one anonymous report per device.              |
+| client → server | `poll:submit` | `{ slug, deviceId, answers }` | Creates one anonymous report per device and IP; repeat submissions from another device on the same IP receive "You cannot vote again." |
 | client → server | `poll:undo` | `{ slug, deviceId }`         | Removes the device report and its brick.                 |
 
 The poll namespace is `/polls`. It requires a signed session cookie and CSRF token from `/poll-session`; submissions and undos are rate-limited.
@@ -164,7 +174,7 @@ All content is static JSON under `public/data/` and can be edited without touchi
 - **`game-resources.json`**, map of game id → array of related links. Each entry can be a resource `id` string to reuse an item from `resources.json`, or an object `{ id, notes?, title? }` to reference an item while overriding its `notes`/`title`. Inline `{ title, url, notes? }` objects are still supported.
 - **`polls/brick-wall.json`**, questions, options, flow, labels, and privacy text for the Brick Wall poll. The server seeds matching rows into MySQL automatically.
 
-`data/faq-stats.json` is managed by the server at runtime and is git-ignored. Poll reports are stored in MySQL. Only a one-way hash of a random local device ID is stored, along with the anonymous answers.
+`data/faq-stats.json` is managed by the server at runtime and is git-ignored. Poll reports are stored in MySQL with a `confirmed` flag (new reports start unconfirmed). Only one-way hashes of a random local device ID and the client IP address are stored, along with the anonymous answers; the IP hash is used to reject repeat submissions without revealing why.
 
 ## Native Homebrew (kaiHEN)
 

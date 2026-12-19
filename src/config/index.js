@@ -58,12 +58,22 @@ const POLL_SESSION_SECRET =
   process.env.POLL_SESSION_SECRET || crypto.randomBytes(32).toString("hex");
 const BRICK_WALL_HASH_SECRET =
   process.env.BRICK_WALL_HASH_SECRET || POLL_SESSION_SECRET;
+const ADMIN_PASSWORD =
+  process.env.ADMIN_PASSWORD || process.env.BRICK_WALL_ADMIN_PASSWORD || "";
+const ADMIN_SESSION_SECRET =
+  process.env.ADMIN_SESSION_SECRET || POLL_SESSION_SECRET;
 
 if (!process.env.POLL_SESSION_SECRET) {
   console.warn("[Config] POLL_SESSION_SECRET is not set; using an ephemeral secret.");
 }
 if (!process.env.BRICK_WALL_HASH_SECRET) {
   console.warn("[Config] BRICK_WALL_HASH_SECRET is not set; falling back to the poll session secret.");
+}
+if (!ADMIN_PASSWORD) {
+  console.warn("[Config] ADMIN_PASSWORD is not set; the brick wall admin section is disabled.");
+}
+if (!process.env.ADMIN_SESSION_SECRET) {
+  console.warn("[Config] ADMIN_SESSION_SECRET is not set; falling back to the poll session secret.");
 }
 if (DB_MISSING_ENV.length) {
   console.warn("[Config] Poll database disabled; missing environment variables: " + DB_MISSING_ENV.join(", "));
@@ -77,5 +87,7 @@ module.exports = {
   TRUST_PROXY: parseTrustProxy(process.env.TRUST_PROXY),
   DB_CONFIG,
   POLL_SESSION_SECRET,
-  BRICK_WALL_HASH_SECRET
+  BRICK_WALL_HASH_SECRET,
+  ADMIN_PASSWORD,
+  ADMIN_SESSION_SECRET
 };

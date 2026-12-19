@@ -168,9 +168,13 @@ function renderBrickWall(wall, bricks) {
     for (let column = 0; column < columns && brickIndex < bricks.length; column++, brickIndex++) {
       const brick = bricks[brickIndex];
       const date = new Date(brick.createdAt);
-      const label = brick.entrypointLabel + ", " + (isNaN(date.getTime()) ? brick.createdAt : date.toLocaleDateString());
+      const confirmed = brick.confirmed !== false;
+      const dateLabel = isNaN(date.getTime()) ? brick.createdAt : date.toLocaleDateString();
+      const label = brick.entrypointLabel + ", " + dateLabel + (confirmed ? "" : " (unconfirmed)");
       course.appendChild(el("span", {
-        class: "brickwall-brick brickwall-brick-" + brick.entrypoint + " brickwall-tone-" + (brickIndex % 4),
+        class: "brickwall-brick brickwall-brick-" + brick.entrypoint +
+          " brickwall-tone-" + (brickIndex % 4) +
+          (confirmed ? "" : " is-unconfirmed"),
         title: label,
         "aria-label": label
       }));
@@ -203,6 +207,9 @@ export async function initBrickWall() {
     socket: null,
     connection: "connecting",
     stats: null,
+    statsAll: null,
+    statsAllLoading: false,
+    includeUnconfirmed: false,
     report: null,
     step: "bricked",
     bricked: null,
@@ -232,8 +239,61 @@ export async function initBrickWall() {
   const flow = el("div", { class: "brickwall-flow" });
   root.appendChild(flow);
 
+  const statsControls = el("div", { class: "brickwall-stats-controls" });
+  statsControls.hidden = true;
+  const includeToggle = el("label", {
+    class: "brickwall-toggle",
+    for: "brickwall-include-unconfirmed"
+  });
+  const includeCheckbox = el("input", {
+    type: "checkbox",
+    id: "brickwall-include-unconfirmed",
+    name: "include-unconfirmed"
+  });
+  includeToggle.appendChild(includeCheckbox);
+  includeToggle.appendChild(el("span", { class: "brickwall-toggle-text" }, [
+    (config.labels && config.labels.showUnconfirmed) || "Include unconfirmed reports"
+  ]));
+  const statsScopeNote = el("span", {
+    class: "brickwall-scope-note",
+    role: "status",
+    "aria-live": "polite"
+  });
+  includeCheckbox.addEventListener("change", function () {
+    setIncludeUnconfirmed(includeCheckbox.checked);
+  });
+  statsControls.appendChild(includeToggle);
+  statsControls.appendChild(statsScopeNote);
+  root.appendChild(statsControls);
+
   const statsPanel = el("div", { class: "brickwall-stats-panel" });
   root.appendChild(statsPanel);
+
+  async function setIncludeUnconfirmed(value) {
+    state.includeUnconfirmed = Boolean(value);
+    if (state.includeUnconfirmed && !state.statsAll) {
+      state.statsAllLoading = true;
+      renderStats();
+      try {
+        const response = await fetch(
+          "polls/" + POLL_SLUG + "/stats?includeUnconfirmed=1",
+          {
+            credentials: "same-origin",
+            headers: { Accept: "application/json" }
+          }
+        );
+        if (response.ok) state.statsAll = await response.json();
+      } catch (error) {
+        /* Keep the current stats if the all-reports request fails. */
+      }
+      state.statsAllLoading = false;
+    }
+    renderStats();
+  }
+
+  function activeStats() {
+    return state.includeUnconfirmed ? state.statsAll : state.stats;
+  }
 
   function renderStats() {
     if (state.brickChart) {
@@ -245,11 +305,27 @@ export async function initBrickWall() {
       state.wallObserver = null;
     }
     statsPanel.innerHTML = "";
-    const stats = state.stats;
+    const stats = activeStats();
+    includeCheckbox.checked = state.includeUnconfirmed;
+    statsControls.hidden = !state.stats && !stats;
+    if (state.includeUnconfirmed) {
+      statsScopeNote.textContent = "Showing all reported bricks, including unconfirmed reports.";
+    } else {
+      const hiddenCount = state.stats && Number(state.stats.unconfirmedCount) > 0
+        ? Number(state.stats.unconfirmedCount)
+        : 0;
+      statsScopeNote.textContent = "Showing confirmed reports only." +
+        (hiddenCount ? " " + hiddenCount + " unconfirmed hidden." : "");
+    }
     if (!stats) {
-      statsPanel.appendChild(el("p", { class: "brickwall-loading" }, [
-        state.error ? "Community stats are temporarily unavailable." : "Loading community stats…"
-      ]));
+      const message = state.error
+        ? "Community stats are temporarily unavailable."
+        : state.includeUnconfirmed && state.statsAllLoading
+          ? "Loading all reported bricks…"
+          : state.includeUnconfirmed && state.stats
+            ? "All reported bricks are temporarily unavailable."
+            : "Loading community stats…";
+      statsPanel.appendChild(el("p", { class: "brickwall-loading" }, [message]));
       return;
     }
 
@@ -629,6 +705,7 @@ export async function initBrickWall() {
       }
       state.report = response.report;
       if (response.stats) state.stats = response.stats;
+      if (response.statsAll) state.statsAll = response.statsAll;
       state.step = "bricked";
       renderFlow();
       renderStats();
@@ -651,6 +728,7 @@ export async function initBrickWall() {
       state.step = "bricked";
       state.error = null;
       if (response.stats) state.stats = response.stats;
+      if (response.statsAll) state.statsAll = response.statsAll;
       renderFlow();
       renderStats();
     });
@@ -721,6 +799,7 @@ export async function initBrickWall() {
           }
           state.report = response.report;
           state.stats = response.stats;
+          if (response.statsAll) state.statsAll = response.statsAll;
           state.connection = "ready";
           state.error = null;
           state.retries = 0;
@@ -733,7 +812,8 @@ export async function initBrickWall() {
       socket.on("poll:stats", function (payload) {
         if (state.socket !== socket) return;
         if (!payload || payload.slug !== POLL_SLUG) return;
-        state.stats = payload.stats;
+        if (payload.stats) state.stats = payload.stats;
+        if (payload.statsAll) state.statsAll = payload.statsAll;
         renderStats();
       });
 
@@ -752,7 +832,7 @@ export async function initBrickWall() {
   }
 
   window.addEventListener("themechange", function () {
-    if (state.stats) renderStats();
+    if (activeStats()) renderStats();
   });
 
   await chartLoad;

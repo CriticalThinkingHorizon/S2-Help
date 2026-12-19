@@ -10,6 +10,7 @@ const sections = {
   exploits: document.getElementById("section-exploits"),
   resources: document.getElementById("section-resources"),
   archive: document.getElementById("section-archive"),
+  admin: document.getElementById("section-admin"),
   game: document.getElementById("section-game")
 };
 

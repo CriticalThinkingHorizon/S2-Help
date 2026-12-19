@@ -4,7 +4,7 @@ import { initGlobalSearch } from "./search.js?v=20261217d";
 import { initQuiz } from "./quiz.js?v=20261104h";
 import { initKaihen } from "./kaihen.js?v=20261118e";
 import { initScripts } from "./scripts.js?v=20261217d";
-import { initBrickWall } from "./brick-wall.js?v=20261214f";
+import { initBrickWall } from "./brick-wall.js?v=20261219a";
 import { initFaq } from "./faq.js";
 import { initTutorials } from "./tutorials.js?v=20261104f";
 import { initExploits } from "./exploits.js";
@@ -13,6 +13,7 @@ import { initArchive } from "./archive.js?v=20261215b";
 import { initKernelGame } from "./kernel-game.js?v=20261104l";
 import { createFaqStats } from "./faq-stats.js";
 import { initAlert } from "./alert.js";
+import { initAdmin } from "./admin.js?v=20261219a";
 
 function initLastUpdated() {
   const el = document.getElementById("last-updated-date");
@@ -45,8 +46,20 @@ async function boot() {
     return brickWallPromise;
   }
 
+  let adminPromise = null;
+  function ensureAdmin() {
+    if (!adminPromise) {
+      adminPromise = initAdmin().catch(function (error) {
+        adminPromise = null;
+        console.error("Failed to initialize the admin section:", error);
+      });
+    }
+    return adminPromise;
+  }
+
   document.addEventListener("sectionchange", function (event) {
     if (event.detail && event.detail.name === "brickwall") ensureBrickWall();
+    if (event.detail && event.detail.name === "admin") ensureAdmin();
   });
 
   const quiz = await initQuiz();
@@ -126,6 +139,12 @@ async function boot() {
   });
 
   function applyHashState() {
+    const path = location.pathname.replace(/\/+$/, "");
+    if (path === "/admin" || path.endsWith("/admin")) {
+      showSection("admin");
+      return;
+    }
+
     const hash = getHash();
 
     if (!hash) {

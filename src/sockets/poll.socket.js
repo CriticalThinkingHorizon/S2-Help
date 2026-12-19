@@ -2,7 +2,7 @@
 
 const { TRUST_PROXY } = require("../config");
 const { validateSocketSession } = require("../security/pollSession");
-const { hashDeviceId } = require("../security/deviceId");
+const { hashDeviceId, hashIpAddress } = require("../security/deviceId");
 const { createRateLimiter } = require("../security/rateLimit");
 const {
   ValidationError,
@@ -12,7 +12,8 @@ const {
 const {
   PollUnavailableError,
   PollNotFoundError,
-  getStats,
+  DuplicateVoteError,
+  getStatsPair,
   getReport,
   submitResponse,
   undoResponse
@@ -20,6 +21,8 @@ const {
 
 const actionLimiter = createRateLimiter({ windowMs: 5 * 60 * 1000, max: 5 });
 const ipLimiter = createRateLimiter({ windowMs: 10 * 60 * 1000, max: 10 });
+
+let pollNamespace = null;
 
 function getClientIp(socket) {
   if (TRUST_PROXY) {
@@ -49,6 +52,10 @@ async function handleError(error, ack) {
     reject(ack, "Invalid request");
     return;
   }
+  if (error instanceof DuplicateVoteError) {
+    reject(ack, error.message || "You cannot vote again.");
+    return;
+  }
   if (error instanceof PollNotFoundError) {
     reject(ack, "Poll not found");
     return;
@@ -62,13 +69,23 @@ async function handleError(error, ack) {
 }
 
 async function statsFor(namespace, slug) {
-  const stats = await getStats(slug);
-  namespace.emit("poll:stats", { slug, stats });
-  return stats;
+  const pair = await getStatsPair(slug);
+  namespace.emit("poll:stats", {
+    slug,
+    stats: pair.stats,
+    statsAll: pair.statsAll
+  });
+  return pair;
+}
+
+async function broadcastPollStats(slug) {
+  if (!pollNamespace) return null;
+  return statsFor(pollNamespace, slug);
 }
 
 function registerPollSocket(io) {
   const polls = io.of("/polls");
+  pollNamespace = polls;
 
   polls.use(function (socket, next) {
     const session = validateSocketSession(socket);
@@ -106,11 +123,17 @@ function registerPollSocket(io) {
 
       try {
         const deviceHash = hashDeviceId(parsed.data.deviceId);
-        const [report, stats] = await Promise.all([
+        const [report, pair] = await Promise.all([
           getReport(parsed.data.slug, deviceHash),
-          getStats(parsed.data.slug)
+          getStatsPair(parsed.data.slug)
         ]);
-        acknowledge(ack, { ok: true, report, stats });
+        const stats = parsed.data.includeUnconfirmed ? pair.statsAll : pair.stats;
+        acknowledge(ack, {
+          ok: true,
+          report,
+          stats,
+          statsAll: pair.statsAll
+        });
       } catch (error) {
         await handleError(error, ack);
       }
@@ -135,10 +158,16 @@ function registerPollSocket(io) {
       }
 
       try {
-        const result = await submitResponse(parsed.data.slug, deviceHash, parsed.data.answers);
-        let stats = null;
+        const ipHash = hashIpAddress(getClientIp(socket));
+        const result = await submitResponse(
+          parsed.data.slug,
+          deviceHash,
+          parsed.data.answers,
+          ipHash
+        );
+        let pair = null;
         try {
-          stats = await statsFor(polls, parsed.data.slug);
+          pair = await statsFor(polls, parsed.data.slug);
         } catch (error) {
           console.error("[Polls] Failed to refresh stats:", error.message || error);
         }
@@ -146,7 +175,8 @@ function registerPollSocket(io) {
           ok: true,
           created: result.created,
           report: result.report,
-          stats
+          stats: pair ? pair.stats : null,
+          statsAll: pair ? pair.statsAll : null
         });
       } catch (error) {
         await handleError(error, ack);
@@ -173,13 +203,18 @@ function registerPollSocket(io) {
 
       try {
         const removed = await undoResponse(parsed.data.slug, deviceHash);
-        let stats = null;
+        let pair = null;
         try {
-          stats = await statsFor(polls, parsed.data.slug);
+          pair = await statsFor(polls, parsed.data.slug);
         } catch (error) {
           console.error("[Polls] Failed to refresh stats:", error.message || error);
         }
-        acknowledge(ack, { ok: true, removed, stats });
+        acknowledge(ack, {
+          ok: true,
+          removed,
+          stats: pair ? pair.stats : null,
+          statsAll: pair ? pair.statsAll : null
+        });
       } catch (error) {
         await handleError(error, ack);
       }
@@ -188,5 +223,6 @@ function registerPollSocket(io) {
 }
 
 module.exports = {
-  registerPollSocket
+  registerPollSocket,
+  broadcastPollStats
 };

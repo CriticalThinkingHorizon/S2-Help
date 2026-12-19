@@ -51,8 +51,25 @@ const submitPayloadSchema = z.object({
 
 const statusPayloadSchema = z.object({
   slug: slugSchema,
-  deviceId: deviceIdSchema
+  deviceId: deviceIdSchema,
+  includeUnconfirmed: z.boolean().optional()
 }).strict();
+
+const adminLoginSchema = z.object({
+  password: z.string().min(1).max(512)
+}).strict();
+
+const adminToggleSchema = z.object({
+  confirmed: z.boolean()
+}).strict();
+
+const adminBulkSchema = z.object({
+  ids: z.array(z.string().regex(UUID_RE)).min(1).max(1000),
+  confirmed: z.boolean()
+}).strict();
+
+const adminIdSchema = z.string().regex(UUID_RE);
+const adminSlugSchema = slugSchema;
 
 class ValidationError extends Error {}
 
@@ -110,5 +127,10 @@ module.exports = {
   parseDefinition,
   validateAnswers,
   submitPayloadSchema,
-  statusPayloadSchema
+  statusPayloadSchema,
+  adminLoginSchema,
+  adminToggleSchema,
+  adminBulkSchema,
+  adminIdSchema,
+  adminSlugSchema
 };
