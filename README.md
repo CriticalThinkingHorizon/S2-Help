@@ -13,7 +13,7 @@ Live deployment: <https://s2-help.wasmer.app/>
 - **Live popularity sorting**, an open FAQ emits `faq:open` over Socket.IO; the server increments a counter and broadcasts updated stats to every connected client, which re-sorts the list.
 - **Resources directory**, grouped community guides and exploit repositories.
 - **kaiHEN guide**, an interactive path that checks your firmware/90DNS setup and points you to the right kaiHEN resources for your entrypoint.
-- **Brick Wall poll**, anonymous community reports of bricked consoles, an undoable brick per device, entrypoint breakdowns, and a growing virtual brick wall. Reports are unconfirmed by default and public counts/charts show confirmed reports only, with a tabbed switch to include all submissions. Duplicate submissions from the same IP are rejected, and a password-protected hidden admin section at `/#admin` (or `/admin`) lets moderators view, filter by entrypoint and answers such as bricked status, and confirm or unconfirm submissions in bulk.
+- **Brick Wall poll**, anonymous community reports of bricked consoles, an undoable brick per device, entrypoint breakdowns, and a growing virtual brick wall. Bricked reports start unconfirmed, while non-bricked FS/kaiHEN successes are confirmed by default; public counts/charts show confirmed reports only, with a tabbed switch to include all submissions. Duplicate submissions from the same IP are rejected, and a password-protected hidden admin section at `/#admin` (or `/admin`) lets moderators view, filter by entrypoint and answers such as bricked status, and confirm or unconfirm submissions in bulk.
 - **Quick Tutorials**, step-by-step guides for common setup and network-blocking tasks.
 - **Kernel Exploit minigame**, a CRT-styled browser minigame with keyboard, mouse, and touch controls, three difficulty modes (FS, KERNEL, BOOTROM), power-ups, progress checkpoints, and escalating difficulty.
 - **Hash-based routing**, `#quiz`, `#kaihen`, `#brickwall`, `#faq`, `#resources`, or a specific `#faq-<slug>` are all shareable and survive reloads.
@@ -174,14 +174,14 @@ All content is static JSON under `public/data/` and can be edited without touchi
 - **`game-resources.json`**, map of game id → array of related links. Each entry can be a resource `id` string to reuse an item from `resources.json`, or an object `{ id, notes?, title? }` to reference an item while overriding its `notes`/`title`. Inline `{ title, url, notes? }` objects are still supported.
 - **`polls/brick-wall.json`**, questions, options, flow, labels, and privacy text for the Brick Wall poll. The server seeds matching rows into MySQL automatically.
 
-`data/faq-stats.json` is managed by the server at runtime and is git-ignored. Poll reports are stored in MySQL with a `confirmed` flag (new reports start unconfirmed). Only one-way hashes of a random local device ID and the client IP address are stored, along with the anonymous answers; the IP hash is used to reject repeat submissions without revealing why.
+`data/faq-stats.json` is managed by the server at runtime and is git-ignored. Poll reports are stored in MySQL with a `confirmed` flag. Bricked reports (and reports without an FS/kaiHEN success) start unconfirmed, while non-bricked FS/kaiHEN successes are confirmed by default. Only one-way hashes of a random local device ID and the client IP address are stored, along with the anonymous answers; the IP hash is used to reject repeat submissions without revealing why.
 
 ### Poll schema migrations
 
 Poll tables and migrations are applied automatically on startup by `initializePolls()` before poll requests are served. Existing deployments are upgraded in place:
 
 - create any missing poll tables;
-- add `poll_responses.confirmed` (`TINYINT(1) NOT NULL DEFAULT 0`) and mark existing reports as confirmed;
+- add `poll_responses.confirmed` (`TINYINT(1) NOT NULL DEFAULT 0`) and mark existing reports as confirmed (new bricked and non-success reports are inserted unconfirmed; non-bricked FS/kaiHEN successes are inserted confirmed);
 - add `poll_responses.ip_hash` (`CHAR(64) NULL`);
 - add the unique `(poll_id, ip_hash)` index used to enforce one active report per IP.
 

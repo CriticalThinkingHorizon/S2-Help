@@ -499,6 +499,9 @@ async function submitResponse(slug, deviceHash, rawAnswers, ipHash) {
     throw new DuplicateVoteError("You cannot vote again.");
   }
 
+  const confirmByDefault =
+    answers[seeded.stats.primaryQuestion] !== seeded.stats.brickedOption &&
+    answers[seeded.stats.successQuestion] === seeded.stats.successOption;
   const responseId = crypto.randomUUID();
   const publicId = crypto.randomUUID();
   const connection = await pool.getConnection();
@@ -506,9 +509,17 @@ async function submitResponse(slug, deviceHash, rawAnswers, ipHash) {
   try {
     await connection.beginTransaction();
     await connection.execute(
-      `INSERT INTO poll_responses (id, poll_id, public_id, device_hash, ip_hash)
-       VALUES (?, ?, ?, ?, ?)`,
-      [responseId, seeded.pollId, publicId, deviceHash, storedIpHash]
+      `INSERT INTO poll_responses
+         (id, poll_id, public_id, device_hash, ip_hash, confirmed)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [
+        responseId,
+        seeded.pollId,
+        publicId,
+        deviceHash,
+        storedIpHash,
+        confirmByDefault ? 1 : 0
+      ]
     );
 
     for (const [questionKey, optionKey] of Object.entries(answers)) {
