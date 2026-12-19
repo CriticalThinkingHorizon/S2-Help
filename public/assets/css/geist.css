@@ -1666,22 +1666,40 @@ html[data-theme="light"] .brickwall-wall .brickwall-empty{
   margin:0 0 16px;
 }
 .brickwall-stats-controls[hidden]{ display:none; }
-.brickwall-toggle{
-  display:inline-flex;
+.brickwall-tabs{
+  display:flex;
   align-items:center;
-  gap:8px;
-  color:var(--text);
-  font-size:.82rem;
-  font-weight:500;
-  cursor:pointer;
-  user-select:none;
+  gap:4px;
+  flex-wrap:wrap;
+  padding:4px;
+  background:var(--surface-raised);
+  border:1px solid var(--border);
+  border-radius:7px;
 }
-.brickwall-toggle input{
-  width:16px;
-  height:16px;
-  margin:0;
-  accent-color:var(--accent);
+.brickwall-tab{
+  padding:6px 12px;
+  border:1px solid transparent;
+  border-radius:5px;
+  background:transparent;
+  color:var(--text-muted);
+  font-family:inherit;
+  font-size:.78rem;
+  font-weight:600;
   cursor:pointer;
+  transition:background .15s ease, border-color .15s ease, color .15s ease;
+}
+.brickwall-tab:hover{
+  background:var(--surface-hover);
+  color:var(--text-strong);
+}
+.brickwall-tab[aria-selected="true"]{
+  background:var(--surface);
+  border-color:var(--border-strong);
+  color:var(--text-strong);
+}
+.brickwall-tab:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
 }
 .brickwall-scope-note{
   color:var(--text-muted);

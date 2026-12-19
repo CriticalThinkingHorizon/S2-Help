@@ -4,7 +4,7 @@ import { initGlobalSearch } from "./search.js?v=20261217d";
 import { initQuiz } from "./quiz.js?v=20261104h";
 import { initKaihen } from "./kaihen.js?v=20261118e";
 import { initScripts } from "./scripts.js?v=20261217d";
-import { initBrickWall } from "./brick-wall.js?v=20261219a";
+import { initBrickWall } from "./brick-wall.js?v=20261219b";
 import { initFaq } from "./faq.js";
 import { initTutorials } from "./tutorials.js?v=20261104f";
 import { initExploits } from "./exploits.js";

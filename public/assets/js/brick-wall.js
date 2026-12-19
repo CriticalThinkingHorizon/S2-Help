@@ -241,36 +241,89 @@ export async function initBrickWall() {
 
   const statsControls = el("div", { class: "brickwall-stats-controls" });
   statsControls.hidden = true;
-  const includeToggle = el("label", {
-    class: "brickwall-toggle",
-    for: "brickwall-include-unconfirmed"
+  const statsTablist = el("div", {
+    class: "brickwall-tabs",
+    role: "tablist",
+    "aria-label": "Brick wall report scope"
   });
-  const includeCheckbox = el("input", {
-    type: "checkbox",
-    id: "brickwall-include-unconfirmed",
-    name: "include-unconfirmed"
+  const statsPanelId = "brickwall-stats-panel";
+  const statsTabs = [
+    {
+      value: false,
+      id: "brickwall-tab-confirmed",
+      label: (config.labels && config.labels.confirmedOnly) || "Confirmed only"
+    },
+    {
+      value: true,
+      id: "brickwall-tab-all",
+      label: (config.labels && config.labels.allSubmissions) || "All submissions"
+    }
+  ].map(function (item, index) {
+    const button = el("button", {
+      type: "button",
+      class: "brickwall-tab",
+      role: "tab",
+      id: item.id,
+      "aria-selected": "false",
+      "aria-controls": statsPanelId
+    }, [item.label]);
+    button.addEventListener("click", function () {
+      setIncludeUnconfirmed(item.value, false);
+    });
+    button.addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight" &&
+          event.key !== "Home" && event.key !== "End") return;
+      event.preventDefault();
+      let nextIndex = index;
+      if (event.key === "ArrowLeft") {
+        nextIndex = (index - 1 + statsTabs.length) % statsTabs.length;
+      } else if (event.key === "ArrowRight") {
+        nextIndex = (index + 1) % statsTabs.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else {
+        nextIndex = statsTabs.length - 1;
+      }
+      setIncludeUnconfirmed(statsTabs[nextIndex].value, true);
+    });
+    statsTablist.appendChild(button);
+    return { value: item.value, id: item.id, button: button };
   });
-  includeToggle.appendChild(includeCheckbox);
-  includeToggle.appendChild(el("span", { class: "brickwall-toggle-text" }, [
-    (config.labels && config.labels.showUnconfirmed) || "Include unconfirmed reports"
-  ]));
+  statsControls.appendChild(statsTablist);
   const statsScopeNote = el("span", {
     class: "brickwall-scope-note",
     role: "status",
     "aria-live": "polite"
   });
-  includeCheckbox.addEventListener("change", function () {
-    setIncludeUnconfirmed(includeCheckbox.checked);
-  });
-  statsControls.appendChild(includeToggle);
   statsControls.appendChild(statsScopeNote);
   root.appendChild(statsControls);
 
-  const statsPanel = el("div", { class: "brickwall-stats-panel" });
+  const statsPanel = el("div", {
+    class: "brickwall-stats-panel",
+    id: statsPanelId,
+    role: "tabpanel",
+    "aria-labelledby": statsTabs[0].id
+  });
   root.appendChild(statsPanel);
 
-  async function setIncludeUnconfirmed(value) {
+  function syncStatsTabs() {
+    statsTabs.forEach(function (tab) {
+      const selected = tab.value === state.includeUnconfirmed;
+      tab.button.setAttribute("aria-selected", selected ? "true" : "false");
+      tab.button.setAttribute("tabindex", selected ? "0" : "-1");
+      if (selected) statsPanel.setAttribute("aria-labelledby", tab.id);
+    });
+  }
+
+  async function setIncludeUnconfirmed(value, moveFocus) {
     state.includeUnconfirmed = Boolean(value);
+    syncStatsTabs();
+    if (moveFocus) {
+      const activeTab = statsTabs.find(function (tab) {
+        return tab.value === state.includeUnconfirmed;
+      });
+      if (activeTab) activeTab.button.focus();
+    }
     if (state.includeUnconfirmed && !state.statsAll) {
       state.statsAllLoading = true;
       renderStats();
@@ -306,8 +359,8 @@ export async function initBrickWall() {
     }
     statsPanel.innerHTML = "";
     const stats = activeStats();
-    includeCheckbox.checked = state.includeUnconfirmed;
     statsControls.hidden = !state.stats && !stats;
+    syncStatsTabs();
     if (state.includeUnconfirmed) {
       statsScopeNote.textContent = "Showing all reported bricks, including unconfirmed reports.";
     } else {
