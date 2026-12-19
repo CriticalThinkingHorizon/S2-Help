@@ -76,6 +76,14 @@ const SCHEMA_TABLES = ["polls", "poll_questions", "poll_options", "poll_response
 let initialized = null;
 const seededPolls = new Map();
 
+function isDuplicateColumnError(error) {
+  return Boolean(error && (error.code === "ER_DUP_FIELDNAME" || error.errno === 1060));
+}
+
+function isDuplicateKeyNameError(error) {
+  return Boolean(error && (error.code === "ER_DUP_KEYNAME" || error.errno === 1061));
+}
+
 async function ensureSchema() {
   const pool = getPool();
   const [rows] = await pool.query("SHOW TABLES");
@@ -90,26 +98,39 @@ async function ensureSchema() {
 
   const [confirmedColumns] = await pool.query("SHOW COLUMNS FROM poll_responses LIKE 'confirmed'");
   if (!confirmedColumns.length) {
-    await pool.query(
-      "ALTER TABLE poll_responses ADD COLUMN confirmed TINYINT(1) NOT NULL DEFAULT 0 AFTER device_hash"
-    );
+    try {
+      await pool.query(
+        "ALTER TABLE poll_responses ADD COLUMN confirmed TINYINT(1) NOT NULL DEFAULT 0 AFTER device_hash"
+      );
+    } catch (error) {
+      if (!isDuplicateColumnError(error)) throw error;
+    }
     // Existing reports were visible before confirmation was introduced.
     await pool.query("UPDATE poll_responses SET confirmed = 1");
   }
 
   const [ipColumns] = await pool.query("SHOW COLUMNS FROM poll_responses LIKE 'ip_hash'");
   if (!ipColumns.length) {
-    await pool.query(
-      "ALTER TABLE poll_responses ADD COLUMN ip_hash CHAR(64) NULL AFTER device_hash"
-    );
+    try {
+      await pool.query(
+        "ALTER TABLE poll_responses ADD COLUMN ip_hash CHAR(64) NULL AFTER device_hash"
+      );
+    } catch (error) {
+      if (!isDuplicateColumnError(error)) throw error;
+    }
   }
+
   const [ipIndexes] = await pool.query(
     "SHOW INDEX FROM poll_responses WHERE Key_name = 'uq_poll_responses_ip'"
   );
   if (!ipIndexes.length) {
-    await pool.query(
-      "ALTER TABLE poll_responses ADD UNIQUE KEY uq_poll_responses_ip (poll_id, ip_hash)"
-    );
+    try {
+      await pool.query(
+        "ALTER TABLE poll_responses ADD UNIQUE KEY uq_poll_responses_ip (poll_id, ip_hash)"
+      );
+    } catch (error) {
+      if (!isDuplicateKeyNameError(error)) throw error;
+    }
   }
 }
 

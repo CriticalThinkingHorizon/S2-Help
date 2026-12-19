@@ -176,6 +176,17 @@ All content is static JSON under `public/data/` and can be edited without touchi
 
 `data/faq-stats.json` is managed by the server at runtime and is git-ignored. Poll reports are stored in MySQL with a `confirmed` flag (new reports start unconfirmed). Only one-way hashes of a random local device ID and the client IP address are stored, along with the anonymous answers; the IP hash is used to reject repeat submissions without revealing why.
 
+### Poll schema migrations
+
+Poll tables and migrations are applied automatically on startup by `initializePolls()` before poll requests are served. Existing deployments are upgraded in place:
+
+- create any missing poll tables;
+- add `poll_responses.confirmed` (`TINYINT(1) NOT NULL DEFAULT 0`) and mark existing reports as confirmed;
+- add `poll_responses.ip_hash` (`CHAR(64) NULL`);
+- add the unique `(poll_id, ip_hash)` index used to enforce one active report per IP.
+
+The migrations are idempotent and safe to run repeatedly. On Wasmer, MySQL must be configured with the `DB_*` environment variables for the poll database and admin features to work.
+
 ## Native Homebrew (kaiHEN)
 
 The Resources section links [kaiHEN](https://github.com/ouncebrew/kaihen), a homebrew environment and minimal custom firmware for Switch 2, alongside [ounce-devkit](https://github.com/ouncebrew/ounce-devkit) for building native homebrew, [civ7-fs-kaihen](https://github.com/s8n/civ7-fs-kaihen) and [CivSwitchFS-kaiHEN](https://github.com/s8n/CivSwitchFS-kaiHEN) for starting kaiHEN through Civilization VII, and [seedsow-fs-kaihen](https://github.com/Malev0/seedsow-fs-kaihen) for starting it through Seedsow Lullaby, and [seedsow-semi-untethered](https://gitlab.com/rushinz/seedsow-semi-untethered) for the standalone on-console Seedsow path.
