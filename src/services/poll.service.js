@@ -598,6 +598,19 @@ async function listSubmissions(slug, options) {
         submission.answers.working_entrypoint === entrypointFilter;
     });
   }
+  const answerFilters = options && options.answers && typeof options.answers === "object"
+    ? options.answers
+    : {};
+  const answerFilterKeys = Object.keys(answerFilters).filter(function (key) {
+    return Boolean(answerFilters[key]);
+  });
+  if (answerFilterKeys.length) {
+    submissions = submissions.filter(function (submission) {
+      return answerFilterKeys.every(function (key) {
+        return submission.answers[key] === answerFilters[key];
+      });
+    });
+  }
   const confirmedCount = submissions.filter(function (item) {
     return item.confirmed;
   }).length;

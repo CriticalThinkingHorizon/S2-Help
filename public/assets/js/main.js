@@ -13,7 +13,7 @@ import { initArchive } from "./archive.js?v=20261215b";
 import { initKernelGame } from "./kernel-game.js?v=20261104l";
 import { createFaqStats } from "./faq-stats.js";
 import { initAlert } from "./alert.js";
-import { initAdmin } from "./admin.js?v=20261219a";
+import { initAdmin } from "./admin.js?v=20261219b";
 
 function initLastUpdated() {
   const el = document.getElementById("last-updated-date");

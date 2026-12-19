@@ -13,7 +13,7 @@ Live deployment: <https://s2-help.wasmer.app/>
 - **Live popularity sorting**, an open FAQ emits `faq:open` over Socket.IO; the server increments a counter and broadcasts updated stats to every connected client, which re-sorts the list.
 - **Resources directory**, grouped community guides and exploit repositories.
 - **kaiHEN guide**, an interactive path that checks your firmware/90DNS setup and points you to the right kaiHEN resources for your entrypoint.
-- **Brick Wall poll**, anonymous community reports of bricked consoles, an undoable brick per device, entrypoint breakdowns, and a growing virtual brick wall. Reports are unconfirmed by default and public counts/charts show confirmed reports only, with a tabbed switch to include all submissions. Duplicate submissions from the same IP are rejected, and a password-protected hidden admin section at `/#admin` (or `/admin`) lets moderators view, filter by entrypoint, and confirm or unconfirm submissions in bulk.
+- **Brick Wall poll**, anonymous community reports of bricked consoles, an undoable brick per device, entrypoint breakdowns, and a growing virtual brick wall. Reports are unconfirmed by default and public counts/charts show confirmed reports only, with a tabbed switch to include all submissions. Duplicate submissions from the same IP are rejected, and a password-protected hidden admin section at `/#admin` (or `/admin`) lets moderators view, filter by entrypoint and answers such as bricked status, and confirm or unconfirm submissions in bulk.
 - **Quick Tutorials**, step-by-step guides for common setup and network-blocking tasks.
 - **Kernel Exploit minigame**, a CRT-styled browser minigame with keyboard, mouse, and touch controls, three difficulty modes (FS, KERNEL, BOOTROM), power-ups, progress checkpoints, and escalating difficulty.
 - **Hash-based routing**, `#quiz`, `#kaihen`, `#brickwall`, `#faq`, `#resources`, or a specific `#faq-<slug>` are all shareable and survive reloads.
@@ -140,7 +140,7 @@ Set `TRUST_PROXY=1` when running behind one reverse-proxy hop so IP-based rate l
 | `POST` | `/admin/login` | Exchanges `{ password }` for a signed admin session cookie. |
 | `POST` | `/admin/logout` | Clears the admin session cookie. |
 | `GET`  | `/admin/session` | Reports whether admin access is configured and authenticated. |
-| `GET`  | `/admin/submissions` | Lists all submissions with confirmation status; optional `?entrypoint=<key>` filter. Requires admin session. |
+| `GET`  | `/admin/submissions` | Lists all submissions with confirmation status; optional `?entrypoint=<key>`, `?bricked=yes\|no`, and `?success=yes\|no` filters. Requires admin session. |
 | `PATCH` | `/admin/submissions/:id` | Sets `{ confirmed }` for one submission. Requires admin session. |
 | `POST` | `/admin/submissions/confirm` | Sets `{ ids, confirmed }` for multiple submissions. Requires admin session. |
 | `GET`  | `*`       | Serves the static frontend; unknown paths fall back to `index.html`. |

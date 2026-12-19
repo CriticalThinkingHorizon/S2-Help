@@ -125,13 +125,28 @@ router.get(
       entrypoint = req.query.entrypoint;
     }
 
+    const answerFilters = {};
+    for (const key of ["bricked", "success"]) {
+      const raw = req.query[key];
+      if (raw === undefined || raw === "") continue;
+      if (typeof raw !== "string" || !ENTRYPOINT_RE.test(raw)) {
+        res.status(400).json({ error: "Invalid answer filter" });
+        return;
+      }
+      answerFilters[key] = raw;
+    }
+
     try {
-      const result = await listSubmissions(slug, { entrypoint: entrypoint });
+      const result = await listSubmissions(slug, {
+        entrypoint: entrypoint,
+        answers: answerFilters
+      });
       res.setHeader("Cache-Control", "no-store");
       res.json({
         ok: true,
         slug: slug,
         entrypoint: entrypoint,
+        answers: answerFilters,
         submissions: result.submissions,
         counts: result.counts
       });

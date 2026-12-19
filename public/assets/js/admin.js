@@ -1,6 +1,10 @@
 import { el, fetchJSON } from "./utils.js";
 
 const POLL_SLUG = "brick-wall";
+const ANSWER_FILTERS = [
+  { key: "bricked", label: "Bricked" },
+  { key: "success", label: "FS / kaiHEN running" }
+];
 
 function optionLabel(question, key) {
   if (!question) return key;
@@ -81,6 +85,10 @@ export async function initAdmin() {
     counts: { total: 0, confirmed: 0, unconfirmed: 0 },
     filterStatus: "all",
     filterEntrypoint: "all",
+    answerFilters: {
+      bricked: "all",
+      success: "all"
+    },
     selected: new Set()
   };
 
@@ -102,16 +110,24 @@ export async function initAdmin() {
     };
   }
 
+  function matchesBaseFilters(submission) {
+    if (state.filterEntrypoint !== "all") {
+      if (submissionEntrypoints(submission).indexOf(state.filterEntrypoint) === -1) {
+        return false;
+      }
+    }
+    return ANSWER_FILTERS.every(function (filter) {
+      const selected = state.answerFilters[filter.key] || "all";
+      if (selected === "all") return true;
+      return Boolean(submission.answers) && submission.answers[filter.key] === selected;
+    });
+  }
+
   function filteredSubmissions() {
     return state.submissions.filter(function (submission) {
       if (state.filterStatus === "confirmed" && !submission.confirmed) return false;
       if (state.filterStatus === "unconfirmed" && submission.confirmed) return false;
-      if (state.filterEntrypoint !== "all") {
-        if (submissionEntrypoints(submission).indexOf(state.filterEntrypoint) === -1) {
-          return false;
-        }
-      }
-      return true;
+      return matchesBaseFilters(submission);
     });
   }
 
@@ -407,17 +423,14 @@ export async function initAdmin() {
       }, [state.notice]));
     }
 
-    const entrypointFiltered = state.submissions.filter(function (submission) {
-      return state.filterEntrypoint === "all" ||
-        submissionEntrypoints(submission).indexOf(state.filterEntrypoint) !== -1;
-    });
-    const entrypointCounts = countFor(entrypointFiltered);
+    const baseFiltered = state.submissions.filter(matchesBaseFilters);
+    const baseCounts = countFor(baseFiltered);
 
     const summary = el("div", { class: "admin-summary" });
     [
-      { label: "All reports", value: entrypointCounts.total },
-      { label: "Confirmed", value: entrypointCounts.confirmed },
-      { label: "Unconfirmed", value: entrypointCounts.unconfirmed }
+      { label: "All reports", value: baseCounts.total },
+      { label: "Confirmed", value: baseCounts.confirmed },
+      { label: "Unconfirmed", value: baseCounts.unconfirmed }
     ].forEach(function (item) {
       const card = el("div", { class: "admin-summary-card" });
       card.appendChild(el("span", { class: "admin-summary-value" }, [String(item.value)]));
@@ -479,6 +492,40 @@ export async function initAdmin() {
     });
     entryGroup.appendChild(entrySelect);
     filters.appendChild(entryGroup);
+
+    ANSWER_FILTERS.forEach(function (answerFilter) {
+      const question = config && Array.isArray(config.questions)
+        ? config.questions.find(function (item) {
+            return item.key === answerFilter.key;
+          })
+        : null;
+      const selectId = "admin-filter-" + answerFilter.key;
+      const group = el("div", { class: "admin-filter-group" });
+      group.appendChild(el("label", {
+        class: "admin-filter-label",
+        for: selectId
+      }, [answerFilter.label]));
+      const select = el("select", {
+        class: "admin-select",
+        id: selectId,
+        name: answerFilter.key + "-filter"
+      });
+      select.appendChild(el("option", { value: "all" }, ["Any"]));
+      const options = question && Array.isArray(question.options) && question.options.length
+        ? question.options
+        : [{ key: "yes", label: "Yes" }, { key: "no", label: "No" }];
+      options.forEach(function (option) {
+        select.appendChild(el("option", { value: option.key }, [option.label]));
+      });
+      select.value = state.answerFilters[answerFilter.key] || "all";
+      select.addEventListener("change", function () {
+        state.answerFilters[answerFilter.key] = select.value;
+        state.selected.clear();
+        render();
+      });
+      group.appendChild(select);
+      filters.appendChild(group);
+    });
     root.appendChild(filters);
 
     const visible = filteredSubmissions();
