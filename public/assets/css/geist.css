@@ -1659,11 +1659,12 @@ html[data-theme="light"] .brickwall-wall .brickwall-empty{
 
 .brickwall-stats-controls{
   display:flex;
-  flex-wrap:wrap;
+  flex-direction:column;
   align-items:center;
-  justify-content:space-between;
-  gap:8px 16px;
-  margin:0 0 16px;
+  justify-content:center;
+  gap:8px;
+  margin:0 0 20px;
+  text-align:center;
 }
 .brickwall-stats-controls[hidden]{ display:none; }
 .brickwall-tabs{

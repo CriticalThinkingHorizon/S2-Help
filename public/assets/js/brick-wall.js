@@ -296,22 +296,24 @@ export async function initBrickWall() {
     "aria-live": "polite"
   });
   statsControls.appendChild(statsScopeNote);
-  root.appendChild(statsControls);
 
-  const statsPanel = el("div", {
-    class: "brickwall-stats-panel",
+  const statsPanel = el("div", { class: "brickwall-stats-panel" });
+  root.appendChild(statsPanel);
+  statsPanel.appendChild(statsControls);
+  const statsContent = el("div", {
+    class: "brickwall-stats-content",
     id: statsPanelId,
     role: "tabpanel",
     "aria-labelledby": statsTabs[0].id
   });
-  root.appendChild(statsPanel);
+  statsPanel.appendChild(statsContent);
 
   function syncStatsTabs() {
     statsTabs.forEach(function (tab) {
       const selected = tab.value === state.includeUnconfirmed;
       tab.button.setAttribute("aria-selected", selected ? "true" : "false");
       tab.button.setAttribute("tabindex", selected ? "0" : "-1");
-      if (selected) statsPanel.setAttribute("aria-labelledby", tab.id);
+      if (selected) statsContent.setAttribute("aria-labelledby", tab.id);
     });
   }
 
@@ -357,7 +359,7 @@ export async function initBrickWall() {
       state.wallObserver.disconnect();
       state.wallObserver = null;
     }
-    statsPanel.innerHTML = "";
+    statsContent.innerHTML = "";
     const stats = activeStats();
     statsControls.hidden = !state.stats && !stats;
     syncStatsTabs();
@@ -378,7 +380,7 @@ export async function initBrickWall() {
           : state.includeUnconfirmed && state.stats
             ? "All reported bricks are temporarily unavailable."
             : "Loading community stats…";
-      statsPanel.appendChild(el("p", { class: "brickwall-loading" }, [message]));
+      statsContent.appendChild(el("p", { class: "brickwall-loading" }, [message]));
       return;
     }
 
@@ -440,7 +442,7 @@ export async function initBrickWall() {
     chartBody.appendChild(chartLegend);
     chartCard.appendChild(chartBody);
     overview.appendChild(chartCard);
-    statsPanel.appendChild(overview);
+    statsContent.appendChild(overview);
 
     const ChartCtor = window.Chart;
     if (ChartCtor) {
@@ -503,7 +505,7 @@ export async function initBrickWall() {
         row.appendChild(progress);
         fallback.appendChild(row);
       });
-      statsPanel.appendChild(fallback);
+      statsContent.appendChild(fallback);
     }
 
     if (Array.isArray(stats.workingByEntrypoint) && stats.workingByEntrypoint.length) {
@@ -526,7 +528,7 @@ export async function initBrickWall() {
         row.appendChild(progress);
         workingBreakdown.appendChild(row);
       });
-      statsPanel.appendChild(workingBreakdown);
+      statsContent.appendChild(workingBreakdown);
     }
 
     const wallBox = el("div", { class: "brickwall-wall-box" });
@@ -579,7 +581,7 @@ export async function initBrickWall() {
       legend.appendChild(entry);
     });
     wallBox.appendChild(legend);
-    statsPanel.appendChild(wallBox);
+    statsContent.appendChild(wallBox);
   }
 
   function renderConfirm() {
