@@ -347,6 +347,14 @@ async function getStats(slug, options) {
     "SELECT COUNT(*) AS count FROM poll_responses WHERE poll_id = ? AND confirmed = 0",
     [seeded.pollId]
   );
+  const [confirmedBrickRows] = await pool.execute(
+    `SELECT COUNT(*) AS count
+     FROM poll_responses r
+     JOIN poll_answers a ON a.response_id = r.id AND a.question_id = ?
+     JOIN poll_options o ON o.id = a.option_id AND o.option_key = ?
+     WHERE r.poll_id = ? AND r.confirmed = 1`,
+    [primary.id, seeded.stats.brickedOption, seeded.pollId]
+  );
   const [successRows] = await pool.execute(
     `SELECT COUNT(*) AS count
      FROM poll_responses r
@@ -393,7 +401,14 @@ async function getStats(slug, options) {
 
   const brickRowSlice = brickRows.slice().reverse();
   const bricked = optionCount(optionRows, primary.key, seeded.stats.brickedOption);
-  const notBricked = Math.max(0, Number(totalRows[0].count) - bricked);
+  const totalResponses = Number(totalRows[0].count);
+  const unconfirmedCount = Number(unconfirmedRows[0].count);
+  const totalSubmitted = totalResponses + (includeUnconfirmed ? 0 : unconfirmedCount);
+  const confirmedBricked = Number(confirmedBrickRows[0].count);
+  const brickRate = totalSubmitted > 0
+    ? Math.round((confirmedBricked / totalSubmitted) * 1000) / 10
+    : 0;
+  const notBricked = Math.max(0, totalResponses - bricked);
   const entrypointLabels = new Map(entrypoint.options.map(function (option) {
     return [option.key, option.label];
   }));
@@ -405,8 +420,11 @@ async function getStats(slug, options) {
       description: seeded.description
     },
     includeUnconfirmed,
-    unconfirmedCount: Number(unconfirmedRows[0].count),
-    totalResponses: Number(totalRows[0].count),
+    unconfirmedCount,
+    totalResponses,
+    totalSubmitted,
+    confirmedBricked,
+    brickRate,
     bricked,
     notBricked,
     successWithoutBrick: Number(successRows[0].count),

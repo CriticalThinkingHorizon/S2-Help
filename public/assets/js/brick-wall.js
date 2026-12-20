@@ -387,10 +387,16 @@ export async function initBrickWall() {
     const labels = config.labels || {};
     const overview = el("div", { class: "brickwall-overview" });
     const cards = el("div", { class: "brickwall-stat-grid" });
+    const totalSubmitted = Number(stats.totalSubmitted);
+    const brickRate = Number(stats.brickRate);
+    const brickRateValue = totalSubmitted > 0 && Number.isFinite(brickRate)
+      ? String(Math.round(brickRate * 10) / 10) + "%"
+      : "—";
     [
       { label: labels.bricked || "Bricked consoles", value: stats.bricked },
       { label: labels.success || "FS/kaiHEN working without a brick", value: stats.successWithoutBrick },
-      { label: labels.total || "Total reports", value: stats.totalResponses }
+      { label: labels.total || "Total reports", value: stats.totalResponses },
+      { label: labels.brickRate || "Confirmed bricks / all reports", value: brickRateValue }
     ].forEach(function (item) {
       const card = el("div", { class: "brickwall-stat" });
       card.appendChild(el("span", { class: "brickwall-stat-value" }, [String(item.value)]));
@@ -443,6 +449,13 @@ export async function initBrickWall() {
     chartCard.appendChild(chartBody);
     overview.appendChild(chartCard);
     statsContent.appendChild(overview);
+
+    if (config.sampleNote) {
+      statsContent.appendChild(el("p", {
+        class: "brickwall-sample-note",
+        role: "note"
+      }, [config.sampleNote]));
+    }
 
     const ChartCtor = window.Chart;
     if (ChartCtor) {

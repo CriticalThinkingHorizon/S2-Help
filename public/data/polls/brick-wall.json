@@ -133,7 +133,9 @@
     "undo": "Undo and remove my brick",
     "workingEntrypoints": "FS/kaiHEN working by entrypoint",
     "confirmedOnly": "Confirmed only",
-    "allSubmissions": "All submissions"
+    "allSubmissions": "All submissions",
+    "brickRate": "Confirmed bricks / all reports"
   },
-  "note": "Take this with a grain of salt: people lie a lot, possibly because of their undiagnosed neurodivergence. Some of them probably never got bricked, and some others probably don't even know what FS is."
+  "note": "Take this with a grain of salt: people lie a lot, possibly because of their undiagnosed neurodivergence. Some of them probably never got bricked, and some others probably don't even know what FS is.",
+  "sampleNote": "Self-reported sample only: these submissions are minimal and are not representative of the entire population that has achieved FS/kaiHEN execution or experienced a brick."
 }

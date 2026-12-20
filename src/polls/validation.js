@@ -34,7 +34,9 @@ const definitionSchema = z.object({
     workingEntrypointQuestion: z.string().regex(KEY_RE)
   }),
   privacy: z.string().max(3000).default(""),
-  labels: z.record(z.string(), z.string()).default({})
+  labels: z.record(z.string(), z.string()).default({}),
+  note: z.string().max(3000).default(""),
+  sampleNote: z.string().max(3000).default("")
 });
 
 const slugSchema = z.string().regex(SLUG_RE);
