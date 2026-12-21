@@ -31,8 +31,9 @@
       "id": "smilebasic",
       "label": "SmileBASIC 4",
       "title": "Start kaiHEN with SmileBASIC 4",
-      "summary": "Use Kurumuz ns2jb with SmileBASIC 4 to run kaiHEN. It is the most tested option and our recommendation. The tool stages kaiHEN for you; you do not copy the release files to the SD card yourself.",
+      "summary": "Use ns2jb with SmileBASIC 4 to run kaiHEN. The so1anum ns2jb fork has proven to be a safer, generally less risky way to achieve FS escalation; Kurumuz ns2jb is the longer-established alternative. The tool stages kaiHEN for you; you do not copy the release files to the SD card yourself.",
       "resources": [
+        "smilebasic-so1anum-ns2jb",
         "smilebasic-kurumuz-ns2jb",
         "kaihen",
         "switch2-homebrew-list"

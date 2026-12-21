@@ -83,7 +83,7 @@
       "yesOutcome": "success",
       "payloadStatus": {
         "label": "Payload status",
-        "text": "Done, and tested. Use Kurumuz ns2jb, the most tested and recommended ns2jb tool, with the same SmileBASIC setup.",
+        "text": "Done, and tested. Use the so1anum ns2jb fork, which has proven to be a safer, generally less risky way to achieve FS escalation, with the same SmileBASIC setup. Kurumuz ns2jb is also available as the longer-established option.",
         "type": "done"
       },
       "availablePossibilities": [
@@ -93,9 +93,9 @@
         "Modify saves",
         "Run native homebrew"
       ],
-      "homebrewNote": "With kaiHEN, you can run a wide variety of native homebrew from hbmenu and greatly extend your console's capabilities through SmileBASIC 4 using Kurumuz ns2jb.",
+      "homebrewNote": "With kaiHEN, you can run a wide variety of native homebrew from hbmenu and greatly extend your console's capabilities through SmileBASIC 4 using the so1anum ns2jb fork; Kurumuz ns2jb is the longer-established alternative.",
       "missingTitle": "You need the payload first",
-      "missingText": "You need to obtain the payload (bootstrap.bas file) before proceeding. You can research about automatic writing methods using a Modded Switch 1, Raspberry Pico, Apple Silicon Mac, Android Device, SteamDeck and other methods. You can then run the exploit with Kurumuz ns2jb, the most tested and recommended option. Writing the payload manually is virtually impossible unless you have extreme calm."
+      "missingText": "You need to obtain the payload (bootstrap.bas file) before proceeding. You can research about automatic writing methods using a Modded Switch 1, Raspberry Pico, Apple Silicon Mac, Android Device, SteamDeck and other methods. You can then run the exploit with the so1anum ns2jb fork, which has proven to be a safer, generally less risky way to achieve FS escalation, or Kurumuz ns2jb as the longer-established option. Writing the payload manually is virtually impossible unless you have extreme calm."
     },
     {
       "id": "seedsow",

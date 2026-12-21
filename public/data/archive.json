@@ -2,8 +2,8 @@
   "notice": "These resources are archived for reference only. Most are obsolete due to newer homebrew implementations and native kaiHEN workflows; use the current resources on the main pages unless you specifically need an older method.",
   "groups": [
     {
-      "title": "SmileBASIC / ns2jb era",
-      "description": "Older SmileBASIC-era utilities and reference implementations. Prefer current ns2jb tools and kaiHEN-native workflows where available.",
+      "title": "SmileBASIC-era utilities",
+      "description": "Older SmileBASIC-era utilities and reference implementations. Prefer the current ns2jb tools on the SmileBASIC resources section and kaiHEN-native workflows where available.",
       "items": [
         {
           "id": "game-dumping",
@@ -22,12 +22,6 @@
           "title": "Save Backup/Restore/Modification",
           "desc": "This repository covers how to backup, restore, and modify save data.",
           "url": "https://github.com/dougchansan/ns2-savekit"
-        },
-        {
-          "id": "smilebasic-exploit",
-          "title": "SmileBasic 4",
-          "url": "https://gitlab.com/pepsipu/ns2jb",
-          "notes": "This is the original implementation of the exploit, and a lot of things have improved since then. It is better to try other implementations, such as the Firmware Dumping one, which offers the same features through the RPC server with much better results overall."
         }
       ]
     },
