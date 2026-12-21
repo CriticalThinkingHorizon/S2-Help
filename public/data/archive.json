@@ -3,7 +3,7 @@
   "groups": [
     {
       "title": "SmileBASIC-era utilities",
-      "description": "Older SmileBASIC-era utilities and reference implementations. Prefer the current ns2jb tools on the SmileBASIC resources section and kaiHEN-native workflows where available.",
+      "description": "Older SmileBASIC-era utilities and reference implementations. Prefer the recommended so1anum ns2jb fork on the SmileBASIC resources section and kaiHEN-native workflows where available.",
       "items": [
         {
           "id": "game-dumping",
