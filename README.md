@@ -219,10 +219,19 @@ PORT=8080 DATA_DIR=/var/lib/readys2 npm start
 
 Put a reverse proxy (nginx, Caddy, etc.) in front of it for TLS termination, or point `TLS_ENABLED=true` at your certificate paths to have Node handle TLS directly.
 
+## Disclaimer
+
+Not legal advice. Modding may violate Nintendo's terms of service and void warranties. Use at your own risk.
+
+This project does not share cryptographic material or copyrighted game files and does not encourage piracy in any way. It is informational and educational only.
+
+Nintendo, Nintendo Switch, and Nintendo Switch 2 are registered trademarks of Nintendo Co., Ltd. This guide is an independent technical resource and is not affiliated with, endorsed, or sponsored by Nintendo or any other company mentioned in this project.
+
+Game titles, platforms, and services referenced on this site or as entrypoints, including SmileBASIC 4, Seedsow Lullaby, Nora, Princess and Crying Cat 2, Hamidashi Creative, Civilization VII, Balatro, Gravity Circuit, Minecraft Bedrock, Jinki: Resurrection (Jinkies!), Mario Kart 8 Deluxe, Steam, Android, and Apple, are trademarks or registered trademarks of their respective owners. They are mentioned for identification and informational purposes only, and their mention does not imply affiliation, endorsement, or sponsorship. All other trademarks belong to their respective owners.
+
 ## License
 
 The source code is licensed under the MIT License (see `LICENSE`). Third-party
 notices are listed in `THIRD_PARTY_NOTICES.md`. Written content is provided for
-personal, non-commercial reference. This project is not affiliated with,
-endorsed, or sponsored by Nintendo. Verify everything independently before
+personal, non-commercial reference. Verify everything independently before
 attempting anything on your console.
